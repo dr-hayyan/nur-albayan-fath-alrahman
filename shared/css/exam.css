@@ -1,0 +1,30 @@
+.ex-card{background:#fff;border:1.5px solid #eadfc6;border-radius:18px;padding:16px;margin-bottom:14px}
+.ex-pick{display:flex;flex-direction:column;gap:8px}
+.ex-pick a,.ex-pick button{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;border:1.5px solid #eadfc6;background:#fdfaf1;color:#0b3a6c;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;text-align:start}
+.ex-pick .full{background:#0b3a6c;color:#f6d98a}
+.ex-prog{height:8px;border-radius:6px;background:#efe6cf;overflow:hidden;margin:6px 0 12px}.ex-prog i{display:block;height:100%;background:#0f7a4a}
+.ex-meta{font-weight:800;font-size:.85rem;color:#5b6b7d}
+.ex-prompt{font-weight:900;font-size:1rem;margin:8px 0}
+.ex-word{text-align:center;font-size:2.4rem;margin:10px 0;line-height:1.9}
+.ex-choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ex-choice{font:inherit;font-size:1.5rem;padding:12px 6px;border-radius:14px;border:2px solid #eadfc6;background:#fff;color:#0b3a6c;cursor:pointer;min-height:56px}
+.ex-choice.on{border-color:#0f7a4a;background:#e8f5ec}
+.ex-nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.ex-score{font-size:2rem;font-weight:900;color:#0f7a4a;text-align:center}
+.ex-form{display:grid;gap:10px}
+.ex-form label{font-weight:800;font-size:.82rem;display:block;margin-bottom:3px}
+.ex-form input,.ex-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px;border:1.5px solid #eadfc6;background:#fffdf7;color:#0b3a6c}
+/* certificate */
+.cert{position:relative;background:#fffcf4;border:3px solid #c9a15b;border-radius:18px;padding:22px 16px;text-align:center;box-shadow:0 10px 26px rgba(11,58,108,.12);outline:6px solid #fbf3df;outline-offset:-12px}
+.cert img{display:block;margin:0 auto 6px}
+.cert .c-title{font-size:1.5rem;font-weight:900;color:#0b3a6c;margin:4px 0}
+.cert .c-star{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 8px}
+.cert .c-name{font-size:1.6rem;font-weight:900;color:#0f7a4a;margin:8px 0;border-bottom:2px dotted #c9a15b;display:inline-block;padding:0 14px;min-width:160px}
+.cert .c-text{font-size:.95rem;line-height:2;color:#0b3a6c;margin:6px 0;white-space:pre-line}
+.cert .c-score{font-weight:900;color:#7a5a10;margin:6px 0}
+.cert .c-foot{display:flex;justify-content:space-around;gap:10px;margin-top:16px;font-size:.85rem;font-weight:800;color:#0b3a6c}
+.cert .c-foot span{display:block;color:#5b6b7d;font-weight:700;font-size:.74rem}
+.cert .c-seal{margin:16px 0 4px}
+.cert .c-seal img{width:118px;height:auto;margin:0 auto}
+.cert .c-sign{font-size:.95rem;font-weight:900;color:#0b3a6c;letter-spacing:.3px}
+@media print{body{background:#fff}.bs-head,.ex-noprint{display:none!important}.cert{box-shadow:none;margin:0}.cert .c-seal img{width:104px}}

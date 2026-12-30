@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة شهرين المختصرة الذكية</title>
+<meta name="description" content="شهرين مع فتح الرحمن ونور البيان للتأسيس في العربية والقرآن: منصة تفاعلية بلا موسيقى">
+<meta name="keywords" content="نور البيان, القرآن الكريم, تجويد, تعليم القراءة, الحركات, المدود, السكون">
+<meta name="author" content="شهرين">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f7a4a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b3a6c" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<!-- Canonical Link -->
+
+<!-- Social Metadata (Open Graph & Twitter Cards) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="منصة شهرين المختصرة الذكية">
+<meta property="og:description" content="شهرين مع فتح الرحمن ونور البيان للتأسيس في العربية والقرآن">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="نور البيان وفتح الرحمن">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="منصة شهرين المختصرة الذكية">
+<meta name="twitter:description" content="شهرين مع فتح الرحمن ونور البيان للتأسيس في العربية والقرآن">
+
+<!-- Critical Font Preloading -->
+
+<link rel="preload" href="shared/vendor/fonts/tajawal-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shared/vendor/fonts/tajawal-bold.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Apple Mobile Web App & PWA Metadata -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نور البيان وفتح الرحمن">
+<link rel="apple-touch-icon" href="shared/vendor/icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="shared/vendor/icon.png">
+
+<link rel="icon" href="shared/vendor/logo-mark.png" type="image/png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="shared/core.css">
+<script src="shared/contracts.js" defer></script>
+<script src="shared/store.js" defer></script>
+<script src="shared/i18n.js" defer></script>
+<script src="shared/catalog.js" defer></script>
+  <script src="shared/dots.js" defer></script>
+<script src="shared/locales/ar.js" defer></script>
+<script src="shared/locales/en.js" defer></script>
+<script src="shared/settings-values.js" defer></script>
+<script src="shared/settings-dialog.js" defer></script>
+<script src="shared/settings.js" defer></script>
+<script src="shared/student-repository.js" defer></script>
+<script src="shared/student-progress.js" defer></script>
+<script src="shared/mistake-bank.js" defer></script>
+<script src="shared/student-backup.js" defer></script>
+<script src="shared/index-progress-view.js" defer></script>
+<script src="shared/student-manager.js" defer></script>
+<script src="shared/student-games.js" defer></script>
+<script src="shared/roster-views.js" defer></script>
+<script src="shared/student-report.js" defer></script>
+<script src="shared/roster-manager.js" defer></script>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalWebSite",
+  "name": "منصة شهرين المختصرة الذكية",
+  "description": "شهرين مع فتح الرحمن ونور البيان للتأسيس في العربية والقرآن",
+  "inLanguage": "ar"
+}
+</script>
+
+<link rel="stylesheet" href="shared/css/index.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content" id="skip-link">تجاوز إلى المحتوى</a>
+<header>
+  <img class="brand-logo" src="shared/vendor/logo.png" alt="شهرين للتأسيس في العربية والقرآن" width="92" height="95">
+  <h1 id="hero-title">منصة شهرين المختصرة الذكية</h1>
+  <p id="hero-sub">شهرين مع فتح الرحمن ونور البيان للتأسيس في العربية والقرآن</p>
+  <div class="header-actions">
+    <div class="idx-rewards" role="group" aria-label="مكافآت الطالب">
+      <span class="rw-lbl" data-i18n="reward_label">أنت تستحق:</span>
+      <span class="rw-btn rw-star"><span class="rw-ic" aria-hidden="true">⭐</span><b class="rw-n" data-rw="star">٠</b></span>
+      <span class="rw-btn rw-heart"><span class="rw-ic" aria-hidden="true">❤️</span><b class="rw-n" data-rw="heart">٠</b></span>
+      <span class="rw-btn rw-crown"><span class="rw-ic" aria-hidden="true">👑</span><b class="rw-n" data-rw="crown">٠</b></span>
+      <span class="rw-btn rw-trophy"><span class="rw-ic" aria-hidden="true">🏆</span><b class="rw-n" data-rw="trophy">٠</b></span>
+    </div>
+    <button id="active-student-btn" onclick="rosterManager.open()" class="action-btn active-student-chip" aria-label="عرض بيانات الطالب النشط ولوحة الطلاب">
+      <span id="active-student-avatar" class="chip-avatar" aria-hidden="true">📖</span>
+      <span id="active-student-name" class="chip-name">اختر طالبًا</span>
+      <span id="active-student-score" class="chip-score">⭐ 0</span>
+    </button>
+    <button onclick="rosterManager.open()" class="action-btn" data-i18n-aria="open_roster_btn" aria-label="فتح لوحة إدارة ومتابعة الطلاب"><span aria-hidden="true">🗂</span><span data-i18n="roster_btn_text">إدارة الطلاب</span></button>
+    <a href="games.html" class="action-btn"><span aria-hidden="true">🎮</span><span id="games-lbl">الألعاب</span></a>
+    <a href="teacher.html" class="action-btn"><span aria-hidden="true">🧑‍🏫</span><span id="teacher-lbl">إدارة المعلم</span></a>
+    <a href="test.html" class="action-btn"><span aria-hidden="true">✏️</span><span id="test-lbl">اختبر نفسك</span></a>
+    <a href="book.html" class="action-btn"><span aria-hidden="true">📚</span><span id="lib-lbl">مكتبة الكتب</span></a>
+    <button id="lang-switch-btn" onclick="i18n.toggleLocale()" class="action-btn" aria-label="Switch to English"><span aria-hidden="true">🌐</span><span id="lang-switch-text">English</span></button>
+    <button onclick="settingsManager.open()" class="action-btn" aria-label="فتح إعدادات المعلم"><span aria-hidden="true">⚙️</span><span data-i18n="settings_title">إعدادات المعلم</span></button>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="about-card" aria-labelledby="about-h">
+    <h2 id="about-h"></h2>
+    <div id="about-body"></div>
+  </section>
+
+  <section class="book-portals" aria-label="أقسام الكتب">
+    <a class="book-portal bp-nb" href="nur.html">
+      <span class="bp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="52" height="52"><path d="M8 14c8-3 16-3 24 2v38c-8-5-16-5-24-2z" fill="#e8f5ec" stroke="#0f7a4a" stroke-width="2.4"/><path d="M56 14c-8-3-16-3-24 2v38c8-5 16-5 24-2z" fill="#fbf3df" stroke="#0f7a4a" stroke-width="2.4"/><path d="M32 16v38" stroke="#0f7a4a" stroke-width="2.4"/><path d="M20 26h6M20 34h6M38 26h6M38 34h6" stroke="#c9a15b" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="bp-txt"><b>كتاب نور البيان</b><span>سبع وحدات · دروس تفاعلية وألعاب واختبارات</span></span>
+      <span class="bp-go" aria-hidden="true">←</span>
+    </a>
+    <a class="book-portal bp-fr" href="fath.html">
+      <span class="bp-ic" aria-hidden="true"><svg viewBox="0 0 64 64" width="52" height="52"><path d="M14 10h26a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H14z" fill="#fbf3df" stroke="#0b3a6c" stroke-width="2.4"/><path d="M14 10v46" stroke="#0b3a6c" stroke-width="2.4"/><path d="M22 22h16M22 30h16M22 38h10" stroke="#c9a15b" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="bp-txt"><b>كتاب فتح الرحمن</b><span>فهرس الصفحات · تأسيس القراءة والكتابة</span></span>
+      <span class="bp-go" aria-hidden="true">←</span>
+    </a>
+  </section>
+
+  <section class="ramadan-banner" id="ramadan-banner" aria-labelledby="ramadan-h">
+    <div class="rm-deco" aria-hidden="true">
+      <svg class="rm-lantern l1" viewBox="0 0 40 64" width="30" height="48"><path d="M20 2v6" stroke="#c9a15b" stroke-width="2" fill="none"/><path d="M10 10h20l-3 5H13z" fill="#c9a15b"/><path d="M11 15h18c3 6 4 12 4 19s-1 13-4 19H11c-3-6-4-12-4-19s1-13 4-19z" fill="#f6d98a" stroke="#c9a15b" stroke-width="1.6"/><path d="M11 34h18" stroke="#c9a15b" stroke-width="1.4"/><path d="M14 53h12l-2 6H16z" fill="#c9a15b"/></svg>
+      <span class="rm-stars"><svg class="rm-star s1" viewBox="0 0 24 24" width="14" height="14"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#f6d98a"/></svg><svg class="rm-star s2" viewBox="0 0 24 24" width="10" height="10"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#f6d98a"/></svg><svg class="rm-star s3" viewBox="0 0 24 24" width="12" height="12"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#f6d98a"/></svg><svg class="rm-star s4" viewBox="0 0 24 24" width="9" height="9"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#f6d98a"/></svg></span>
+      <svg class="rm-crescent" viewBox="0 0 48 48" width="40" height="40"><defs><mask id="rmcres"><rect width="48" height="48" fill="#000"/><circle cx="17" cy="24" r="15" fill="#fff"/><circle cx="27" cy="23" r="13" fill="#000"/></mask></defs><rect width="48" height="48" fill="#f6d98a" mask="url(#rmcres)"/></svg>
+      <svg class="rm-lantern l2" viewBox="0 0 40 64" width="24" height="38"><path d="M20 2v6" stroke="#c9a15b" stroke-width="2" fill="none"/><path d="M10 10h20l-3 5H13z" fill="#c9a15b"/><path d="M11 15h18c3 6 4 12 4 19s-1 13-4 19H11c-3-6-4-12-4-19s1-13 4-19z" fill="#f6d98a" stroke="#c9a15b" stroke-width="1.6"/><path d="M11 34h18" stroke="#c9a15b" stroke-width="1.4"/><path d="M14 53h12l-2 6H16z" fill="#c9a15b"/></svg>
+    </div>
+    <div class="rm-body">
+      <h2 id="ramadan-h" class="rm-title">اقترب رمضان ١٤٤٨ هـ، اللهم بلّغنا رمضان!</h2>
+      <p class="rm-text">باقي على شهر رمضان المبارك <b id="rm-days">—</b> يومًا، استعدّ بالقرآن والتجويد.</p>
+      <div class="rm-clock" id="rm-clock" role="timer" aria-live="off">
+        <div class="rm-cell"><b id="rm-d">—</b><span>يوم</span></div>
+        <div class="rm-cell"><b id="rm-h">—</b><span>ساعة</span></div>
+        <div class="rm-cell"><b id="rm-m">—</b><span>دقيقة</span></div>
+        <div class="rm-cell"><b id="rm-s">—</b><span>ثانية</span></div>
+      </div>
+    </div>
+  </section>
+
+
+
+</main>
+
+<footer class="site-footer">
+  <img src="shared/vendor/logo-mark.png" alt="" width="40" height="37">
+  <div class="f-was" data-ar="كنا معكم في" data-en="We were with you on">كنا معكم في</div>
+  <div class="f-was2" data-ar="منصة شهرين المختصرة الذكية" data-en="Shahrayn, the concise and smart platform">منصة شهرين المختصرة الذكية</div>
+  <div class="f-links">
+    <a href="https://shahrayn.pages.dev/app/" target="_blank" rel="noopener" data-ar="للاطلاع لمنصة شهرين الصوتية الاحترافية" data-en="Explore Shahrayn's professional audio platform">للاطلاع لمنصة شهرين الصوتية الاحترافية</a>
+    <span class="f-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#c9a15b"/></svg></span>
+    <a href="https://ikhtibarayn.pages.dev" target="_blank" rel="noopener" data-ar="للاطلاع منصة اختبارين للحفظ والتجويد" data-en="Explore Ikhtibarayn: memorization and tajweed tests">للاطلاع منصة اختبارين للحفظ والتجويد</a>
+    <span class="f-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#c9a15b"/></svg></span>
+    <div class="f-head" data-ar="صوتيات" data-en="Audio">صوتيات</div>
+    <a href="https://www.youtube.com/playlist?list=PLZnZ0xoRBnoA" target="_blank" rel="noopener" data-ar="صوتيات نور البيان مرفقة بالكتاب مكررة ثلاثًا" data-en="Nur al-Bayan audio, attached to the book, repeated three times">صوتيات نور البيان مرفقة بالكتاب مكررة ثلاثًا</a>
+    <span class="f-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#c9a15b"/></svg></span>
+    <a href="https://www.youtube.com/playlist?list=PLLrgaakEHUzM" target="_blank" rel="noopener" data-ar="صوتيات فتح الرحمن مرفقة بالكتاب مكررة ثلاثًا" data-en="Fath al-Rahman audio, attached to the book, repeated three times">صوتيات فتح الرحمن مرفقة بالكتاب مكررة ثلاثًا</a>
+    <span class="f-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#c9a15b"/></svg></span>
+    <a href="https://www.youtube.com/playlist?list=PLBVnYGJHZUvA" target="_blank" rel="noopener" data-ar="صوتيات فتح الرحمن مرفقة بالكتاب (تهجئة بلا تكرار)" data-en="Fath al-Rahman audio, attached to the book (spelling, no repeats)">صوتيات فتح الرحمن مرفقة بالكتاب (تهجئة بلا تكرار)</a>
+    <span class="f-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#c9a15b"/></svg></span>
+    <a href="https://www.youtube.com/playlist?list=PLCiy2sMFhdiE" target="_blank" rel="noopener" data-ar="مخارج الحروف الهجائية مفردة (صوت وصورة وثلاثي أبعاد)" data-en="Articulation points of the letters, one by one (sound, image, 3D)">مخارج الحروف الهجائية مفردة (صوت وصورة وثلاثي أبعاد)</a>
+    <span class="f-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#c9a15b"/></svg></span>
+    <a href="https://www.youtube.com/playlist?list=PLC19JfcLL9tY" target="_blank" rel="noopener" data-ar="الحروف الهجائية قصص وحكايات (للصغار)" data-en="The alphabet letters: stories and tales (for little ones)">الحروف الهجائية قصص وحكايات (للصغار)</a>
+    <span class="f-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#c9a15b"/></svg></span>
+    <a href="https://www.youtube.com/playlist?list=PLSGgF6dPAGFE&si=GByoSipxgJUq7xmw" target="_blank" rel="noopener" data-ar="طريقة كتابة الحروف الهجائية (للصغار)" data-en="How to write the alphabet letters (for little ones)">طريقة كتابة الحروف الهجائية (للصغار)</a>
+    <span class="f-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#c9a15b"/></svg></span>
+    <a href="https://youtu.be/tDDI7uTgpcM?si=FTiVQo0kroe8fuDk" target="_blank" rel="noopener" data-ar="آيات ينبغي كل يوم تكرارها حتى يتم حفظها وإتقانها" data-en="Verses to repeat every day until they are memorized and mastered">آيات ينبغي كل يوم تكرارها حتى يتم حفظها وإتقانها</a>
+    <span class="f-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#c9a15b"/></svg></span>
+    <a href="https://www.youtube.com/playlist?list=PLIq6I9wyJZGU" target="_blank" rel="noopener" data-ar="التحفيزات وإجابات لأسئلة المعلمين والمعلمات" data-en="Motivation and answers to parents' and teachers' questions">التحفيزات وإجابات لأسئلة المعلمين والمعلمات</a>
+  </div>
+  <span class="f-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12.00 2.80 L13.38 8.67 L18.51 5.49 L15.33 10.62 L21.20 12.00 L15.33 13.38 L18.51 18.51 L13.38 15.33 L12.00 21.20 L10.62 15.33 L5.49 18.51 L8.67 13.38 L2.80 12.00 L8.67 10.62 L5.49 5.49 L10.62 8.67 Z" fill="#c9a15b"/></svg></span>
+  <div class="f-line2" data-ar="وللمزيد تابعنا وتواصل معنا على" data-en="For more, follow us and get in touch on">وللمزيد تابعنا وتواصل معنا على</div>
+  <div class="f-social">
+    <a class="fs-link" href="https://www.youtube.com/playlist?list=PLZnZ0xoRBnoA" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#e5342a"/><path d="M9.6 8.2 16 12l-6.4 3.8z" fill="#fff"/></svg></a>
+    <a class="fs-link" href="https://whatsapp.com/channel/0029Vb8Cf6u5EjxsXmv5K63w" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25d366"/><g transform="translate(1.6,1.6) scale(0.87)"><path d="M8.6 7.2c-.3 0-.6.1-.8.4-.3.4-.9 1.1-.9 2.2s.7 2.2 1 2.7c.4.6 1.9 3 4.6 4 2.2.8 2.7.7 3.2.6.6-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.2-.5-2.2-1.4-.8-.7-1.3-1.6-1.5-1.9-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4z" fill="#fff"/></g></svg></a>
+    <a class="fs-link" href="https://t.me/shahrayyn" target="_blank" rel="noopener" aria-label="تلجرام"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><g transform="translate(3.6,3.6) scale(0.7)"><path d="M21 4 2.8 11.2c-.9.3-.9 1.5.1 1.8l4.3 1.3 1.6 5c.2.7 1.1.9 1.6.3l2.4-2.6 4.4 3.2c.7.5 1.7.1 1.9-.7L22.6 5c.2-1-.6-1.6-1.6-1z" fill="#fff"/></g></svg></a>
+  </div>
+  <a class="f-handle" href="https://t.me/shahrayyn" target="_blank" rel="noopener">@shahrayyn</a>
+  <div class="f-note" id="f-note"></div>
+  <div class="f-contact" data-ar="لتواصل معنا" data-en="Contact us">لتواصل معنا</div>
+</footer>
+
+<script>
+(function () {
+  function $(i){return document.getElementById(i)||document.createElement("input")}
+  var TXT = {
+    ar: { about: 'عن المنصة', search: 'ابحث عن درس أو رقم صفحة…', clear: 'مسح البحث', empty: 'لا توجد دروس مطابقة للبحث.', cont: 'تابع من حيث توقفت', start: 'ابدأ من الصفحة ٦', page: 'الصفحة', done: 'مكتمل', skip: 'تجاوز إلى المحتوى', guide: 'دليل الاستخدام', note: 'بياناتك التعليمية محفوظة على جهازك فقط.', lessons: 'درسًا', b1: 'بلا موسيقى', b2: 'عربي وإنجليزي', b3: 'تقدمك محفوظ على جهازك', b4: 'متابعة الطلاب', navAria: 'فهرس صفحات الدروس', mistake: 'علاج الأخطاء' },
+    en: { about: 'About the platform', search: 'Search for a lesson or page number…', clear: 'Clear search', empty: 'No lessons match your search.', cont: 'Continue where you left off', start: 'Start at page 6', page: 'Page', done: 'done', skip: 'Skip to content', guide: 'User guide', note: 'Your learning data stays on your device only.', lessons: 'lessons', b1: 'No music', b2: 'Arabic and English', b3: 'Progress saved on your device', b4: 'Student tracking', navAria: 'Lesson index', mistake: 'Mistake practice' }
+  };
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function num(n, isAr) { return isAr ? String(n).replace(/\d/g, function (d) { return AR_DIGITS[d]; }) : String(n); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function isAr() { return !window.i18n || i18n.getLocale() === 'ar'; }
+  function cardHtml(n, loc) {
+    var T = TXT[loc], C = NBCatalog;
+    var title = C.title(n, loc);
+    var label = n === 'remediation' ? '0' : String(n);
+    var href = 'pages/' + n + '.html';
+    var badge = n === 'remediation' ? T.mistake : (T.page + ' ' + num(n, loc === 'ar'));
+    return '<li class="card-item" data-page="' + n + '" data-search="' + esc((C.title(n, 'ar') + ' ' + C.title(n, 'en') + ' ' + n).toLowerCase()) + '">' +
+      '<a href="' + href + '" class="lesson-card" aria-label="' + esc(badge + ': ' + title) + '">' +
+      '<div class="card-num" aria-hidden="true">' + (n === 'remediation' ? (loc === 'ar' ? '\u0660' : '0') : num(n, loc === 'ar')) + '</div>' +
+      '<div class="card-info"><span class="card-badge">' + esc(badge) + '</span><h3 class="card-title">' + esc(title) + '</h3></div>' +
+      '<div class="card-arrow" aria-hidden="true">' + (loc === 'ar' ? '\u2190' : '\u2192') + '</div></a></li>';
+  }
+  var ABOUT = {
+    ar: {
+      tag: 'في شهرين وترى الأثر بإذن الله',
+      sub: '(شهران مع نور البيان وفتح الرحمن للتأسيس في العربية وتجويد القرآن)',
+      p1: 'برنامج مجاني للصغار والكبار والعجم.',
+      p2: 'نعتني بتصحيح القراءة وإتقان التجويد والتلاوة.',
+      poem: ['نخدم فتح الرحمن ونور البيان', 'بلا موسيقى وأغاني وألحان', 'نزرع القيم وننشر الإحسان', 'بأسلوب بديع وشيّق لجميع الفئام', 'لنخرج جيلًا يحمل هم الإسلام', 'ويعلم القرآن وسنة خير الأنام', 'عليه أفضل صلاة وأزكى سلام', 'على أكمل وجه وأتم إسهام'],
+      p3: 'البرنامج لخدمة أهل القرآن والسنة واللغة العربية، يحق للجميع الاستفادة منه استفادة ذاتية وأسرية ومدرسية ومجتمعية وإسلامية، بارك الله فيمن استفاد وأفاد منه ودل عليه وكان سببًا في كل جزء منه.',
+      verse: 'لَقَدْ أَنزَلْنَا إِلَيْكُمْ كِتَابًا فِيهِ ذِكْرُكُمْ ۖ أَفَلَا تَعْقِلُونَ',
+      tafsir: '﴿فِيهِ ذِكْرُكُمْ﴾ قال ابن سعدي: أي شرفكم وفخركم وارتفاعكم.',
+      end: 'طبتم يا أهل العلم والقرآن.'
+    },
+    en: {
+      tag: 'In Shahrayn you see the impact, by Allah permission',
+      sub: '(Shahrayn with Nur Al-Bayan and Fath Al-Rahman: foundations in Arabic and Quran recitation with tajweed)',
+      p1: 'A free program for the young, the old, and non-Arabic speakers.',
+      p2: 'We care for correcting reading and mastering tajweed and recitation.',
+      poem: ['We serve Fath Al-Rahman and Nur Al-Bayan', 'with no music, no songs and no melodies.', 'We plant values and spread ihsan', 'in a beautiful, engaging style for all ages,', 'to bring out a generation that carries the concern of Islam,', 'knowing the Quran and the Sunnah of the best of creation,', 'upon him the best of prayers and the purest peace,', 'in the fullest way and with the most complete share.'],
+      p3: 'The program serves the people of the Quran, the Sunnah and the Arabic language. Everyone may benefit from it on their own, with their family, at school, in the community and in Islamic work. May Allah bless whoever benefits from it, benefits others through it, points people to it, and is a cause in every part of it.',
+      verse: 'Indeed, We have sent down to you a Book in which is your mention. Will you not then reason? (Al-Anbiya 10)',
+      tafsir: 'In it is your mention, said Ibn Saadi: that is, your honour, your pride and your rise.',
+      end: 'Blessed are you, people of knowledge and the Quran.'
+    }
+  };
+  function aboutHtml(loc) {
+    var A = ABOUT[loc === 'ar' ? 'ar' : 'en'];
+    return '<p class="about-tag">' + esc(A.tag) + '</p>' +
+      '<p class="about-sub">' + esc(A.sub) + '</p>' +
+      '<p class="about-p">' + esc(A.p1) + '</p>' +
+      '<p class="about-p">' + esc(A.p2) + '</p>' +
+      '<div class="about-poem">' + A.poem.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>' +
+      '<p class="about-p">' + esc(A.p3) + '</p>' +
+      '<div class="about-verse">' + esc(A.verse) + '</div>' +
+      '<p class="about-tafsir">' + esc(A.tafsir) + '</p>' +
+      '<p class="about-end">' + esc(A.end) + '</p>';
+  }
+  function render() {
+    var loc = isAr() ? 'ar' : 'en', T = TXT[loc], C = NBCatalog, html = '';
+    C.units.forEach(function (u) {
+      var pages = u.pages || [];
+      if (!u.pages) for (var n = u.from; n <= u.to; n++) pages.push(n);
+      html += '<section class="unit" data-unit="' + u.id + '"><div class="stage-heading"><h2>' + esc(loc === 'ar' ? u.ar : u.en) + '</h2><span class="unit-count" data-total="' + pages.length + '"></span></div><ul class="grid-container" role="list">' +
+        pages.map(function (n) { return cardHtml(n, loc); }).join('') + '</ul></section>';
+    });
+    $('lessons-root').innerHTML = html;
+    $('about-h').textContent = T.about;
+    $('about-body').innerHTML = aboutHtml(loc);
+    $('hero-title').textContent = i18n.t('platform_name');
+    $('hero-sub').textContent = i18n.t('platform_intro');
+    $('f-name').textContent = i18n.t('platform_name');
+    $('f-intro').textContent = i18n.t('platform_intro');
+    var tl=$('teacher-lbl'); if(tl) tl.textContent = isAr() ? 'إدارة المعلم' : 'Teacher management';
+    var gl=$('games-lbl'); if(gl) gl.textContent = isAr() ? 'الألعاب' : 'Games';
+    var te=$('test-lbl'); if(te) te.textContent = isAr() ? 'اختبر نفسك' : 'Test yourself';
+    var ll=$('lib-lbl'); if(ll) ll.textContent = isAr() ? 'مكتبة الكتب' : 'Book library';
+    $('f-note').textContent = T.note;
+    document.querySelectorAll('.site-footer [data-en]').forEach(function(e){ e.textContent = e.getAttribute(loc === 'ar' ? 'data-ar' : 'data-en'); });
+    $('skip-link').textContent = T.skip;
+    $('nav-h').textContent = T.navAria;
+    $('lessons-nav').setAttribute('aria-label', T.navAria);
+    var inp = $('lesson-search'); inp.placeholder = T.search; inp.setAttribute('aria-label', T.search);
+    $('search-clear').setAttribute('aria-label', T.clear);
+    $('search-empty').textContent = T.empty;
+    document.title = i18n.t('platform_name');
+    document.documentElement.lang = loc;
+    var meta = i18n.getActiveMeta ? i18n.getActiveMeta() : { dir: loc === 'ar' ? 'rtl' : 'ltr' };
+    document.documentElement.dir = meta.dir;
+    var lb = $('lang-switch-text'); if (lb) lb.textContent = loc === 'ar' ? 'English' : 'العربية';
+    var lbtn = $('lang-switch-btn'); if (lbtn) lbtn.setAttribute('aria-label', loc === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    applyFilter();
+    refreshProgress();
+  }
+  function applyFilter() {
+    var q = $('lesson-search').value.trim().toLowerCase();
+    var any = false;
+    document.querySelectorAll('.unit').forEach(function (u) {
+      var shown = 0;
+      u.querySelectorAll('.card-item').forEach(function (li) {
+        var ok = !q || li.getAttribute('data-search').indexOf(q) !== -1;
+        li.classList.toggle('hidden', !ok); if (ok) shown++;
+      });
+      u.classList.toggle('hidden', shown === 0); if (shown) any = true;
+    });
+    $('search-empty').classList.toggle('hidden', any);
+    $('search-clear').classList.toggle('hidden', !q);
+  }
+  function refreshProgress() {
+    var loc = isAr() ? 'ar' : 'en', T = TXT[loc];
+    if (typeof studentManager !== 'undefined' && studentManager.updateIndexBadges) studentManager.updateIndexBadges();
+    var last = null;
+    document.querySelectorAll('.unit').forEach(function (u) {
+      var total = u.querySelectorAll('.card-item').length, done = 0;
+      u.querySelectorAll('.card-item').forEach(function (li) { if (li.querySelector('.nb-student-lesson-badge')) { done++; var p = li.getAttribute('data-page'); if (p !== 'remediation') last = Math.max(last || 0, +p); } });
+      var c = u.querySelector('.unit-count'); if (c) c.textContent = done ? (num(done, loc === 'ar') + ' / ' + num(total, loc === 'ar') + ' ' + T.done) : (num(total, loc === 'ar') + ' ' + (loc === 'ar' ? 'صفحة' : 'pages'));
+    });
+    var b = $('continue-btn');
+    var next = last ? Math.min(95, last + 1) : 6;
+    b.href = 'pages/' + next + '.html';
+    b.textContent = last ? (T.cont + ' \u2022 ' + T.page + ' ' + num(next, loc === 'ar')) : T.start;
+    b.classList.remove('hidden');
+  }
+  window.nbIndexRefresh = refreshProgress;
+  document.addEventListener('DOMContentLoaded', function () {
+    var ready = function () {
+      if (!window.i18n || !window.NBCatalog || !i18n._locales || !i18n._locales.en) { return setTimeout(ready, 30); }
+      render();
+      $('lesson-search').addEventListener('input', applyFilter);
+      $('search-clear').addEventListener('click', function () { var i = $('lesson-search'); i.value = ''; applyFilter(); i.focus(); });
+      window.addEventListener(NBContracts.EVENTS.LOCALE_CHANGED, function () { render(); if (typeof rosterManager !== 'undefined') rosterManager.updateHeaderBar(); });
+      ['STUDENT_CHANGED', 'STUDENT_PROGRESS_UPDATED', 'LESSON_COMPLETED', 'STUDENT_UPDATED', 'STUDENT_DELETED'].forEach(function (k) { if (NBContracts.EVENTS[k]) window.addEventListener(NBContracts.EVENTS[k], function () { setTimeout(refreshProgress, 0); }); });
+      if (typeof rosterManager !== 'undefined') rosterManager.updateHeaderBar();
+      if (typeof i18n.translateDOM === 'function') i18n.translateDOM();
+    };
+    ready();
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+    }
+  });
+})();
+</script>
+<script>
+(function () {
+  var target = Date.UTC(2027, 1, 7, 22, 0, 0); /* 1 Ramadan 1448 = Monday 8 Feb 2027, 00:00 Cairo (UTC+2) */
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n) { return String(n).padStart(2, '0').replace(/\d/g, function (d) { return AR[d]; }); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    var en = window.i18n && i18n.getLocale && i18n.getLocale() === 'en';
+    var left = Math.max(0, target - Date.now());
+    var d = Math.floor(left / 86400000), h = Math.floor(left % 86400000 / 3600000), m = Math.floor(left % 3600000 / 60000), sec = Math.floor(left % 60000 / 1000);
+    var f = en ? pad : ar;
+    var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+    set('rm-days', en ? d : String(d).replace(/\d/g, function (x) { return AR[x]; }));
+    set('rm-d', f(d)); set('rm-h', f(h)); set('rm-m', f(m)); set('rm-s', f(sec));
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+<script src="shared/team-badge.js" defer></script>
+</body>
+</html>

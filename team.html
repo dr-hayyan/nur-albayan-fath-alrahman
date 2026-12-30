@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فريق العمل | نور البيان وفتح الرحمن</title>
+<meta name="description" content="فريق التطوير والبرمجة والمراجعة العلمية لمنظومة نور البيان التفاعلية.">
+<link rel="icon" href="shared/vendor/logo-mark.png" type="image/png">
+<link rel="stylesheet" href="shared/core.css">
+<style>
+  :root{
+    --cream:#fbf3df; --navy:#0b3a6c; --green:#0f7a4a; --gold:#c9a15b;
+    --ink:#183a5a; --muted:#5b7186; --card:#fffdf6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Tajawal","Segoe UI",system-ui,sans-serif;
+    line-height:1.9; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:18px 16px 56px}
+  .topbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+  .back{
+    display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:6px 16px;
+    background:#fff; border:1.5px solid var(--gold); border-radius:999px;
+    color:var(--navy); font-weight:700; font-size:.95rem; text-decoration:none;
+  }
+  .back:hover{background:var(--cream)}
+  .brand{display:flex; align-items:center; gap:8px; margin-inline-start:auto}
+  .brand img{width:30px; height:28px}
+  .brand b{color:var(--navy); font-size:.95rem}
+  header.page{text-align:center; padding:6px 0 18px}
+  header.page .kicker{
+    display:inline-block; background:#fff; border:1.5px solid var(--gold); color:var(--gold);
+    font-weight:700; font-size:.8rem; padding:2px 14px; border-radius:999px; margin-bottom:10px;
+  }
+  header.page h1{
+    margin:0 0 8px; color:var(--navy); font-size:clamp(1.5rem,5.2vw,2.15rem); font-weight:800; line-height:1.4;
+  }
+  header.page p{margin:0; color:var(--muted); font-size:.95rem}
+  section.card{
+    background:var(--card); border:1.5px solid #e6d7b0; border-radius:20px;
+    padding:18px 16px; margin:0 0 16px; box-shadow:0 2px 0 rgba(201,161,91,.25);
+  }
+  section.card > h2{
+    margin:0 0 10px; font-size:1.12rem; color:var(--navy); font-weight:800;
+    padding-bottom:8px; border-bottom:2px solid var(--gold); display:inline-block;
+  }
+  section.card p{margin:0 0 10px}
+  .lead{font-size:1rem}
+  .person{margin:16px 0 0}
+  .person:first-of-type{margin-top:6px}
+  .role{
+    display:inline-block; background:rgba(15,122,74,.1); color:var(--green);
+    font-size:.76rem; font-weight:700; padding:1px 10px; border-radius:999px; margin-bottom:6px;
+  }
+  .person h3{margin:0 0 6px; font-size:1.16rem; color:var(--navy); font-weight:800}
+  .person .desc{margin:0 0 10px; color:var(--ink)}
+  .dua-quote{
+    margin:12px 0; padding:12px 14px; border-inline-start:4px solid var(--gold);
+    background:rgba(201,161,91,.12); border-radius:12px; font-weight:700; color:var(--navy);
+  }
+  .contact{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0; padding:0; list-style:none}
+  .contact li{display:flex}
+  .contact-row a{
+    display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:4px 12px;
+    background:#fff; border:1.5px solid #e6d7b0; border-radius:12px;
+    color:var(--navy); font-weight:700; font-size:.9rem; text-decoration:none; direction:ltr; unicode-bidi:plaintext;
+  }
+  .contact-row a:hover{border-color:var(--gold); background:var(--cream)}
+  .contact .lbl{color:var(--muted); font-weight:700; font-size:.9rem; align-self:center; margin-inline-end:2px}
+  .contact-row{display:flex; align-items:center; gap:8px; margin:6px 0 0; flex-wrap:wrap}
+  .contact-row .lbl{color:var(--muted); font-weight:700; font-size:.9rem}
+  .reviewers{display:grid; gap:12px; grid-template-columns:1fr}
+  @media(min-width:640px){ .reviewers{grid-template-columns:1fr 1fr} }
+  .rev{background:#fff; border:1.5px solid #eee3c8; border-radius:16px; padding:12px 14px}
+  .rev h3{margin:4px 0 6px; font-size:1.02rem; color:var(--navy)}
+  .rev .desc{margin:0; font-size:.92rem; color:var(--ink)}
+  .rev .faculty{margin:2px 0 6px; font-size:.84rem; color:var(--muted); font-weight:700}
+  .closing{
+    margin:22px 0 0; text-align:center; background:linear-gradient(180deg,#fffdf6,#f7eed6);
+    border:2px solid var(--gold); border-radius:20px; padding:18px 16px;
+  }
+  .closing .dua{
+    margin:0 0 12px; font-size:1.02rem; font-weight:800; color:var(--navy); line-height:1.9;
+  }
+  .closing .stamp{margin:0; font-size:.9rem; font-weight:700; color:var(--green)}
+  .footline{text-align:center; margin-top:16px; font-size:.8rem; color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html" aria-label="رجوع إلى الصفحة الرئيسية">→ رجوع</a>
+    <div class="brand"><img src="shared/vendor/logo-mark.png" alt=""><b>نور البيان</b></div>
+  </div>
+
+  <header class="page">
+    <span class="kicker">فريق العمل</span>
+    <h1>فريق التطوير والبرمجة</h1>
+    <p>قامت هذه المنظومة الرقمية المباركة على جهود متكاملة تجمع بين أصالة المنهج التربوي لنور البيان وهندسة الويب الحديثة، لخدمة كتاب الله وتعليم الناشئة القراءة السليمة، وتم تطوير العمل من منصة شهرين وإضافة كتاب فتح الرحمن وبعض الألعاب التعليمية.</p>
+  </header>
+
+  <section class="card">
+    <h2>صاحب الفكرة والمطور الأصلي</h2>
+    <div class="person">
+      <h3>فضيلة الشيخ جهاد الصياد</h3>
+      <p class="desc">صاحب فكرة رقمنة صفحات نور البيان والمطور للنسخة الأولى، وواضع الشكل الحالي للصفحات بهذا المظهر وهذا التقسيم، وحامل لواء نشر التعليم التفاعلي لحروف القرآن.</p>
+      <p class="dua-quote">«نسألكم الدعاء لأخي محمد بالرحمة والمغفرة»</p>
+      <div class="contact-row"><span class="lbl">الهاتف / واتساب:</span><a href="tel:+201147992249">01147992249</a></div>
+      <div class="contact-row"><span class="lbl">البريد الإلكتروني:</span><a href="mailto:gehadnagah789@gmail.com">gehadnagah789@gmail.com</a></div>
+      <div class="contact-row"><span class="lbl">تيليجرام:</span><a href="https://t.me/ShaikhGehad" target="_blank" rel="noopener">@ShaikhGehad</a></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>هندسة البرمجيات وتدقيق المعايير</h2>
+    <div class="person">
+      <h3>الشيخ كمال ياسر</h3>
+      <p class="desc">مهندس المنظومة، القائم على إعادة الهيكلة المعمارية، وتدقيق الرسم العثماني والمطابقة المصحفية الشاملة، وبناء محرك الألعاب وبنك الأخطاء ونظام المتابعة دون اتصال (PWA).</p>
+      <div class="contact-row"><span class="lbl">البريد الإلكتروني:</span><a href="mailto:kamalyaser31@gmail.com">kamalyaser31@gmail.com</a></div>
+      <div class="contact-row"><span class="lbl">تيليجرام:</span><a href="https://t.me/kamalyaser31" target="_blank" rel="noopener">@kamalyaser31</a></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>هيئة المراجعة والتدقيق العلمي</h2>
+    <p class="lead">لأن العمل يمسّ كتاب الله عز وجل وأحكام تلاوته، تخضع كافة صفحات المنظومة وتدريباتها للمراجعة الدقيقة والتحقيق المستمر على أيدي نخبة من المشايخ وأهل الإتقان في علوم القرآن والقراءات والتجويد.</p>
+    <div class="reviewers">
+      <div class="rev">
+        <span class="role">مراجعة وتدقيق</span>
+        <h3>خالد الوحش</h3>
+        <p class="desc">مراجعة وتدقيق صفحات المنظومة وضبط الشواهد والتدريبات التعليمية.</p>
+      </div>
+      <div class="rev">
+        <span class="role">مراجعة وتدقيق</span>
+        <h3>إبراهيم سالم</h3>
+        <p class="desc">مراجعة وتدقيق صفحات المنظومة وضبط الشواهد والتدريبات التعليمية.</p>
+      </div>
+      <div class="rev">
+        <span class="role">مراجعة وتدقيق</span>
+        <h3>مريم هلال</h3>
+        <p class="desc">مراجعة وتدقيق صفحات المنظومة وضبط الشواهد والتدريبات التعليمية.</p>
+      </div>
+      <div class="rev">
+        <span class="role">مراجعة وتدقيق</span>
+        <h3>علياء علي</h3>
+        <p class="desc">مراجعة وتدقيق صفحات المنظومة وضبط الشواهد والتدريبات التعليمية.</p>
+        <div class="contact-row"><span class="lbl">واتساب:</span><a href="tel:+201558204586">+201558204586</a></div>
+      </div>
+      <div class="rev">
+        <span class="role">مراجعة وتدقيق</span>
+        <h3>منى محمد السيد</h3>
+        <p class="desc">مراجعة وتدقيق صفحات المنظومة وضبط الشواهد والتدريبات التعليمية.</p>
+      </div>
+      <div class="rev">
+        <span class="role">مراجعة وتدقيق</span>
+        <h3>أمل عماد الدين</h3>
+        <p class="desc">مراجعة وتدقيق صفحات المنظومة وضبط الشواهد والتدريبات التعليمية.</p>
+      </div>
+      <div class="rev">
+        <span class="role">مراجعة وتدقيق</span>
+        <h3>محمود فؤاد</h3>
+        <p class="desc">مراجعة وتدقيق صفحات المنظومة وضبط الشواهد والتدريبات التعليمية.</p>
+        <div class="contact-row"><span class="lbl">الهاتف / واتساب:</span><a href="tel:+201113370063">+201113370063</a></div>
+        <div class="contact-row"><span class="lbl">البريد الإلكتروني:</span><a href="mailto:m1fouad@gmail.com">m1fouad@gmail.com</a></div>
+      </div>
+      <div class="rev">
+        <span class="role">مراجعة وتدقيق</span>
+        <h3>عائشة ربيع عبد المنعم</h3>
+        <p class="faculty">كلية اللغات والترجمة • قسم الدراسات الإسلامية باللغة الإنجليزية • جامعة الأزهر</p>
+        <p class="desc">مراجعة وتدقيق صفحات المنظومة وضبط الشواهد والتدريبات التعليمية.</p>
+        <div class="contact-row"><span class="lbl">الهاتف / واتساب:</span><a href="tel:+201065671380">01065671380</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>المنهجية العلمية وضبط الرسم</h2>
+    <p><b>مرجعية مصحف المدينة النبوية:</b> اعتماد رواية حفص عن عاصم من طريق الشاطبية، وضبط مواضع السكون المستدير، والتنوين المتتابع، وميمات الإقلاب، وحروف المد الطبيعي والفرعي وفق قواعد الرسم العثماني المحققة.</p>
+    <p><b>التدرج التربوي لمنهج نور البيان:</b> الالتزام بالترتيب المنهجي المعتمد في كتاب نور البيان (من الحركات المفردة، مروراً بالمدود والتنوين والسكون والشدات، حتى القواعد التجويدية المتقدمة).</p>
+  </section>
+
+  <div class="closing">
+    <p class="dua">لا تنسوا الدعاء للشيخ جهاد الصياد ووالديه وإخوانه وفريق العمل الباذلين معه ولكل من نشر المنصة.</p>
+    <p class="stamp">منظومة نور البيان التفاعلية • وقف تعليمي لوجه الله تعالى</p>
+  </div>
+
+  <p class="footline">نور البيان وفتح الرحمن</p>
+</div>
+</body>
+</html>

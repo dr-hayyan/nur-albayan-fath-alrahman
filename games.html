@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ألعاب نور البيان | Nur Al-Bayan Games</title>
+<meta name="theme-color" content="#0f7a4a">
+<link rel="preload" href="shared/vendor/fonts/tajawal-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="shared/vendor/logo-mark.png" type="image/png">
+<link rel="stylesheet" href="shared/core.css">
+<link rel="stylesheet" href="shared/css/arcade.css">
+<script src="shared/contracts.js" defer></script>
+<script src="shared/store.js" defer></script>
+<script src="shared/i18n.js" defer></script>
+<script src="shared/catalog.js" defer></script>
+<script src="shared/dots.js" defer></script>
+<script src="shared/locales/ar.js" defer></script>
+<script src="shared/locales/en.js" defer></script>
+<script src="shared/settings-values.js" defer></script>
+<script src="shared/settings-dialog.js" defer></script>
+<script src="shared/settings.js" defer></script>
+<script src="shared/sound.js" defer></script>
+<script src="shared/sfx.js" defer></script>
+<script src="shared/student-repository.js" defer></script>
+<script src="shared/student-progress.js" defer></script>
+<script src="shared/mistake-bank.js" defer></script>
+<script src="shared/student-backup.js" defer></script>
+<script src="shared/index-progress-view.js" defer></script>
+<script src="shared/student-manager.js" defer></script>
+<script src="shared/student-games.js" defer></script>
+<script src="shared/roster-views.js" defer></script>
+<script src="shared/student-report.js" defer></script>
+<script src="shared/roster-manager.js" defer></script>
+<script src="shared/wordbank.js" defer></script>
+<script src="shared/fath-data.js" defer></script>
+<script src="shared/arcade-scenes.js" defer></script>
+<script src="shared/arcade.js" defer></script>
+</head>
+<body class="gx-page">
+<header class="gx-head">
+  <a class="gx-home" href="index.html" id="gx-home-link"><img src="shared/vendor/logo-mark.png" alt="" width="36" height="36"><span id="gx-home-lbl">الرئيسية</span></a>
+  <div class="gx-head-actions">
+    <button type="button" class="gx-btn gx-btn-light" onclick="rosterManager.open()" id="gx-roster-btn">الطلاب</button>
+    <button type="button" class="gx-btn gx-btn-light" onclick="i18n.toggleLocale()" id="gx-lang-btn">English</button>
+  </div>
+</header>
+<main class="gx-main">
+  <h1 id="gx-title">ألعاب نور البيان</h1>
+  <p class="gx-lead" id="gx-lead"></p>
+  <div id="gx-root"></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function ready() { return window.NBArcade && window.studentManager && window.StudentGames && window.NBWords && window.i18n; }
+  function labels() {
+    var en = i18n.getLocale() === 'en';
+    document.title = en ? 'Nur Al-Bayan Games' : 'ألعاب نور البيان';
+    document.getElementById('gx-title').textContent = en ? 'Nur Al-Bayan Games' : 'ألعاب نور البيان';
+    document.getElementById('gx-lead').textContent = en ? 'Practise letters, vowels and madd with short games built from the book lessons.' : 'تدرّب على الحروف والحركات والمدود بألعاب قصيرة مبنية على دروس الكتاب.';
+    document.getElementById('gx-home-lbl').textContent = en ? 'Home' : 'الرئيسية';
+    document.getElementById('gx-roster-btn').textContent = en ? 'Students' : 'الطلاب';
+    document.getElementById('gx-lang-btn').textContent = en ? 'العربية' : 'English';
+  }
+  var n = 0, iv = setInterval(function () {
+    if (ready() || ++n > 100) {
+      clearInterval(iv); if (!ready()) return;
+      try { studentManager.init(); } catch (e) {}
+      labels(); window.addEventListener('nb:locale-changed', labels);
+      NBArcade.init(document.getElementById('gx-root'));
+    }
+  }, 40);
+});
+</script>
+<script src="shared/team-badge.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "id": "./",
+  "name": "منصة شهرين المختصرة الذكية",
+  "short_name": "شهرين",
+  "description": "منصة تفاعلية للتأسيس في العربية والقرآن بلا موسيقى",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf3df",
+  "theme_color": "#0b3a6c",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "shared/vendor/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "فهرس الدروس",
+      "short_name": "الرئيسية",
+      "description": "الانتقال إلى فهرس الدروس",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "shared/vendor/icon.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "بنك الأخطاء التراكمي",
+      "short_name": "بنك الأخطاء",
+      "description": "جلسة مركّزة لعلاج الأخطاء",
+      "url": "./pages/remediation.html",
+      "icons": [
+        {
+          "src": "shared/vendor/icon.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "الصفحة ٦",
+      "short_name": "الصفحة 6",
+      "description": "تدريب أشكال الحروف",
+      "url": "./pages/6.html",
+      "icons": [
+        {
+          "src": "shared/vendor/icon.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ]
+}

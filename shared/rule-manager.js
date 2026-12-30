@@ -30,7 +30,7 @@ const ruleManager = {
         if (typeof window !== 'undefined' && window.PAGE_CONFIG && Array.isArray(window.PAGE_CONFIG.rules) && window.PAGE_CONFIG.rules.length > 0) {
             return true;
         }
-        if (typeof window !== 'undefined' && window.RULES_REGISTRY) {
+        if (typeof window !== 'undefined' && window.RULES_REGISTRY && !(window.PAGE_CONFIG && window.PAGE_CONFIG.book === 'fath')) {
             const enRules = window.RULES_REGISTRY.en && window.RULES_REGISTRY.en[page];
             const arRules = window.RULES_REGISTRY.ar && window.RULES_REGISTRY.ar[page];
             return Boolean((enRules && enRules.length > 0) || (arRules && arRules.length > 0));
@@ -51,7 +51,7 @@ const ruleManager = {
         }
 
         // 2. فحص السجل المركزي مع مسار الرجوع التلقائي المرن (Graceful Fallback Cascade)
-        if (typeof window !== 'undefined' && window.RULES_REGISTRY) {
+        if (typeof window !== 'undefined' && window.RULES_REGISTRY && !(window.PAGE_CONFIG && window.PAGE_CONFIG.book === 'fath')) {
             // أ. محاولة جلب قواعد اللغة النشطة
             if (window.RULES_REGISTRY[currentLang] && Array.isArray(window.RULES_REGISTRY[currentLang][page])) {
                 return window.RULES_REGISTRY[currentLang][page];
@@ -117,60 +117,24 @@ const ruleManager = {
     render() {
         const rules = this.getRules();
         if (rules.length === 0) return;
+        this.step = Math.max(0, Math.min(this.step, rules.length - 1));
+        const data = rules[this.step], last = this.step === rules.length - 1;
+        const pick = v => Array.isArray(v) ? v[i18n.getLocale() === 'en' ? 1 : 0] : (v || '');
+        const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
 
-        if (this.step < 0) this.step = 0;
-        if (this.step >= rules.length) this.step = rules.length - 1;
-
-        const data = rules[this.step];
-        if (!data) return;
-
-        const indicator = document.getElementById('rule-step-indicator');
-        if (indicator) {
-            const isSingle = (rules.length === 1);
-            if (isSingle) {
-                indicator.innerText = typeof i18n !== 'undefined' ? i18n.t("rule_step_single", "Lesson Rule 📖") : "Lesson Rule 📖";
-            } else {
-                indicator.innerText = typeof i18n !== 'undefined'
-                    ? i18n.t("rule_step_indicator", `Rule ${this.step + 1} of ${rules.length}`, { current: this.step + 1, total: rules.length })
-                    : `Rule ${this.step + 1} of ${rules.length}`;
-            }
-        }
-
-        const titleEl = document.getElementById('rule-title');
-        if (titleEl) titleEl.innerText = data.title || '';
-
-        const descEl = document.getElementById('rule-desc');
-        if (descEl) descEl.innerText = data.desc || '';
-
-        const bigText = document.getElementById('rule-big-text');
-        if (bigText) {
-            this.safeSetHTML(bigText, data.html || '');
-        }
-
-        const prevBtn = document.getElementById('rule-prev-btn');
-        if (prevBtn) {
-            prevBtn.classList.toggle('hidden', this.step === 0);
-            const prevText = typeof i18n !== 'undefined' ? i18n.t("prev_rule", "Previous ⬅") : "Previous ⬅";
-            prevBtn.innerText = prevText;
-        }
-
-        const nextBtn = document.getElementById('rule-next-btn');
-        if (nextBtn) {
-            const isLastStep = (this.step === rules.length - 1);
-            nextBtn.innerText = isLastStep
-                ? (typeof i18n !== 'undefined' ? i18n.t("start_challenge", "Start Challenge 🚀") : "Start Challenge 🚀")
-                : (typeof i18n !== 'undefined' ? i18n.t("next_rule", "Next Rule ➡") : "Next Rule ➡");
-
-            // فئات التنسيق الأساسية وتبديل الحالات
-            nextBtn.classList.toggle('animate-pulse', isLastStep);
-            nextBtn.classList.toggle('bg-gradient-to-r', isLastStep);
-            nextBtn.classList.toggle('from-emerald-500', isLastStep);
-            nextBtn.classList.toggle('to-teal-600', isLastStep);
-            nextBtn.classList.toggle('hover:from-emerald-600', isLastStep);
-            nextBtn.classList.toggle('hover:to-teal-700', isLastStep);
-            nextBtn.classList.toggle('bg-emerald-500', !isLastStep);
-            nextBtn.classList.toggle('hover:bg-emerald-600', !isLastStep);
-        }
+        set('rule-step-indicator', rules.length === 1
+            ? i18n.t('rule_step_single')
+            : i18n.t('rule_step_indicator', null, { current: NBBooks.num(this.step + 1), total: NBBooks.num(rules.length) }));
+        set('rule-title', data.page ? NBBooks.current().title(data.page, i18n.getLocale()) : pick(data.title));
+        set('rule-desc', pick(data.desc));
+        set('rule-prev-btn', i18n.t('prev_rule'));
+        set('rule-next-btn', last ? i18n.t('start_challenge') : i18n.t('next_rule'));
+        const prev = document.getElementById('rule-prev-btn');
+        if (prev) prev.classList.toggle('hidden', this.step === 0);
+        // قواعد فتح الرحمن تُعرض معها أمثلة من كلمات الصفحة نفسها
+        const html = data.html || (typeof dataset !== 'undefined'
+            ? dataset.slice(0, 4).map(d => `<span class="rl-ex">${d.w}</span>`).join(' ') : '');
+        this.safeSetHTML(document.getElementById('rule-big-text'), html);
     },
 
     next() {

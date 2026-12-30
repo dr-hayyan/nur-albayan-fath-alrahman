@@ -1,6 +1,12 @@
 (function (global) {
     'use strict';
 
+    /* the seconds left, in the digits of the page language */
+    function clockText(sec) {
+        const t = NBBooks.num(sec.toFixed(1));
+        return i18n.getLocale() === 'en' ? t : t.replace('.', '٫');
+    }
+
     const LessonSession = {
     recordMistake(origIndex) {
         if (origIndex === null || origIndex === undefined) return;
@@ -22,12 +28,12 @@
         }
         this.clock = dur;
         const el = document.getElementById('timer-val');
-        if (el) el.innerText = this.clock.toFixed(1);
+        if (el) el.innerText = clockText(this.clock);
         if (this.timer) clearInterval(this.timer);
         this.timer = setInterval(() => {
             this.clock = Math.max(0, this.clock - 0.1);
             if (this.clock <= 0) { clearInterval(this.timer); this.timer = null; }
-            if (el) el.innerText = this.clock.toFixed(1);
+            if (el) el.innerText = clockText(this.clock);
         }, 100);
     },
 
@@ -74,19 +80,19 @@
                     this.stats.ok++;
                     this.score += res.mastered ? 5 : 2;
                     const feedback = res.mastered ? ((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_mastered') : 'أتقنت الكلمة! 🌟') : ((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_well_done') : 'أحسنت! ⭐');
-                    this.triggerFeedback(feedback, '#1aa267', true);
+                    this.triggerFeedback(feedback, '#14925a', true);
                 } else {
                     this.stats.err++;
-                    this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_needs_practice') : 'تحتاج تدريباً إضافياً ⭐', '#f43f5e', false);
+                    this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_needs_practice') : 'تحتاج تدريباً إضافياً ⭐', '#c8364a', false);
                     if (typeof Sound !== 'undefined' && typeof Sound.fail === 'function') Sound.fail();
                 }
             } else if (isCorrect) {
                 this.stats.ok++;
                 this.score += 2;
-                this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_well_done') : 'أحسنت! ⭐', '#1aa267', true);
+                this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_well_done') : 'أحسنت! ⭐', '#14925a', true);
             } else {
                 this.stats.err++;
-                this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_needs_practice') : 'تحتاج تدريباً إضافياً ⭐', '#f43f5e', false);
+                this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_needs_practice') : 'تحتاج تدريباً إضافياً ⭐', '#c8364a', false);
                 if (typeof Sound !== 'undefined' && typeof Sound.fail === 'function') Sound.fail();
             }
             this.updateScoreUI();
@@ -124,16 +130,13 @@
             const magnif = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_magnificent') : 'Magnificent! ❤️⭐';
             const feedbacks = [`${excWord}! 🌟`, `${perfWord}! 🏆`, wellDone, magnif, '⭐⭐⭐⭐⭐', '❤️❤️❤️❤️❤️'];
             const randomFeedback = feedbacks[Math.floor(Math.random() * feedbacks.length)];
-            this.triggerFeedback(randomFeedback, '#1aa267', true);
+            this.triggerFeedback(randomFeedback, '#14925a', true);
         } else {
             this.stats.err++;
             this.recordMistake(currentItemIdx);
             const penalty = settings.noPenaltyMode ? 0 : ((item.t === 'danger') ? 5 : 2);
             this.score = Math.max(0, this.score - penalty);
-            const feedbackText = settings.noPenaltyMode
-                ? ((item.t === 'danger') ? ((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('warning_danger_penalty') : 'High Focus! ⚠️') : ((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_needs_practice') : 'Needs Practice ⭐'))
-                : ((item.t === 'danger') ? ((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('warning_danger_penalty') : '-5 Warning! ⚠️') : ((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_needs_practice') : '-2 Needs Practice'));
-            this.triggerFeedback(feedbackText, '#f43f5e', false);
+            this.triggerFeedback(i18n.t('fb_needs_practice'), '#c8364a', false);
             if (typeof Sound !== 'undefined' && typeof Sound.fail === 'function') Sound.fail();
         }
 

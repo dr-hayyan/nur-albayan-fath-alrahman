@@ -27,8 +27,8 @@
     '\uD83D\uDCA1': svg('<path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="' + G + '" fill-opacity=".55" stroke="' + N + '" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.8 18.5h4.4M10.5 21h3" fill="none" stroke="' + N + '" stroke-width="1.6" stroke-linecap="round"/>'),
     '\uD83D\uDD4C': svg('<path d="M5 20v-7a7 7 0 0 1 14 0v7z" fill="' + G + '" fill-opacity=".5" stroke="' + N + '" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 3v3" fill="none" stroke="' + N + '" stroke-width="1.6" stroke-linecap="round"/>')
   };
-  var DOT = { '\uD83D\uDD34': 'r', '\uD83D\uDFE1': 'y', '\uD83D\uDD35': 'b' };
-  var SPLIT = /(\uD83D[\uDD34\uDFE1\uDD35])/;
+  var DOT = { '\uD83D\uDD34': 'r', '\uD83D\uDFE1': 'y', '\uD83D\uDD35': 'b', '\uD83D\uDFE2': 'g' };
+  var SPLIT = /(\uD83D[\uDD34\uDFE1\uDD35\uDFE2])/;
   function isIconOnly(t) { return ICONS[t] !== undefined; }
   function fix(n) {
     if (n.nodeType === 3) {
@@ -39,7 +39,7 @@
         s.className = 'nb-ic-wrap'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = ICONS[t];
         n.parentNode.replaceChild(s, n); return;
       }
-      if (!/\uD83D[\uDD34\uDFE1\uDD35]/.test(v)) return;
+      if (!/\uD83D[\uDD34\uDFE1\uDD35\uDFE2]/.test(v)) return;
       var f = document.createDocumentFragment();
       v.split(SPLIT).forEach(function (p) {
         if (DOT[p]) { var d = document.createElement('span'); d.className = 'nb-dot ' + DOT[p]; d.setAttribute('aria-hidden', 'true'); f.appendChild(d); }

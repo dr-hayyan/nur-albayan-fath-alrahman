@@ -28,7 +28,6 @@ a:focus-visible {
 button:disabled,
 button[disabled],
 .disabled {
-    opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
     transform: none !important;
@@ -36,19 +35,19 @@ button[disabled],
 }
 
 .focus\:outline-none:focus:not(:focus-visible) { outline: none !important; }
-.focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, #818cf8) !important; }
-.focus\:ring-indigo-400:focus { --tw-ring-color: #818cf8; }
+.focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color, #5b86b3) !important; }
+.focus\:ring-indigo-400:focus { --tw-ring-color: #5b86b3; }
 .focus\:ring-emerald-400:focus { --tw-ring-color: #4cc58c; }
 
 /* 3D Tactile Buttons */
-.shadow-\[0_4px_0_\#3730a3\] { box-shadow: 0 4px 0 #3730a3; }
+.shadow-\[0_4px_0_\#0b3a6c\] { box-shadow: 0 4px 0 #0b3a6c; }
 .shadow-\[0_4px_0_\#0f7a4a\] { box-shadow: 0 4px 0 #0f7a4a; }
 .shadow-\[0_4px_0_\#c9a15b\] { box-shadow: 0 4px 0 #c9a15b; }
-.shadow-\[0_4px_0_\#be123c\] { box-shadow: 0 4px 0 #be123c; }
+.shadow-\[0_4px_0_\#9c1f33\] { box-shadow: 0 4px 0 #9c1f33; }
 .shadow-\[0_5px_0_\#0f7a4a\] { box-shadow: 0 5px 0 #0f7a4a; }
 .shadow-\[0_5px_0_\#c9a15b\] { box-shadow: 0 5px 0 #c9a15b; }
-.shadow-\[0_5px_0_\#ca8a04\] { box-shadow: 0 5px 0 #ca8a04; }
-.shadow-\[0_5px_0_\#be123c\] { box-shadow: 0 5px 0 #be123c; }
+.shadow-\[0_5px_0_\#8a5f1c\] { box-shadow: 0 5px 0 #8a5f1c; }
+.shadow-\[0_5px_0_\#9c1f33\] { box-shadow: 0 5px 0 #9c1f33; }
 
 .active\:translate-y-0\.5:active { transform: translateY(2px); }
 .active\:translate-y-1:active { transform: translateY(0.25rem); }
@@ -68,38 +67,38 @@ button[disabled],
 .hover\:bg-slate-300:hover { background-color: #e2cf9c; }
 .hover\:bg-slate-900:hover { background-color: #0b3a6c; }
 .hover\:bg-black:hover { background-color: #000000; }
-.hover\:bg-gray-100:hover { background-color: #f3f4f6; }
-.hover\:bg-gray-200:hover { background-color: #e5e7eb; }
+.hover\:bg-gray-100:hover { background-color: #f4e8c8; }
+.hover\:bg-gray-200:hover { background-color: #ecdcb5; }
 .hover\:bg-emerald-200:hover { background-color: #c3e8d4; }
-.hover\:bg-emerald-500:hover { background-color: #1aa267; }
-.hover\:bg-emerald-600:hover { background-color: #12905a; }
+.hover\:bg-emerald-500:hover { background-color: #14925a; }
+.hover\:bg-emerald-600:hover { background-color: #14925a; }
 .hover\:bg-emerald-700:hover { background-color: #0f7a4a; }
-.hover\:bg-green-500:hover { background-color: #22c55e; }
-.hover\:bg-green-600:hover { background-color: #16a34a; }
+.hover\:bg-green-500:hover { background-color: #14925a; }
+.hover\:bg-green-600:hover { background-color: #0f7a4a; }
 .hover\:bg-amber-50:hover { background-color: #fdf6e3; }
 .hover\:bg-amber-200:hover { background-color: #f0dca4; }
 .hover\:bg-amber-300:hover { background-color: #ecd49b; }
-.hover\:bg-yellow-50:hover { background-color: #fefce8; }
-.hover\:bg-yellow-300:hover { background-color: #fde047; }
-.hover\:bg-rose-50:hover { background-color: #fff1f2; }
-.hover\:bg-rose-100:hover { background-color: #ffe4e6; }
-.hover\:bg-rose-200:hover { background-color: #fecdd3; }
-.hover\:bg-rose-600:hover { background-color: #e11d48; }
-.hover\:bg-teal-700:hover { background-color: #0f766e; }
-.hover\:bg-indigo-50:hover { background-color: #eef2ff; }
-.hover\:bg-indigo-600:hover { background-color: #4f46e5; }
-.hover\:bg-indigo-700:hover { background-color: #4338ca; }
-.hover\:bg-purple-200:hover { background-color: #e9d5ff; }
-.hover\:bg-purple-600:hover { background-color: #9333ea; }
+.hover\:bg-yellow-50:hover { background-color: #fdf6e3; }
+.hover\:bg-yellow-300:hover { background-color: #e2c07f; }
+.hover\:bg-rose-50:hover { background-color: #fdf1f2; }
+.hover\:bg-rose-100:hover { background-color: #fae1e4; }
+.hover\:bg-rose-200:hover { background-color: #f2c3c9; }
+.hover\:bg-rose-600:hover { background-color: #b3263b; }
+.hover\:bg-teal-700:hover { background-color: #0a5a37; }
+.hover\:bg-indigo-50:hover { background-color: #eef4fa; }
+.hover\:bg-indigo-600:hover { background-color: #14508f; }
+.hover\:bg-indigo-700:hover { background-color: #0f4580; }
+.hover\:bg-purple-200:hover { background-color: #c3d6e9; }
+.hover\:bg-purple-600:hover { background-color: #1d5a99; }
 .hover\:bg-purple-800\/60:hover { background-color: rgba(107, 33, 168, 0.6); }
-.hover\:bg-blue-100:hover { background-color: #dbeafe; }
-.hover\:bg-blue-600:hover { background-color: #2563eb; }
+.hover\:bg-blue-100:hover { background-color: #dfeaf5; }
+.hover\:bg-blue-600:hover { background-color: #14508f; }
 .hover\:bg-blue-800\/60:hover { background-color: rgba(30, 64, 175, 0.6); }
-.hover\:bg-sky-500:hover { background-color: #0ea5e9; }
+.hover\:bg-sky-500:hover { background-color: #1d5a99; }
 .hover\:bg-orange-200:hover { background-color: #fed7aa; }
-.hover\:bg-orange-600:hover { background-color: #ea580c; }
+.hover\:bg-orange-600:hover { background-color: #8a5f1c; }
 
-.hover\:border-indigo-400:hover { border-color: #818cf8; }
+.hover\:border-indigo-400:hover { border-color: #5b86b3; }
 .hover\:border-emerald-300:hover { border-color: #9ddbbd; }
 
-.hover\:text-rose-600:hover { color: #e11d48; }
+.hover\:text-rose-600:hover { color: #b3263b; }

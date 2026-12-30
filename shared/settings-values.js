@@ -11,7 +11,6 @@
         timerDuration: 10,
         fontScale: 'normal',
         fontPreference: 'auto',
-        themeMode: 'light',
         shuffleCards: false,
         noPenaltyMode: false,
         manualAdvance: false,
@@ -44,7 +43,6 @@
             ? Object.values(NBContracts.FONT_PREFERENCES)
             : ['auto', 'kfgqpc', 'noto', 'amiri'];
         if ('fontPreference' in input) clean.fontPreference = allowedFontPrefs.includes(input.fontPreference) ? input.fontPreference : defaults.fontPreference;
-        if ('themeMode' in input) clean.themeMode = ['system', 'light', 'dark'].includes(input.themeMode) ? input.themeMode : defaults.themeMode;
         for (const key of ['shuffleCards', 'noPenaltyMode', 'manualAdvance']) {
             if (key in input) clean[key] = Boolean(input[key]);
         }

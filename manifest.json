@@ -17,50 +17,76 @@
   ],
   "icons": [
     {
+      "src": "shared/vendor/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "shared/vendor/icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "shared/vendor/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
     {
-      "name": "فهرس الدروس",
-      "short_name": "الرئيسية",
-      "description": "الانتقال إلى فهرس الدروس",
-      "url": "./index.html",
+      "name": "الألعاب",
+      "short_name": "الألعاب",
+      "description": "ألعاب من كلمات الدروس للكتابين",
+      "url": "./games.html",
       "icons": [
         {
-          "src": "shared/vendor/icon.png",
-          "sizes": "512x512",
+          "src": "shared/vendor/icon-192.png",
+          "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         }
       ]
     },
     {
-      "name": "بنك الأخطاء التراكمي",
-      "short_name": "بنك الأخطاء",
-      "description": "جلسة مركّزة لعلاج الأخطاء",
+      "name": "اختبر نفسك",
+      "short_name": "الاختبار",
+      "description": "اختبار قصير وشهادة",
+      "url": "./test.html",
+      "icons": [
+        {
+          "src": "shared/vendor/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "الكلمات المتعثرة",
+      "short_name": "المراجعة",
+      "description": "تدريب على الكلمات التي أخطأ فيها الطالب",
       "url": "./pages/remediation.html",
       "icons": [
         {
-          "src": "shared/vendor/icon.png",
-          "sizes": "512x512",
+          "src": "shared/vendor/icon-192.png",
+          "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         }
       ]
     },
     {
-      "name": "الصفحة ٦",
-      "short_name": "الصفحة 6",
-      "description": "تدريب أشكال الحروف",
-      "url": "./pages/6.html",
+      "name": "سجل الطالب",
+      "short_name": "السجل",
+      "description": "النتائج والمستوى",
+      "url": "./profile.html",
       "icons": [
         {
-          "src": "shared/vendor/icon.png",
-          "sizes": "512x512",
+          "src": "shared/vendor/icon-192.png",
+          "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
         }

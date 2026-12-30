@@ -607,7 +607,7 @@
         var opts = '<option value="">' + (ar ? 'بدون رفيق' : 'No companion') + '</option>' + NAMES.map(function (n) { return '<option value="' + n[0] + '"' + (n[0] === cur ? ' selected' : '') + '>' + (ar ? n[0] : n[1]) + '</option>'; }).join('');
         return '<div class="companion-box"><label class="block font-black text-slate-800 text-xs mb-1.5" for="' + selId + '">' + (ar ? 'رفيق الرحلة' : 'Journey companion') + '</label>' +
             '<p class="companion-hint">' + (ar ? 'اختر اسمًا من أسماء الله الحسنى ليكون رفيقك اليوم.' : 'Choose one of the beautiful names of Allah to be your companion today.') + '</p>' +
-            '<select id="' + selId + '" class="companion-select">' + opts + '</select></div>';
+            '<select id="' + selId + '" class="companion-select nb-sel">' + opts + '</select></div>';
     }
     g.NBCompanion = { NAMES: NAMES, get: get, set: set, label: label, selectHtml: selectHtml };
 })(typeof window !== 'undefined' ? window : this);

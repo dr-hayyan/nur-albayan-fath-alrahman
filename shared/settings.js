@@ -122,16 +122,6 @@ const settingsManager = {
             docEl.classList.add(`page-font-${fontType}`);
         }
 
-        // السمة اليدوية تعلو اختيار النظام، وغياب السمة يعيد التحكم للمتصفح.
-        const themeMode = settings.themeMode || 'light';
-        if (docEl && typeof docEl.removeAttribute === 'function') {
-            if (themeMode === 'system') {
-                docEl.removeAttribute('data-theme');
-            } else {
-                docEl.setAttribute('data-theme', themeMode);
-            }
-        }
-
         // 2. مزامنة استراحات الألعاب مع تطبيق الدرس
         const toggleBreaksEl = document.getElementById('toggle-game-breaks');
         if (toggleBreaksEl) {

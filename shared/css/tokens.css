@@ -1,12 +1,12 @@
 /**
  * Nour Al-Bayan Interactive Platform - Central Design Tokens
- * Master variables for colors, dark mode surfaces, typography, and mathematical easings.
+ * Master variables for colors, typography and mathematical easings.
  */
 
 :root {
     /* 1. Core Brand Colors (WCAG AAA Compliant) */
     --color-primary: #0f7a4a;
-    --color-primary-light: #12905a;
+    --color-primary-light: #14925a;
     --color-primary-dark: #0a5a37;
     --color-accent: #c9a15b;
     --color-accent-light: #d9b46d;
@@ -14,9 +14,9 @@
     --color-focus-ring: #0f7a4a;
     --color-bg: #fcfbf9;
     --color-bg-green: #f4fbf6;
-    --color-quranic-red: #dc2626;
-    --color-quranic-blue: #1d4ed8;
-    --color-quranic-purple: #7e22ce;
+    --color-quranic-red: #c21f2f;
+    --color-quranic-blue: #1565b8;
+    --color-quranic-purple: #8a5f1c;
     --color-quranic-black: #090d16;
 
     /* 2. Semantic Surface & Text Design Tokens */
@@ -57,35 +57,6 @@
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-out-smooth: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
-}
-
-/* Dark Mode Tokens */
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --surface-page: #0b3a6c;
-        --surface-card: #12467d;
-        --text-main: #fbf3df;
-        --text-muted: #8a97a8;
-        --border-color: #1f4f85;
-        --color-bg: #0b3a6c;
-        --color-bg-green: #073a23;
-        --primary-light: rgba(4, 120, 87, 0.2);
-        --card-bg: #12467d;
-        --bg: #0b3a6c;
-    }
-}
-
-:root[data-theme="dark"] {
-    --surface-page: #0b3a6c;
-    --surface-card: #12467d;
-    --text-main: #fbf3df;
-    --text-muted: #8a97a8;
-    --border-color: #1f4f85;
-    --color-bg: #0b3a6c;
-    --color-bg-green: #073a23;
-    --primary-light: rgba(4, 120, 87, 0.2);
-    --card-bg: #12467d;
-    --bg: #0b3a6c;
 }
 
 /* Dynamic Font Scaling Modes */

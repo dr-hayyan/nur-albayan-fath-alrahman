@@ -47,13 +47,13 @@ html.page-font-mixed, body.page-font-mixed {
 }
 
 /* Word Diacritic Colors (Linked to Central Tokens) */
-.c-red, .c0, .color-0 { color: var(--color-quranic-red, #dc2626); }
-.c-blue, .c1, .color-1 { color: var(--color-quranic-blue, #1d4ed8); }
+.c-red, .c0, .color-0 { color: var(--color-quranic-red, #c21f2f); }
+.c-blue, .c1, .color-1 { color: var(--color-quranic-blue, #0f4580); }
 .c-black, .c2, .color-2 { color: var(--color-quranic-black, #090d16); font-weight: 800; }
-.c-purple { color: #7e22ce; }
-.c-emerald { color: #12905a; }
-.c-amber { color: #c9a15b; }
-.c-darkblue { color: #1e3a8a; }
+.c-purple { color: #8a5f1c; }
+.c-emerald { color: #0f7a4a; }
+.c-amber { color: #8a5f1c; }
+.c-darkblue { color: #082c54; }
 
 /* Quranic Rounded Zero (الصفر المستدير) */
 .quran-zero {
@@ -66,7 +66,7 @@ html.page-font-mixed, body.page-font-mixed {
 
 /* Separator bar with WCAG 2.1 AA compliant contrast (4.63:1 against white) */
 .sep-bar {
-    color: #6b7a8c;
+    color: #55677c;
     margin-inline: 4px;
     font-weight: 400;
     font-size: 0.75em;
@@ -77,4 +77,4 @@ html.page-font-mixed, body.page-font-mixed {
 .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
 .custom-scrollbar::-webkit-scrollbar-track { background: #f4e8c8; border-radius: 10px; }
 .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2cf9c; border-radius: 10px; }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #8a97a8; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #5f7085; }

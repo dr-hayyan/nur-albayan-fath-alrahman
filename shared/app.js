@@ -45,13 +45,18 @@ const app = {
 
         this.populateSelector();
         this.populatePageJumper();
-        this.jumpTo('menu');
         if (typeof xoGame !== 'undefined') xoGame.init();
         if (typeof c4Game !== 'undefined') c4Game.init();
         if (typeof memoryGame !== 'undefined' && document.getElementById('memory-stage')) memoryGame.init();
         if (typeof riddlesGame !== 'undefined' && document.getElementById('riddles-stage')) riddlesGame.init();
         if (typeof wordwallRoom !== 'undefined') wordwallRoom.init();
         if (typeof ruleManager !== 'undefined' && typeof ruleManager.hasRules === 'function' && ruleManager.hasRules()) ruleManager.init();
+
+        const cfg = window.PAGE_CONFIG || {}, book = NBBooks.current();
+        if (book.has(cfg.pageNumber)) NBBooks.visit(book, cfg.pageNumber);
+        // الروابط تفتح الدرس على المكان المطلوب مباشرة، مثل ?go=page أو ?go=ww_box
+        const go = new URLSearchParams(location.search).get('go');
+        this.jumpTo(go && /^(menu|page|rules|word_\d+|ww_[a-z]+|game_[a-z0-9]+)$/.test(go) ? go : 'menu');
 
         if (!this._localeBound) {
             this._localeBound = true;
@@ -171,7 +176,7 @@ const app = {
 
         const drillBanner = document.getElementById('session-drill-banner');
         if (drillBanner) drillBanner.classList.add('hidden');
-        ['main-menu-stage', 'rule-stage', 'game-transition-stage', 'learning-stage', 'xo-stage', 'c4-stage', 'memory-stage', 'riddles-stage', 'wordwall-stage', 'summary-screen'].forEach(id => {
+        ['main-menu-stage', 'page-stage', 'rule-stage', 'game-transition-stage', 'learning-stage', 'xo-stage', 'c4-stage', 'memory-stage', 'riddles-stage', 'wordwall-stage', 'summary-screen'].forEach(id => {
             const el = document.getElementById(id); if (el) el.classList.add('hidden');
         });
     },
@@ -181,46 +186,76 @@ const app = {
             clearTimeout(this.drillTransitionTimer);
             this.drillTransitionTimer = null;
         }
+        val = String(val || 'menu');
         this.hideAll();
         this.isSessionDrill = false;
+        const show = id => { const el = document.getElementById(id); if (el) el.classList.remove('hidden'); return !!el; };
         const topNav = document.getElementById('top-nav'); if (topNav) topNav.classList.remove('hidden');
-        if (typeof val === 'string' && val.startsWith('word_')) {
+        // شريط المكافآت يظهر وقت التعلم وألعاب الفصل فقط، فلا يزاحم الصفحة الأولى
+        document.body.classList.toggle('nb-praise', /^(word_|ww_|session_drill)/.test(val));
+
+        if (val.startsWith('word_')) {
             const targetWordIdx = parseInt(val.split('_')[1], 10);
             if (!Number.isNaN(targetWordIdx) && targetWordIdx >= 0) {
                 if (!this.order && typeof dataset !== 'undefined') {
                     this.order = Array.from({ length: dataset.length }, (_, i) => i);
                     const settings = (typeof settingsManager !== 'undefined') ? settingsManager.get() : {};
-                    if (settings.shuffleCards) {
-                        this.shuffle(this.order);
-                    }
+                    if (settings.shuffleCards) this.shuffle(this.order);
                 }
                 const foundPos = (this.order) ? this.order.indexOf(targetWordIdx) : targetWordIdx;
                 this.idx = (foundPos !== -1) ? foundPos : targetWordIdx;
-                const stage = document.getElementById('learning-stage'); if (stage) stage.classList.remove('hidden');
+                show('learning-stage');
                 this.render();
             }
-        } else if (val === 'menu') {
-            const menu = document.getElementById('main-menu-stage'); if (menu) menu.classList.remove('hidden');
-        } else if (val === 'rules') {
-            const rStage = document.getElementById('rule-stage'); if (rStage) { rStage.classList.remove('hidden'); if (typeof ruleManager !== 'undefined') ruleManager.render(); }
-        } else if (val === 'session_drill') {
-            this.startSessionDrill();
-        } else if (val === 'transition_1') { this.showGameTransition(1); }
-        else if (val === 'transition_2') { this.showGameTransition(2); }
-        else if (val === 'transition_3') { this.showGameTransition(3); }
-        else if (val === 'game_xo') { const s = document.getElementById('xo-stage'); if (s) s.classList.remove('hidden'); }
-        else if (val === 'game_c4') { const s = document.getElementById('c4-stage'); if (s) s.classList.remove('hidden'); }
-        else if (val === 'game_memory') { const s = document.getElementById('memory-stage'); if (s) { s.classList.remove('hidden'); if (typeof memoryGame !== 'undefined') memoryGame.init(); } }
-        else if (val === 'game_riddles') { const s = document.getElementById('riddles-stage'); if (s) { s.classList.remove('hidden'); if (typeof riddlesGame !== 'undefined') riddlesGame.reset(); } }
-        else if (val === 'ww_box') { const s = document.getElementById('wordwall-stage'); if (s) s.classList.remove('hidden'); if (typeof wordwallRoom !== 'undefined') wordwallRoom.switchMode('box'); }
-        else if (val === 'ww_curtain') { const s = document.getElementById('wordwall-stage'); if (s) s.classList.remove('hidden'); if (typeof wordwallRoom !== 'undefined') wordwallRoom.switchMode('curtain'); }
-        else if (val === 'ww_ladder') { const s = document.getElementById('wordwall-stage'); if (s) s.classList.remove('hidden'); if (typeof wordwallRoom !== 'undefined') wordwallRoom.switchMode('ladder'); }
-        else if (val === 'ww_wheel') { const s = document.getElementById('wordwall-stage'); if (s) s.classList.remove('hidden'); if (typeof wordwallRoom !== 'undefined') wordwallRoom.switchMode('wheel'); }
-        else if (val === 'ww_cards') { const s = document.getElementById('wordwall-stage'); if (s) s.classList.remove('hidden'); if (typeof wordwallRoom !== 'undefined') wordwallRoom.switchMode('cards'); }
-        else if (val === 'ww_tiles') { const s = document.getElementById('wordwall-stage'); if (s) s.classList.remove('hidden'); if (typeof wordwallRoom !== 'undefined') wordwallRoom.switchMode('tiles'); }
-        else if (val === 'ww_honeycomb') { const s = document.getElementById('wordwall-stage'); if (s) s.classList.remove('hidden'); if (typeof wordwallRoom !== 'undefined') wordwallRoom.switchMode('honeycomb'); }
-        else if (val === 'summary') { this.finishToSummary(); }
+        } else if (val.startsWith('ww_')) {
+            show('wordwall-stage');
+            wordwallRoom.switchMode(val.slice(3));
+        } else {
+            const go = {
+                menu: () => show('main-menu-stage'),
+                page: () => { this.renderPage(); show('page-stage'); },
+                rules: () => { if (ruleManager.hasRules() && show('rule-stage')) ruleManager.render(); else { val = 'menu'; show('main-menu-stage'); } },
+                session_drill: () => this.startSessionDrill(),
+                transition_1: () => this.showGameTransition(1),
+                transition_2: () => this.showGameTransition(2),
+                transition_3: () => this.showGameTransition(3),
+                game_xo: () => show('xo-stage'),
+                game_c4: () => show('c4-stage'),
+                game_memory: () => { show('memory-stage'); memoryGame.init(); },
+                game_riddles: () => { show('riddles-stage'); riddlesGame.reset(); },
+                summary: () => this.finishToSummary()
+            };
+            if (!go[val]) val = 'menu';
+            go[val]();
+        }
         const sel = document.getElementById('example-navigator'); if (sel) sel.value = val;
+        window.scrollTo(0, 0);
+    },
+
+    /** كل كلمات الصفحة في شبكة واحدة، مقسّمة على عناوين المجموعات إن وُجدت */
+    renderPage() {
+        const grid = document.getElementById('page-stage-grid');
+        if (!grid || typeof dataset === 'undefined') return;
+        const cfg = window.PAGE_CONFIG || {}, book = NBBooks.current(), ar = i18n.getLocale() !== 'en';
+        const title = document.getElementById('page-stage-title');
+        if (title) title.textContent = book.has(cfg.pageNumber) ? book.title(cfg.pageNumber) : i18n.t('ls_page');
+        const note = document.getElementById('page-stage-note');
+        if (note) { const txt = cfg.note ? cfg.note[ar ? 0 : 1] : ''; note.textContent = txt; note.hidden = !txt; }
+        const plain = item => this.getPlainWord(item).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\s]/g, '').length;
+        const verses = dataset.filter(d => plain(d) > 9).length * 2 > dataset.length ? ' verses' : '';
+        let html = '', section = null, open = false;
+        dataset.forEach((item, i) => {
+            const h = item.h ? item.h[ar ? 0 : 1] : '';
+            if (!open || h !== section) {
+                if (open) html += '</div>';
+                if (h) html += `<h3 class="ls-sec">${escapeHTML(h)}</h3>`;
+                html += `<div class="ls-grid${verses}">`; section = h; open = true;
+            }
+            const len = plain(item);
+            const size = len > 22 ? ' x4' : (len > 11 ? ' x2' : '');
+            html += `<button type="button" class="ls-cell${size}" onclick="app.revealWord(${i}, 'page')" aria-label="${escapeHTML(this.getPlainWord(item))}">${WordRenderer.toHTML(item)}${item.r ? `<small>${escapeHTML(item.r)}</small>` : ''}</button>`;
+        });
+        grid.innerHTML = html + (open ? '</div>' : '');
     },
 
     startChallenge() {
@@ -258,90 +293,35 @@ const app = {
         if (!selector || typeof dataset === 'undefined') return;
         const currentVal = selector.value;
         selector.innerHTML = '';
-
-        const mainGroup = document.createElement('optgroup');
-        mainGroup.label = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('group_overview') : '📌 Overview & Rules';
-        const menuOpt = document.createElement('option');
-        menuOpt.value = 'menu';
-        menuOpt.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('main_menu') : '🏠 Main Menu';
-        mainGroup.appendChild(menuOpt);
-
-        if (typeof rulesData !== 'undefined' && rulesData.length > 0) {
-            const ruleOpt = document.createElement('option');
-            ruleOpt.value = 'rules';
-            ruleOpt.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('rules_and_intro') : '📖 Rules';
-            mainGroup.appendChild(ruleOpt);
-        }
-
-        if (this.mistakeIndices && this.mistakeIndices.length > 0) {
-            const drillOpt = document.createElement('option');
-            drillOpt.value = 'session_drill';
-            drillOpt.id = 'nav-opt-session-drill';
-            const isAr = (typeof i18n !== 'undefined' && i18n.getLocale() === 'ar');
-            drillOpt.textContent = isAr ? `🎯 عالج عثرات اليوم (${this.mistakeIndices.length})` : `🎯 Drill Today's Mistakes (${this.mistakeIndices.length})`;
-            mainGroup.appendChild(drillOpt);
-        }
-        selector.appendChild(mainGroup);
-
-        const cardGroup = document.createElement('optgroup');
-        cardGroup.label = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('group_cards') : '🔤 Cards';
-        dataset.forEach((item, index) => {
-            const opt = document.createElement('option');
-            opt.value = `word_${index}`;
-            const plain = this.getPlainWord(item);
-            opt.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('card_label', null, { num: index + 1, word: plain }) : `Card ${index + 1}: ${plain}`;
-            cardGroup.appendChild(opt);
-        });
-        selector.appendChild(cardGroup);
-
-        const gamesGroup = document.createElement('optgroup');
-        gamesGroup.label = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('group_mini_games') : '🎮 Games';
-        const g1 = document.createElement('option'); g1.value = 'game_xo'; g1.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('game_xo') : '🕹️ XO'; gamesGroup.appendChild(g1);
-        const g2 = document.createElement('option'); g2.value = 'game_c4'; g2.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('game_c4') : '🕹️ Connect 4'; gamesGroup.appendChild(g2);
-        const g3 = document.createElement('option'); g3.value = 'game_memory'; g3.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('game_memory') : '🧠 Memory'; gamesGroup.appendChild(g3);
-        const g4 = document.createElement('option'); g4.value = 'game_riddles'; g4.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('game_riddles') : '❓ Riddles'; gamesGroup.appendChild(g4);
-        selector.appendChild(gamesGroup);
-
-        const wwGroup = document.createElement('optgroup');
-        wwGroup.label = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('group_wordwall') : '🌟 Wordwall';
-        const w1 = document.createElement('option'); w1.value = 'ww_box'; w1.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('ww_box_opt') : '📦 Box'; wwGroup.appendChild(w1);
-        const w2 = document.createElement('option'); w2.value = 'ww_curtain'; w2.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('ww_curtain_opt') : '🎭 Curtain'; wwGroup.appendChild(w2);
-        const w3 = document.createElement('option'); w3.value = 'ww_ladder'; w3.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('ww_ladder_opt') : '🪜 Ladder'; wwGroup.appendChild(w3);
-        const w4 = document.createElement('option'); w4.value = 'ww_wheel'; w4.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('ww_wheel_opt') : '🎡 Wheel'; wwGroup.appendChild(w4);
-        const w5 = document.createElement('option'); w5.value = 'ww_cards'; w5.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('ww_cards_opt') : '🎴 Cards'; wwGroup.appendChild(w5);
-        const w6 = document.createElement('option'); w6.value = 'ww_tiles'; w6.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('ww_tiles_opt') : '🀄 Tiles'; wwGroup.appendChild(w6);
-        const w7 = document.createElement('option'); w7.value = 'ww_honeycomb'; w7.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('ww_honeycomb_opt') : '🍯 Honeycomb'; wwGroup.appendChild(w7);
-        selector.appendChild(wwGroup);
-
-        if (currentVal) selector.value = currentVal;
+        const group = (key, items) => {
+            const g = document.createElement('optgroup'); g.label = i18n.t(key);
+            items.forEach(([value, label, id]) => { const o = document.createElement('option'); o.value = value; o.textContent = label; if (id) o.id = id; g.appendChild(o); });
+            selector.appendChild(g);
+        };
+        const main = [['menu', i18n.t('main_menu')]];
+        if (typeof ruleManager !== 'undefined' && ruleManager.hasRules()) main.push(['rules', i18n.t('lesson_rules')]);
+        main.push(['page', i18n.t('ls_page')]);
+        if (this.mistakeIndices && this.mistakeIndices.length > 0) main.push(['session_drill', i18n.t('ls_drill_today', null, { n: this.mistakeIndices.length }), 'nav-opt-session-drill']);
+        group('group_overview', main);
+        group('group_cards', dataset.map((item, i) => [`word_${i}`, i18n.t('card_label', null, { num: i + 1, word: this.getPlainWord(item) })]));
+        group('group_wordwall', ['box', 'curtain', 'ladder', 'wheel', 'cards', 'tiles', 'honeycomb'].map(m => [`ww_${m}`, i18n.t(`game_${m}_tab`)]));
+        group('group_mini_games', ['xo', 'c4', 'memory', 'riddles'].map(m => [`game_${m}`, i18n.t(`game_${m}`)]));
+        selector.value = currentVal || 'menu';
+        if (selector.selectedIndex < 0) selector.value = 'menu';
     },
 
     populatePageJumper() {
         const jumper = document.getElementById('page-jumper');
         if (!jumper) return;
+        const cfg = window.PAGE_CONFIG || {}, book = NBBooks.current(), ar = i18n.getLocale() !== 'en';
         jumper.innerHTML = '';
-
-        const indexOpt = document.createElement('option');
-        indexOpt.value = '../index.html';
-        indexOpt.textContent = (typeof i18n !== 'undefined' && i18n.t && i18n.t('index_title')) ? i18n.t('index_title') : '📑 الفهرس';
-        jumper.appendChild(indexOpt);
-
-        const group = document.createElement('optgroup');
-        group.label = (typeof i18n !== 'undefined' && i18n.t && i18n.t('group_pages')) ? i18n.t('group_pages') : '📖 صفحات الكتاب';
-
-        const match = window.location.pathname.match(/(\d+)\.html$/);
-        const currentPageNum = match ? parseInt(match[1], 10) : 0;
-
-        for (let i = 6; i <= 95; i++) {
-            const opt = document.createElement('option');
-            opt.value = `${i}.html`;
-            opt.textContent = `ص ${i}`;
-            if (i === currentPageNum) {
-                opt.selected = true;
-            }
-            group.appendChild(opt);
-        }
-        jumper.appendChild(group);
+        const add = (parent, value, text, on) => { const o = document.createElement('option'); o.value = value; o.textContent = text; o.selected = !!on; parent.appendChild(o); };
+        if (!book.has(cfg.pageNumber)) add(jumper, '', i18n.t('ls_pick_page'), true);
+        book.units.forEach(u => {
+            const g = document.createElement('optgroup'); g.label = ar ? u.ar : u.en;
+            for (let n = u.from; n <= u.to; n++) add(g, book.href(n), `${i18n.t('ls_page_n')} ${NBBooks.num(n)}: ${book.title(n)}`, n === cfg.pageNumber);
+            jumper.appendChild(g);
+        });
     },
 
     updateDrillNavOption() {
@@ -349,10 +329,7 @@ const app = {
         if (!selector) return;
         let opt = document.getElementById('nav-opt-session-drill');
         const count = (this.mistakeIndices) ? this.mistakeIndices.length : 0;
-        const isAr = (typeof i18n !== 'undefined' && i18n.getLocale() === 'ar');
-        const label = isAr
-            ? `🎯 عالج عثرات اليوم (${count})`
-            : `🎯 Drill Today's Mistakes (${count})`;
+        const label = i18n.t('ls_drill_today', null, { n: NBBooks.num(count) });
 
         if (count > 0) {
             if (opt) {
@@ -403,9 +380,11 @@ const app = {
         el.replaceChildren(content);
     },
 
-    renderWordInto(container, item) {
+    /** full: بطاقة التعلم والتكبير، ومعها خطوات التهجي وموضع الآية. وبدونها بطاقة الألعاب المختصرة */
+    renderWordInto(container, item, full) {
         if (typeof WordRenderer === 'undefined') return;
-        WordRenderer.renderInto(container, item);
+        WordRenderer.renderInto(container, item, { full });
+        if (full) container.insertAdjacentHTML('beforeend', WordRenderer.metaHTML(item));
     },
 
     getPlainWord(item) {
@@ -425,7 +404,7 @@ const app = {
         if (navSelect) navSelect.value = `word_${currentItemIdx}`;
         this.updateProgress(this.idx + 1, dataset.length, 'Card');
         if (area) {
-            this.renderWordInto(area, item);
+            this.renderWordInto(area, item, true);
             const plain = this.getPlainWord(item);
             const cardLabel = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('card_label', null, { num: this.idx + 1, word: plain }) : `Card ${this.idx + 1}: ${plain}`;
             area.setAttribute('aria-label', cardLabel);
@@ -440,20 +419,20 @@ const app = {
             if (typeof Sound !== 'undefined' && typeof Sound.playChime === 'function') Sound.playChime();
             if (banner) {
                 banner.innerText = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_golden_word') : "🌟 Golden Word! (+10)";
-                banner.className = "text-center py-1 px-4 rounded-full font-bold text-white shadow-md w-fit bg-amber-500 block animate-bounce uppercase tracking-wide text-xs shrink-0";
+                banner.className = "ls-banner b-gold";
                 banner.classList.remove('hidden');
             }
         } else if (item.t === 'danger') {
             if (typeof Sound !== 'undefined' && typeof Sound.danger === 'function') Sound.danger();
             if (banner) {
-                banner.innerText = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('warning_danger_penalty') : "⚠️ High Focus! (-5)";
-                banner.className = "text-center py-1 px-4 rounded-full font-bold text-white shadow-md w-fit bg-rose-600 block pulse-danger uppercase tracking-wide text-xs shrink-0";
+                banner.innerText = i18n.t(settingsManager.get().noPenaltyMode ? 'warning_danger' : 'warning_danger_penalty');
+                banner.className = "ls-banner b-red";
                 banner.classList.remove('hidden');
             }
         } else if (item.t === 'speed') {
             if (banner) {
                 banner.innerText = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('speed_challenge_banner', '⚡ SPEED CHALLENGE!') : "⚡ SPEED CHALLENGE!";
-                banner.className = "text-center py-1 px-4 rounded-full font-bold text-white shadow-md w-fit bg-blue-500 block uppercase tracking-wide text-xs shrink-0";
+                banner.className = "ls-banner b-ink";
                 banner.classList.remove('hidden');
             }
             if (timerBox) timerBox.classList.remove('hidden');
@@ -463,7 +442,7 @@ const app = {
 
     updateScoreUI() {
         const scoreEl = document.getElementById('score-val');
-        if (scoreEl) scoreEl.innerText = String(this.score);
+        if (scoreEl) scoreEl.innerText = NBBooks.num(this.score);
         if (typeof nbStore !== 'undefined' && typeof nbStore.set === 'function') {
             nbStore.set('score', this.score, { silent: true });
         }
@@ -614,10 +593,9 @@ const app = {
     },
 
     triggerFeedback(txt, color, playSound = false) {
-        if (playSound) {
-            if (typeof Sound !== 'undefined') Sound.playChime();
-            if (typeof fireCelebration === 'function') fireCelebration();
-        }
+        const missed = /f43f5e|e11d48|b3263b/i.test(String(color));
+        if (missed) NBFx.snd('wrong');
+        else if (playSound) { NBFx.snd('glitter'); fireCelebration(); }
         const badge = document.getElementById('badge-ui'); if (!badge) return;
         badge.innerText = txt; badge.style.color = color; badge.style.borderColor = color; badge.classList.add('active'); badge.style.opacity = '1';
         if (this.feedbackTimer) clearTimeout(this.feedbackTimer);
@@ -628,24 +606,11 @@ const app = {
         }, 1200);
     },
 
-    setGameResumeState(btnId, isFinished, targetText = 'Continue Reading 📖', defaultText = 'Skip & Read ⏭️') {
+    setGameResumeState(btnId, isFinished, targetText, defaultText) {
         const btn = document.getElementById(btnId);
         if (!btn) return;
-        const defaultTextColors = {
-            'xo-resume-btn': 'text-teal-900',
-            'c4-resume-btn': 'text-blue-900',
-            'memory-resume-btn': 'text-purple-900',
-            'riddles-resume-btn': 'text-purple-900'
-        };
-        if (isFinished) {
-            btn.textContent = targetText;
-            btn.classList.add('animate-bounce', 'bg-emerald-400', 'text-white');
-            btn.classList.remove('bg-yellow-400', 'text-teal-900', 'text-blue-900', 'text-purple-900');
-        } else {
-            btn.textContent = defaultText;
-            btn.classList.remove('animate-bounce', 'bg-emerald-400', 'text-white');
-            btn.classList.add('bg-yellow-400', defaultTextColors[btnId]);
-        }
+        btn.textContent = isFinished ? targetText : defaultText;
+        btn.classList.toggle('is-ready', !!isFinished);
     },
 
     showGameTransition(gameNum) {
@@ -677,6 +642,8 @@ const app = {
     },
 
     resume(gameNum) {
+        // فُتحت اللعبة من خارج الدرس: الرجوع إلى بداية الدرس
+        if (!this.order) { this.jumpTo('menu'); return; }
         if (gameNum === 1) this.hasPlayedGame1 = true;
         if (gameNum === 2) this.hasPlayedGame2 = true;
         if (gameNum === 3) {
@@ -704,10 +671,10 @@ const app = {
         if (typeof dataset === 'undefined' || !dataset[index]) return;
         this.currentActiveIndex = index;
         const item = dataset[index];
-        const infoEl = document.getElementById('revealed-info'); if (infoEl) infoEl.innerText = `${item.info || (typeof i18n !== 'undefined' && i18n.t ? i18n.t('question_card_badge') : 'Card')} • #${index + 1}`;
+        const infoEl = document.getElementById('revealed-info'); if (infoEl) infoEl.innerText = `${item.info || (typeof i18n !== 'undefined' && i18n.t ? i18n.t('question_card_badge') : 'Card')} • ${NBBooks.num(index + 1)}`;
         const giantSpan = document.getElementById('giant-arabic-word');
         if (giantSpan) {
-            this.renderWordInto(giantSpan, item);
+            this.renderWordInto(giantSpan, item, true);
         }
         const overlay = document.getElementById('word-overlay');
         if (overlay) {
@@ -732,10 +699,10 @@ const app = {
                     this.score += res.mastered ? 5 : 2;
                     this.stats.ok++;
                     const feedback = res.mastered ? ((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_mastered') : 'أتقنت الكلمة! 🌟') : ((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_well_done') : 'أحسنت! ⭐');
-                    this.triggerFeedback(feedback, '#1aa267', true);
+                    this.triggerFeedback(feedback, '#14925a', true);
                 } else {
                     this.stats.err++;
-                    this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_needs_practice') : 'تحتاج تدريباً إضافياً ⭐', '#f43f5e', false);
+                    this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_needs_practice') : 'تحتاج تدريباً إضافياً ⭐', '#c8364a', false);
                 }
                 if (typeof honeycombGame !== 'undefined' && this.currentActiveIndex !== null) {
                     honeycombGame.markStatus(this.currentActiveIndex, isCorrect);
@@ -749,11 +716,11 @@ const app = {
         if (isCorrect) {
             this.score += 5;
             this.stats.ok++;
-            this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_magnificent') : 'Magnificent! ❤️⭐', '#1aa267', true);
+            this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_magnificent') : 'Magnificent! ❤️⭐', '#14925a', true);
         } else {
             this.stats.err++;
             this.recordMistake(this.currentActiveIndex);
-            this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_keep_trying') : 'Keep Trying! ⭐', '#f43f5e', false);
+            this.triggerFeedback((typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_keep_trying') : 'Keep Trying! ⭐', '#c8364a', false);
         }
 
         // تحديث حالة خلية النحل والصناديق إذا كانت الألعاب نشطة

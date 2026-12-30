@@ -150,135 +150,29 @@ const Sound = {
         return this.masterGain || (this.ctx ? this.ctx.destination : null);
     },
 
-    // تنظيف وفصل عقد الصوت فور انتهاء النغمة مع صمام أمان زمني لمنع تسريب الذاكرة في الخلفية
-    _cleanup(osc, gainNode, durationSec = 0.5) {
-        let cleaned = false;
-        let timer = null;
-
-        const doClean = () => {
-            if (cleaned) return;
-            cleaned = true;
-            if (timer) clearTimeout(timer);
-            if (osc) {
-                osc.onended = null;
-                try { osc.disconnect(); } catch (_) {}
-            }
-            if (gainNode) {
-                try { gainNode.disconnect(); } catch (_) {}
-            }
-        };
-
-        if (osc) {
-            osc.onended = doClean;
-        }
-
-        // صمام أمان زمني (fallback timeout) لفصل العقد تلقائياً حتى لو لم ينطلق حدث onended في التبويب المعلق
-        timer = setTimeout(doClean, Math.max(100, Math.round((durationSec + 0.15) * 1000)));
-    },
-
     init() {
         this.getCtx();
         this.setupUnlock();
     },
 
-    // UI cues only: one soft glide per cue, no melody, no rhythm. Every cue peaks at the same level.
-    _cue(from, to, d, peak) {
-        try {
-            if (typeof document !== 'undefined' && document.hidden) return;
-            const vol = this.getVol();
-            if (vol <= 0) return;
-            const ctx = this.getCtx();
-            if (!ctx) return;
-            this.updateMasterVolume();
-            const dest = this.getDestination();
-            if (!dest) return;
-            const now = ctx.currentTime;
-            const osc = ctx.createOscillator();
-            const g = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(from, now);
-            if (to && to !== from) osc.frequency.exponentialRampToValueAtTime(to, now + d * 0.8);
-            osc.connect(g); g.connect(dest);
-            const p = peak || 0.16;
-            g.gain.setValueAtTime(0.0001, now);
-            g.gain.exponentialRampToValueAtTime(p, now + 0.012);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + d);
-            g.gain.setValueAtTime(0, now + d + 0.01);
-            this._cleanup(osc, g, d + 0.02);
-            osc.start(now);
-            osc.stop(now + d + 0.02);
-        } catch (e) { console.warn('Sound cue error:', e); }
-    },
-    /* ---- clear, distinct answer cues: a bright bell for right, a low buzz for wrong.
-       Pure tones only: no music, no audio files. ---- */
-    _note(freq, at, dur, peak, type) {
-        try {
-            if (typeof document !== 'undefined' && document.hidden) return;
-            const vol = this.getVol(); if (vol <= 0) return;
-            const ctx = this.getCtx(); if (!ctx) return;
-            this.updateMasterVolume();
-            const dest = this.getDestination(); if (!dest) return;
-            const now = ctx.currentTime + (at || 0);
-            const o = ctx.createOscillator(), h = ctx.createOscillator();
-            const g = ctx.createGain(), hg = ctx.createGain();
-            o.type = type || 'sine';
-            o.frequency.setValueAtTime(freq, now);
-            h.type = 'sine'; h.frequency.setValueAtTime(freq * 2, now);
-            hg.gain.setValueAtTime(0.16, now);
-            o.connect(g); h.connect(hg); hg.connect(g); g.connect(dest);
-            const p = peak || 0.24;
-            g.gain.setValueAtTime(0.0001, now);
-            g.gain.exponentialRampToValueAtTime(p, now + 0.01);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-            this._cleanup(o, g, (at || 0) + dur + 0.05);
-            this._cleanup(h, hg, (at || 0) + dur + 0.05);
-            o.start(now); h.start(now);
-            o.stop(now + dur + 0.03); h.stop(now + dur + 0.03);
-        } catch (e) { console.warn('Sound note error:', e); }
-    },
-    rightCue() {
-        this._note(1046.5, 0, 0.13, 0.26);
-        this._note(1318.5, 0.085, 0.15, 0.28);
-        this._note(1568.0, 0.18, 0.34, 0.30);
-    },
-    wrongCue() {
-        try {
-            if (typeof document !== 'undefined' && document.hidden) return;
-            const vol = this.getVol(); if (vol <= 0) return;
-            const ctx = this.getCtx(); if (!ctx) return;
-            this.updateMasterVolume();
-            const dest = this.getDestination(); if (!dest) return;
-            const now = ctx.currentTime;
-            const steps = [[196, 0], [155, 0.17]];
-            steps.forEach((st) => {
-                const at = st[1], f0 = st[0];
-                const o = ctx.createOscillator(), g = ctx.createGain();
-                o.type = 'sawtooth';
-                o.frequency.setValueAtTime(f0, now + at);
-                o.frequency.exponentialRampToValueAtTime(f0 * 0.68, now + at + 0.15);
-                o.connect(g); g.connect(dest);
-                g.gain.setValueAtTime(0.0001, now + at);
-                g.gain.exponentialRampToValueAtTime(0.22, now + at + 0.012);
-                g.gain.exponentialRampToValueAtTime(0.0001, now + at + 0.16);
-                this._cleanup(o, g, at + 0.2);
-                o.start(now + at); o.stop(now + at + 0.18);
-            });
-        } catch (e) { console.warn('Sound wrong cue error:', e); }
-    },
+    /* The cues themselves live in fx.js: short natural effects, no melody and no audio files. */
+    _fx(name) { if (window.NBFx) window.NBFx.snd(name); },
+    rightCue() { this._fx('right'); },
+    wrongCue() { this._fx('wrong'); },
     correct() { this.rightCue(); },
     wrong() { this.wrongCue(); },
-    success() { this._note(1046.5, 0, 0.12, 0.24); this._note(1568.0, 0.10, 0.34, 0.28); },
-    transition() { this._cue(440, 494, 0.09); },
+    success() { this._fx('right'); },
+    transition() { this._fx('slide'); },
     click() {
         const t = Date.now();
         if (t - (this._lastClick || 0) < 90) return;
         this._lastClick = t;
-        this._cue(660, 620, 0.045);
+        this._fx('tap');
     },
     tone(freq, d = 0.2) { freq >= 400 ? this.correct() : this.wrong(); },
-    playTone(freq) { freq >= 400 ? this.correct() : this.wrong(); },
-    playChime() { this.success(); },
-    danger() { this.wrong(); },
+    playTone() { NBFx.snd('flip'); },
+    playChime() { NBFx.snd('glitter'); },
+    danger() { NBFx.snd('stone'); },
     fail() { this.wrong(); },
     stepUp() { this.correct(); },
     stepDown() { this.wrong(); }
@@ -295,49 +189,9 @@ if (typeof window !== 'undefined') {
     }
 }
 
-/**
- * دالة الاحتفال المطورة والمحمية من تجميد الإطارات (Throttled & Allocated-Hoisted)
- */
-const _CELEBRATION_COLORS = ['#3b82f6', '#1aa267', '#fb7185', '#facc15'];
-const _CONF_LEFT = { particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: _CELEBRATION_COLORS };
-const _CONF_RIGHT = { particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: _CELEBRATION_COLORS };
-
-let _celebrationActive = false;
-let _celebrationTimer = null;
-
-function fireCelebration() {
-    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (typeof confetti !== 'function') {
-        if (typeof VendorLoader !== 'undefined') {
-            VendorLoader.loadConfetti()
-                .then(() => fireCelebration())
-                .catch(error => console.warn('Celebration effect could not be loaded:', error));
-        }
-        return;
-    }
-    if (_celebrationActive) return; // حماية ضد الاستدعاء المتزامن المتكرر
-
-    _celebrationActive = true;
-    const duration = 2400;
-    const intervalMs = 120; // إطلاق دفعات منتظمة كل 120ms بدلاً من كل إطار rAF
-    const endTime = Date.now() + duration;
-
-    _celebrationTimer = setInterval(() => {
-        if (Date.now() > endTime) {
-            clearInterval(_celebrationTimer);
-            _celebrationTimer = null;
-            _celebrationActive = false;
-            return;
-        }
-        confetti(_CONF_LEFT);
-        confetti(_CONF_RIGHT);
-    }, intervalMs);
-}
-
-const wordwallColors = ['#e11d48', '#3b82f6', '#1aa267', '#d9b46d', '#8b5cf6', '#ec4899', '#14b8a6', '#6366f1', '#06b6d4', '#f97316', '#84cc16', '#a855f7', '#6b7a8c', '#12905a', '#c9a15b'];
+const wordwallColors = ['#0f7a4a', '#0b3a6c', '#9a6a1f', '#12467d', '#0a5a37', '#7a5417', '#1d5a99', '#14764b', '#8a4b2a', '#2f5d50'];
 
 if (typeof window !== 'undefined') {
     window.Sound = Sound;
-    window.fireCelebration = fireCelebration;
     window.wordwallColors = wordwallColors;
 }

@@ -48,6 +48,16 @@
         }
       });
     },
+    /* A word answered right in the review session counts for every skill it was missed in. */
+    recordReview: function (word, askedSkill) {
+      return commit(function (st) {
+        var now = Date.now();
+        st.reviewItems = (st.reviewItems || []).filter(function (r) {
+          if (r.word !== word || r.skill === askedSkill || r.due > now) return true;
+          r.box = Math.min(4, r.box + 1); r.last = now; r.due = now + BOX_DAYS[r.box] * DAY; return r.box < 4;
+        });
+      });
+    },
     /* End of a game round. res: {game, level, score, correct, wrong} */
     recordGame: function (res) {
       var prevBest = 0;

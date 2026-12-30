@@ -182,7 +182,7 @@ const wheelGame = {
                 origIdx,
                 col,
                 textColor,
-                label: (origIdx + 1).toString()
+                label: NBBooks.num(origIdx + 1)
             };
         });
     },
@@ -222,7 +222,7 @@ const wheelGame = {
         const numSlices = this._sliceCache.length;
         const sliceAngle = (Math.PI * 2) / numSlices;
         const radius = this.canvas.width / 2;
-        const fontSize = numSlices > 24 ? 'bold 13px Tajawal' : 'bold 17px Tajawal';
+        const fontSize = numSlices > 24 ? '800 30px Tajawal' : '800 38px Tajawal';
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         this.ctx.save();
         this.ctx.translate(radius, radius);
@@ -236,7 +236,7 @@ const wheelGame = {
             this.ctx.closePath();
             this.ctx.fillStyle = slice.col;
             this.ctx.fill();
-            this.ctx.lineWidth = 2;
+            this.ctx.lineWidth = 3;
             this.ctx.strokeStyle = '#ffffff';
             this.ctx.stroke();
 
@@ -245,7 +245,7 @@ const wheelGame = {
             this.ctx.fillStyle = slice.textColor;
             this.ctx.font = fontSize;
             this.ctx.textAlign = 'right';
-            this.ctx.fillText(slice.label, radius - 25, 5);
+            this.ctx.fillText(slice.label, radius - 34, 11);
             this.ctx.restore();
         }
 
@@ -273,6 +273,8 @@ const wheelGame = {
         if (this.angularVelocity > 0.002) {
             this.angle += this.angularVelocity;
             this.angularVelocity *= this.friction;
+            const slot = Math.floor(this.angle / (Math.PI * 2 / this._sliceCache.length));
+            if (slot !== this._slot) { this._slot = slot; NBFx.snd('tick'); }
             this.draw();
             this.animFrameId = requestAnimationFrame(() => this.animate());
         } else {
@@ -298,7 +300,7 @@ const wheelGame = {
         const status = document.getElementById('wheel-status');
         if (status) {
             status.innerText = (typeof i18n !== 'undefined')
-                ? i18n.t('wheel_landed', 'استقرت العجلة على: {word}', { word: origIdx + 1 })
+                ? i18n.t('wheel_landed', null, { word: NBBooks.num(origIdx + 1) })
                 : `استقرت العجلة على: ${origIdx + 1}`;
         }
         GameCore.createTimer(this, 'revealTimer', () => {
@@ -338,7 +340,7 @@ const cardsGame = {
         const total = activeData ? activeData.length : 0;
         const remaining = this.cardDeckIndices ? this.cardDeckIndices.length : 0;
         const isAr = (typeof i18n !== 'undefined' && i18n.getLocale() === 'ar');
-        badge.textContent = isAr ? `المتبقي: ${remaining} من ${total}` : `Remaining: ${remaining} of ${total}`;
+        badge.textContent = isAr ? `المتبقي: ${NBBooks.num(remaining)} من ${NBBooks.num(total)}` : `Remaining: ${remaining} of ${total}`;
     },
 
     shuffleDeck() {
@@ -369,7 +371,7 @@ const cardsGame = {
             const reshuffleMsg = (typeof i18n !== 'undefined')
                 ? i18n.t('reshuffling_deck', 'إعادة خلط البطاقات... 🃏')
                 : 'إعادة خلط البطاقات... 🃏';
-            if (typeof app !== 'undefined') app.triggerFeedback(reshuffleMsg, '#3b82f6');
+            if (typeof app !== 'undefined') app.triggerFeedback(reshuffleMsg, '#1d5a99');
             this.cardDeckIndices = Array.from({ length: activeData.length }, (_, i) => i);
             this.shuffleDeck();
         }
@@ -430,16 +432,8 @@ const ladderGame = {
         this.targetSteps = steps;
         const btn5 = document.getElementById('ladder-btn-5');
         const btn10 = document.getElementById('ladder-btn-10');
-        if (btn5) {
-            btn5.className = (steps === 5)
-                ? 'py-1 px-3.5 rounded-full font-bold text-xs bg-emerald-500 text-white shadow-sm transition-all'
-                : 'py-1 px-3.5 rounded-full font-bold text-xs bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
-        }
-        if (btn10) {
-            btn10.className = (steps === 10)
-                ? 'py-1 px-3.5 rounded-full font-bold text-xs bg-emerald-500 text-white shadow-sm transition-all'
-                : 'py-1 px-3.5 rounded-full font-bold text-xs bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
-        }
+        if (btn5) btn5.classList.toggle('on', steps === 5);
+        if (btn10) btn10.classList.toggle('on', steps === 10);
         this.init();
     },
 
@@ -466,12 +460,6 @@ const ladderGame = {
         const wordDisplay = document.getElementById('ladder-word-display');
         if (wordDisplay && this.currentWordItem && typeof app !== 'undefined') {
             app.renderWordInto(wordDisplay, this.currentWordItem);
-            if (this.currentWordItem.info) {
-                const infoEl = document.createElement('div');
-                infoEl.className = 'mt-2 text-xs sm:text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full';
-                infoEl.textContent = this.currentWordItem.info;
-                wordDisplay.appendChild(infoEl);
-            }
         }
 
         this.announceStatus();
@@ -502,7 +490,7 @@ const ladderGame = {
 
             const bgClass = isCrown
                 ? (isReached ? 'bg-amber-400 text-slate-900 border-2 border-amber-300 shadow-lg scale-105' : (isTarget ? 'bg-amber-200 text-amber-950 border-2 border-amber-400 ring-4 ring-amber-300 animate-pulse scale-105 font-black' : 'bg-amber-100 text-amber-800 border-2 border-amber-300/60'))
-                : (isReached ? 'bg-emerald-500 text-white shadow-md' : (isTarget ? 'bg-emerald-100 text-emerald-950 border-2 border-emerald-400 ring-4 ring-emerald-300 scale-102 font-black shadow-sm' : 'bg-white/60 text-slate-400 border border-slate-200'));
+                : (isReached ? 'bg-emerald-500 text-white shadow-md' : (isTarget ? 'bg-emerald-100 text-emerald-950 border-2 border-emerald-400 ring-4 ring-emerald-300 scale-102 font-black shadow-sm' : 'bg-white text-slate-600 border border-slate-200'));
 
             rung.className = `rung-step flex items-center justify-between p-2.5 rounded-xl font-bold text-xs transition-all duration-300 cursor-pointer select-none hover:opacity-95 active:scale-98 ${bgClass}`;
             rung.id = `ladder-rung-${s}`;
@@ -536,7 +524,7 @@ const ladderGame = {
 
             rung.innerHTML = `
                 <div class="flex items-center gap-2 pointer-events-none">
-                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs ${isReached ? 'bg-white text-emerald-700 font-black' : (isTarget ? 'bg-emerald-600 text-white font-black' : 'bg-slate-200 text-slate-600')}">${s}</span>
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs ${isReached ? 'bg-white text-emerald-700 font-black' : (isTarget ? 'bg-emerald-600 text-white font-black' : 'bg-slate-200 text-slate-600')}">${NBBooks.num(s)}</span>
                     <span>${isCrown ? crownLabel : stepLabel}</span>
                 </div>
                 <span class="text-sm pointer-events-none">${stepIcon}</span>
@@ -603,7 +591,7 @@ const ladderGame = {
                     wordDisplay.innerHTML = `
                         <div class="flex flex-col items-center justify-center p-4 text-center animate-bounce">
                             <span class="text-6xl sm:text-7xl">👑</span>
-                            <h3 class="text-2xl sm:text-3xl font-black text-amber-500 mt-2">${congratsHeading}</h3>
+                            <h3 class="text-2xl sm:text-3xl font-black mt-2">${congratsHeading}</h3>
                             <p class="text-sm text-slate-600 mt-1 font-bold">${congratsSub}</p>
                         </div>
                     `;
@@ -686,36 +674,17 @@ const tilesGame = {
             tile.setAttribute('aria-label', tileAria);
             
             const color = wordwallColors[origIdx % wordwallColors.length];
-            let innerHtml = '';
-            if (typeof item === 'object' && item !== null) {
-                if (item.html) {
-                    innerHtml = item.html;
-                } else if (item.w && typeof item.w === 'string') {
-                    innerHtml = item.w;
-                } else if (Array.isArray(item.w)) {
-                    innerHtml = item.w.map((seg, i) => `<span class="color-${i % 3}">${seg}</span>`).join('');
-                } else if (item.segs && Array.isArray(item.segs)) {
-                    const colorClasses = ['c-red', 'c-blue', 'c-black'];
-                    innerHtml = item.segs.map((ch, i) => `<span class="${colorClasses[i % 3]}">${ch}</span>`).join(' ');
-                } else {
-                    innerHtml = (typeof app !== 'undefined' ? app.getPlainWord(item) : String(item));
-                }
-            } else {
-                innerHtml = String(item || '');
-            }
-
-            const plainText = (typeof app !== 'undefined') ? app.getPlainWord(item) : String(item);
-            const charLen = plainText.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').length;
-            const tileFontSize = charLen > 18 ? 'text-xs sm:text-sm md:text-base' : (charLen > 12 ? 'text-sm sm:text-base md:text-lg' : (charLen > 6 ? 'text-lg sm:text-xl md:text-2xl' : 'text-2xl sm:text-3xl md:text-4xl'));
+            const innerHtml = WordRenderer.toHTML(item);
+            const charLen = app.getPlainWord(item).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').length;
 
             tile.innerHTML = `
                 <div class="flip-tile-inner" aria-hidden="true">
                     <div class="tile-face tile-front flex flex-col items-center justify-center text-white border-[3px] border-white/40 shadow-lg hover:scale-105 transition-transform" style="background-color: ${color}">
-                        <span class="text-4xl sm:text-5xl lg:text-6xl font-black drop-shadow-md">${origIdx + 1}</span>
-                        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-2 bg-black/25 px-3 py-0.5 rounded-full backdrop-blur-sm">${i18n.t('flip')} 🀄</span>
+                        <span class="text-4xl sm:text-5xl lg:text-6xl font-black drop-shadow-md">${NBBooks.num(origIdx + 1)}</span>
+                        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-2 bg-black/25 px-3 py-0.5 rounded-full backdrop-blur-sm">${i18n.t('flip')}</span>
                     </div>
                     <div class="tile-face tile-back flex flex-col items-center justify-center p-2 bg-white border-[3px] border-emerald-400 text-slate-800 shadow-xl overflow-hidden">
-                        <div class="quran-font ${tileFontSize} font-bold text-slate-900 leading-snug text-center" style="letter-spacing: normal !important;">${innerHtml}</div>
+                        <div class="nb-word ${charLen > 18 ? 'w-xs' : (charLen > 10 ? 'w-sm' : (charLen > 6 ? 'w-md' : ''))}">${innerHtml}</div>
                     </div>
                 </div>
             `;
@@ -850,8 +819,8 @@ const honeycombGame = {
 
             hex.innerHTML = `
                 <div class="flex flex-col items-center justify-center text-white drop-shadow-sm pointer-events-none">
-                    <span class="text-xl sm:text-2xl font-black">${origIdx + 1}</span>
-                    <span class="text-[10px] font-bold mt-0.5">${status === 'mastered' ? '✔' : (status === 'review' ? '📌' : '⬡')}</span>
+                    <span class="text-xl sm:text-2xl font-black">${NBBooks.num(origIdx + 1)}</span>
+                    <span class="text-[10px] font-bold mt-0.5">${status === 'mastered' ? '✔' : (status === 'review' ? '📌' : '')}</span>
                 </div>
             `;
 
@@ -895,7 +864,7 @@ const honeycombGame = {
         const total = activeData ? activeData.length : (dataset ? dataset.length : 0);
         const mastered = Object.values(this.cellStatus).filter(s => s === 'mastered').length;
         const isAr = (typeof i18n !== 'undefined' && i18n.getLocale() === 'ar');
-        badge.textContent = isAr ? `المتقن: ${mastered} من ${total}` : `Mastered: ${mastered} of ${total}`;
+        badge.textContent = isAr ? `المتقن: ${NBBooks.num(mastered)} من ${NBBooks.num(total)}` : `Mastered: ${mastered} of ${total}`;
     },
 
     reset() {
@@ -935,10 +904,9 @@ const wordwallRoom = {
             : [];
 
         if (!this.filterSessionMistakes && (!mistakes || mistakes.length === 0)) {
-            const isAr = (typeof i18n !== 'undefined' && i18n.getLocale() === 'ar');
-            const noMistakesMsg = isAr ? 'لا توجد عثرات مسجلة في هذه الجلسة! 🌟' : 'No session mistakes recorded! 🌟';
+            const noMistakesMsg = i18n.t('no_session_mistakes_toast');
             if (typeof app !== 'undefined' && typeof app.triggerFeedback === 'function') {
-                app.triggerFeedback(noMistakesMsg, '#1aa267', true);
+                app.triggerFeedback(noMistakesMsg, '#14925a', true);
             }
             return;
         }
@@ -965,7 +933,6 @@ const wordwallRoom = {
     updateFilterButtonUI() {
         const btn = document.getElementById('btn-ww-mistakes-filter');
         const textEl = document.getElementById('ww-filter-text');
-        const isAr = (typeof i18n !== 'undefined' && i18n.getLocale() === 'ar');
 
         const mistakes = (typeof app !== 'undefined')
             ? ((app.sessionMistakesHistory && app.sessionMistakesHistory.length > 0) ? app.sessionMistakesHistory : (app.mistakeIndices || []))
@@ -973,15 +940,15 @@ const wordwallRoom = {
         const count = mistakes ? mistakes.length : 0;
 
         if (this.filterSessionMistakes) {
-            if (textEl) textEl.textContent = isAr ? `عثرات الحصة (${count})` : `Session Mistakes (${count})`;
+            if (textEl) textEl.textContent = i18n.t('ls_drill_today', null, { n: NBBooks.num(count) });
             if (btn) {
-                btn.className = 'px-3 py-1 bg-rose-500 hover:bg-rose-600 text-white border border-rose-600 rounded-full font-black text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer';
+                btn.className = 'ls-chip on';
                 btn.setAttribute('aria-pressed', 'true');
             }
         } else {
-            if (textEl) textEl.textContent = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('ww_filter_session_mistakes') : 'عثرات الحصة 🎯';
+            if (textEl) textEl.textContent = i18n.t('ww_filter_session_mistakes');
             if (btn) {
-                btn.className = 'px-3 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 rounded-full font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer';
+                btn.className = 'ls-chip';
                 btn.setAttribute('aria-pressed', 'false');
             }
         }
@@ -1084,18 +1051,6 @@ const wordwallRoom = {
         // 5. مزامنة القائمة المنسدلة للتنقل
         const navSelect = document.getElementById('example-navigator');
         if (navSelect) navSelect.value = `ww_${mode}`;
-
-        // 6. على الهاتف: ينزل مباشرة على اللعبة المفتوحة بدل ما المستخدم يدور عليها تحت
-        try {
-            const cId = currentGame && currentGame.containerId;
-            const target = cId ? document.getElementById(cId) : null;
-            if (target && window.matchMedia('(max-width: 900px)').matches) {
-                setTimeout(function () {
-                    const y = target.getBoundingClientRect().top + window.scrollY - 84;
-                    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-                }, 140);
-            }
-        } catch (_) {}
     },
 
     markBoxStatus(index, isCorrect) {
@@ -1150,7 +1105,7 @@ const wordwallRoom = {
                     <div class="wordwall-box-inner relative w-full h-full duration-500" aria-hidden="true">
                         <div class="box-front rounded-2xl flex flex-col items-center justify-center text-white border-[3px] border-amber-300 shadow-lg hover:scale-105 transition-transform overflow-hidden curtain-bg" style="--curtain-color: ${color};">
                             <div class="curtain-drape"></div>
-                            <span class="text-4xl sm:text-5xl lg:text-6xl font-black drop-shadow-md z-10">${origIdx + 1}</span>
+                            <span class="text-4xl sm:text-5xl lg:text-6xl font-black drop-shadow-md z-10">${NBBooks.num(origIdx + 1)}</span>
                             <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-2 bg-amber-400 text-slate-900 px-3 py-0.5 rounded-full shadow-sm z-10">${i18n.t('reveal')}</span>
                         </div>
                         <div class="box-back rounded-2xl flex items-center justify-center border-[3px] shadow-inner ${backClass}"><span class="text-4xl">${backIcon}</span></div>
@@ -1159,7 +1114,7 @@ const wordwallRoom = {
                 box.innerHTML = `
                     <div class="wordwall-box-inner relative w-full h-full duration-500" aria-hidden="true">
                         <div class="box-front rounded-2xl flex flex-col items-center justify-center text-white border-[3px] border-white/40 shadow-lg hover:scale-105 transition-transform" style="background-color: ${color}">
-                            <span class="text-4xl sm:text-5xl lg:text-6xl font-black drop-shadow-md">${origIdx + 1}</span>
+                            <span class="text-4xl sm:text-5xl lg:text-6xl font-black drop-shadow-md">${NBBooks.num(origIdx + 1)}</span>
                             <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-2 bg-black/20 px-3 py-1 rounded-full backdrop-blur-sm">${i18n.t('open')}</span>
                         </div>
                         <div class="box-back rounded-2xl flex items-center justify-center border-[3px] shadow-inner ${backClass}"><span class="text-4xl">${backIcon}</span></div>

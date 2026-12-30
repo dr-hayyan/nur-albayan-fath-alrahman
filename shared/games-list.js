@@ -1,70 +1,122 @@
-/* One list of every game on the platform, used by the games bar on the lesson pages.
-   The arcade games open in games.html with the page number, so their questions come from that page.
-   Keep the ids in step with the GAMES list in arcade.js. */
+/* The one list of all games. Both books read it, so they always have exactly the same games.
+   To add a game: add a line here, then register its id in a file under shared/games/.
+   Class games ("go") open on the lesson board; the others play inside games.html. */
 (function (g) {
   'use strict';
-  var ROOM = [
-    { id: 'box', icon: '🎁', ar: 'الصناديق', en: 'Boxes' },
-    { id: 'curtain', icon: '🎭', ar: 'الستار', en: 'Curtain' },
-    { id: 'ladder', icon: '🪜', ar: 'سلم الارتقاء', en: 'Ladder' },
-    { id: 'wheel', icon: '🎡', ar: 'العجلة الدوارة', en: 'Spinning Wheel' },
-    { id: 'cards', icon: '🃏', ar: 'البطاقات المتقلبة', en: 'Flip Cards' },
-    { id: 'tiles', icon: '🀄', ar: 'بطاقات الكشف', en: 'Reveal Tiles' },
-    { id: 'honeycomb', icon: '⬡', ar: 'خلية النحل', en: 'Honeycomb' }
+  var CATS = [
+    { id: 'words', icon: 'build', ar: 'الحروف والكلمات', en: 'Letters and words' },
+    { id: 'speed', icon: 'quick', ar: 'السرعة والحركة', en: 'Speed and action' },
+    { id: 'puzzle', icon: 'swap', ar: 'الألغاز والذكاء', en: 'Puzzles' },
+    { id: 'memory', icon: 'memory', ar: 'الذاكرة والتركيز', en: 'Memory and focus' },
+    { id: 'contest', icon: 'trophy', ar: 'المسابقات', en: 'Contests' },
+    { id: 'class', icon: 'students', ar: 'ألعاب الصف والفرق', en: 'Class and teams' }
   ];
-  var ARCADE = [
-    { id: 'build', icon: '🔤', ar: 'ركّب الكلمة', en: 'Build the Word' },
-    { id: 'haraka', icon: '✏️', ar: 'الحركة الصحيحة', en: 'Right Vowel Mark' },
-    { id: 'missing', icon: '🔍', ar: 'الحرف الناقص', en: 'Missing Letter' },
-    { id: 'madd', icon: '〰️', ar: 'صيّاد المدّ', en: 'Madd Spotter' },
-    { id: 'memory', icon: '🧩', ar: 'ذاكرة الكلمات', en: 'Word Memory' },
-    { id: 'listen', icon: '🔊', ar: 'اسمع واختر', en: 'Listen and Choose' },
-    { id: 'race', icon: '⏱️', ar: 'سباق مع الوقت', en: 'Race the Clock' },
-    { id: 'cards2', icon: '🃏', ar: 'تحدي البطاقات', en: 'Card Challenge' },
-    { id: 'wheel2', icon: '🎯', ar: 'عجلة الحظ', en: 'Wheel of Luck' },
-    { id: 'chest', icon: '🧰', ar: 'افتح الصندوق', en: 'Open the Chest' },
-    { id: 'balloons', icon: '🎈', ar: 'صيد البالونات', en: 'Balloon Pop' },
-    { id: 'timerace', icon: '⏳', ar: 'سباق الزمان', en: 'Time Sprint' },
-    { id: 'rules', icon: '📜', ar: 'ذاكرة الأحكام', en: 'Rules Memory' },
-    { id: 'stairs', icon: '🪜', ar: 'سلم الإتقان', en: 'Mastery Steps' },
-    { id: 'cars', icon: '🚗', ar: 'سباق السيارات', en: 'Car Race' },
-    { id: 'rocket', icon: '🚀', ar: 'صاروخ المعرفة', en: 'Knowledge Rocket' },
-    { id: 'treasure', icon: '💰', ar: 'كنز الأحكام', en: 'Rules Treasure' },
-    { id: 'lightning', icon: '⚡', ar: 'تحدي البرق', en: 'Lightning Challenge' },
-    { id: 'targets', icon: '🎯', ar: 'الأهداف المتحركة', en: 'Moving Targets' },
-    { id: 'bridge', icon: '🌉', ar: 'بناء الجسر', en: 'Build the Bridge' },
-    { id: 'lock', icon: '🔒', ar: 'فتح القفل', en: 'Unlock It' },
-    { id: 'bowling', icon: '🎳', ar: 'البولينج', en: 'Bowling' },
-    { id: 'basket', icon: '🏀', ar: 'تسديد السلة', en: 'Basket Shot' },
-    { id: 'penalty', icon: '⚽', ar: 'ركلات الترجيح', en: 'Penalty Kicks' }
+  /* id | icon | category | Arabic name | Arabic line | English name | English line | go */
+  var RAW = [
+    'build|build|words|ركّب الكلمة|رتّب الحروف المبعثرة لتكوين الكلمة|Build the Word|Put the scrambled letters in order',
+    'haraka|haraka|words|الحركة الصحيحة|سمِّ حركة الحرف الملوّن|Right Vowel Mark|Name the mark on the coloured letter',
+    'missing|missing|words|الحرف الناقص|أكمل الكلمة بالحرف المناسب|Missing Letter|Complete the word with the right letter',
+    'madd|madd|words|صيّاد المدّ|اكتشف حروف المدّ في الكلمات|Madd Spotter|Find the madd letters in words',
+    'listen|listen|words|اسمع واختر|استمع إلى الكلمة ثم اختر كتابتها|Listen and Choose|Hear the word, then choose how it is written',
+    'search|find|words|البحث عن الكلمات|اعثر على الكلمات المخفية في شبكة الحروف|Word Search|Find the hidden words in the letter grid',
+    'wordle|wordle|words|كلمة السر|خمّن الكلمة من تلميحات الألوان|Secret Word|Guess the word from the colour clues',
+    'lantern|lantern|words|أضئ القنديل|اكشف حروف الكلمة قبل أن ينفد الزيت|Light the Lantern|Find the letters before the oil runs out',
+    'sort|sort|words|فرز السلال|ضع كل كلمة في سلة حكمها|Sorting Baskets|Put each word in the basket of its rule',
+    'order|order|words|سلّم الهجاء|اضغط الحروف بترتيبها الهجائي|Alphabet Order|Press the letters in alphabet order',
+    'tf|tf|words|صح أم خطأ|احكم على العبارة بسرعة|True or False|Judge each statement quickly',
+    'odd|odd|words|الكلمة المختلفة|أخرج الكلمة التي ليس فيها الحكم|Odd One Out|Find the word without the rule',
+    'cipher|cipher|words|فكّ الشيفرة|حوّل الرموز إلى حروف بمفتاح الشيفرة|Crack the Code|Turn the symbols into letters with the key',
+    'half|half|words|نصف الكلمة|اجمع أول كل كلمة بآخرها|Word Halves|Join the start of each word with its end',
+    'shapes|shapes|words|أشكال الحرف|اختر شكل الحرف في موضعه من الكلمة|Letter Shapes|Choose the shape the letter takes in its place',
+    'chain|chain|words|سلسلة الكلمات|كلمة تبدأ بالحرف الذي انتهت به سابقتها|Word Chain|Each word starts with the last letter of the one before',
+    'dots|dots|words|نقّط الحرف|ضع النقاط الصحيحة على الحرف|Dot the Letter|Put the right dots on the letter',
+    'keys|keys|words|لوحة المفاتيح|اكتب الكلمات قبل أن ينتهي الوقت|Quick Typist|Type the words before time runs out',
+
+    'rain|rain|speed|مطر الحروف|اضغط الحرف المطلوب قبل أن يصل إلى الأرض|Letter Rain|Tap the right letter before it lands',
+    'dates|dates|speed|سلة التمر|حرّك السلة واجمع حروف الكلمة بالترتيب|Date Basket|Move the basket and collect the letters in order',
+    'shoot|shoot|speed|حارس النجوم|صوّب نحو النيزك الذي يحمل الجواب|Star Guard|Aim at the meteor with the answer',
+    'lane|lane|speed|طريق الكلمات|غيّر المسار وادخل بوابة الجواب الصحيح|Word Road|Change lanes and enter the right gate',
+    'balloon|balloon|speed|المنطاد|ارتفع واهبط بين الجبال واجمع النجوم|Hot Air Balloon|Rise and fall between the peaks and collect stars',
+    'snake|snake|speed|قطار الحروف|قُد القطار ليجمع حروف الكلمة بترتيبها|Letter Train|Drive the train to collect the letters in order',
+    'stack|stack|speed|برج البنّاء|ضع كل طابق فوق الذي قبله بدقة|Tower Builder|Drop each floor exactly on the last one',
+    'breaker|breaker|speed|محطّم الطوب|اكسر الطوب بالكرة ولا تدعها تسقط|Brick Breaker|Break the bricks and keep the ball up',
+    'archery|archery|speed|الرماية|أطلق السهم نحو هدف الجواب|Archery|Shoot the arrow at the right target',
+    'lanterns|lanterns|speed|فوانيس السماء|اضغط الفوانيس التي تحمل الحركة المطلوبة|Sky Lanterns|Tap the lanterns with the mark you need',
+    'hop|hop|speed|عبور النهر|اقفز على أحجار الحروف لتكمل الكلمة|River Crossing|Hop over the letter stones to spell the word',
+    'trace|trace|speed|ارسم الحرف|مرّر إصبعك فوق الحرف حتى يكتمل|Trace the Letter|Run your finger over the letter to fill it',
+    'quick|quick|speed|ردّ الفعل|اضغط القنديل حين يضيء|Quick Reaction|Press the lantern as soon as it lights',
+    'dodge|dodge|speed|بين النيازك|تفادَ الصخور واجمع النجوم|Meteor Dodge|Avoid the rocks and collect the stars',
+
+    'slide|slide|puzzle|لوحة الانزلاق|حرّك المربعات حتى تترتب الحروف|Sliding Board|Slide the tiles into order',
+    'pattern|pattern|puzzle|أكمل النمط|اختر الشكل التالي في السلسلة|Complete the Pattern|Choose the next shape in the series',
+    'lights|lights|puzzle|أضئ المصابيح|كل ضغطة تقلب المصباح وجيرانه|Light Them All|Each press flips a lamp and its neighbours',
+    'sudoku|sudoku|puzzle|سودوكو الحروف|كل حرف مرة واحدة في الصف والعمود والمربع|Letter Sudoku|Each letter once in every row, column and box',
+    'hanoi|hanoi|puzzle|برج الأقراص|انقل البرج دون وضع كبير على صغير|Disc Tower|Move the tower, never a large disc on a small one',
+    'merge|merge|puzzle|دمج الحروف|ادمج الحرفين المتشابهين لتبلغ الحرف التالي|Letter Merge|Merge equal letters to reach the next one',
+    'maze|maze|puzzle|المتاهة|اجمع حروف الكلمة ثم اخرج من الباب|The Maze|Collect the letters, then find the door',
+    'pipes|pipes|puzzle|مجرى الماء|أدر الأنابيب حتى يصل الماء إلى البستان|Water Pipes|Turn the pipes until water reaches the garden',
+    'paint|paint|puzzle|لوّن الزخرفة|وحّد لون اللوحة بأقل الخطوات|Colour the Pattern|Make the board one colour in few moves',
+    'mirror|mirror|puzzle|المرآة|أكمل النصف الآخر من الزخرفة|The Mirror|Complete the other half of the pattern',
+    'line|line|puzzle|خط واحد|مرّ على كل المربعات بخط متصل واحد|One Line|Cover every square with one unbroken line',
+    'match3|match3|puzzle|جواهر الحروف|بدّل جوهرتين لتجمع ثلاثًا متشابهات|Letter Gems|Swap two gems to line up three',
+    'hidden|hidden|puzzle|اللوحة المخفية|اكشف الرسم من أرقام الصفوف والأعمدة|Hidden Picture|Reveal the picture from the row and column numbers',
+    'rotate|rotate|puzzle|أدر الزخرفة|أدر القطع حتى تكتمل النجمة|Turn the Tiles|Turn the pieces until the star is complete',
+    'swap|swap|puzzle|رتّب الزخرفة|بدّل القطع لتعود اللوحة كما كانت|Restore the Pattern|Swap the pieces to restore the panel',
+
+    'memory|memory|memory|ذاكرة الكلمات|اربط الكلمة المشكولة بنفسها بلا تشكيل|Word Memory|Match a vowelled word with its plain form',
+    'rules|rules|memory|ذاكرة الأحكام|اربط اسم الحكم بكلمة تحمله|Rules Memory|Match each rule with a word that shows it',
+    'simon|simon|memory|تتبّع الأنوار|أعد إضاءة النجوم بترتيبها|Follow the Lights|Repeat the lights in order',
+    'flash|flash|memory|ومضة|تظهر الكلمة لحظة ثم تختفي، فأيّها كانت؟|Flash|A word appears for a moment. Which one was it?',
+    'whereis|whereis|memory|أين الكلمة؟|تذكّر مكان كل كلمة|Where Is It?|Remember where each word was',
+    'gone|gone|memory|ما الذي اختفى؟|كلمة تغيب عن اللوحة، فما هي؟|What Is Gone?|One word leaves the board. Which one?',
+    'schulte|schulte|memory|سباق الأرقام|اضغط الأرقام بترتيبها بأسرع ما يمكن|Number Hunt|Press the numbers in order as fast as you can',
+    'steps|steps|memory|ممر الذاكرة|احفظ الطريق ثم سر عليه|Memory Path|Learn the path, then walk it',
+    'eye|eye|memory|العين الدقيقة|اعثر على الحرف الذي اختلفت حركته|Sharp Eye|Find the letter whose mark is different',
+    'count|count|memory|عدّ النجوم|كم نجمة ظهرت على الشاشة؟|Count the Stars|How many stars were on the screen?',
+    'seq|seq|memory|تسلسل الحروف|احفظ الحروف ثم أعدها بترتيبها|Letter Sequence|Learn the letters, then repeat them in order',
+
+    'race|race|contest|سباق مع الوقت|أكبر عدد من الأسئلة قبل نفاد الوقت|Race the Clock|As many answers as you can before time runs out',
+    'cards|cards|contest|تحدي البطاقات|اقلب بطاقة مع كل إجابة صحيحة|Card Challenge|Turn a card over with each right answer',
+    'wheel|wheel|contest|عجلة الجوائز|أجب ثم أدر العجلة لنقاط إضافية|Prize Wheel|Answer, then spin for bonus points',
+    'chest|chest|contest|افتح الصندوق|كل إجابة صحيحة تفتح صندوقًا|Open the Chest|Each right answer opens a chest',
+    'balloons|balloons|contest|صيد البالونات|فرقع بالونًا بكل إجابة صحيحة|Balloon Pop|Pop a balloon with each right answer',
+    'timerace|timerace|contest|الساعة الرملية|أجب قبل أن ينزل آخر الرمل|Hourglass|Answer before the last sand falls',
+    'stairs|stairs|contest|سلّم الإتقان|اصعد درجة وتنزل درجة عند الخطأ|Mastery Steps|Climb a step, or lose one with a mistake',
+    'cars|cars|contest|سباق السيارات|سيارتك تتقدم بالإجابات الصحيحة|Car Race|Right answers move your car',
+    'rocket|rocket|contest|صاروخ المعرفة|ارفع الصاروخ بإجاباتك|Knowledge Rocket|Lift the rocket with your answers',
+    'treasure|treasure|contest|كنز الأحكام|اجمع العملات لتفتح صندوق الكنز|Rules Treasure|Collect coins to open the treasure',
+    'lightning|lightning|contest|تحدي البرق|ثوانٍ قليلة لكل سؤال|Lightning Challenge|A few seconds for each question',
+    'targets|targets|contest|الأهداف المتحركة|أصب الهدف بإجابة صحيحة|Moving Targets|Hit the target with a right answer',
+    'bridge|bridge|contest|بناء الجسر|ضع لوحًا مع كل إجابة صحيحة|Build the Bridge|Lay a plank with every right answer',
+    'lock|unlock|contest|فتح القفل|سبع إجابات صحيحة تفتح القفل|Unlock It|Seven right answers open the lock',
+    'bowling|bowling|contest|البولينج|أسقط قارورة بكل إجابة صحيحة|Bowling|Knock a pin down with each right answer',
+    'basket|basket|contest|تسديد السلة|سدّد الكرة بإجابة صحيحة|Basket Shot|Sink the ball with a right answer',
+    'penalty|penalty|contest|ركلات الترجيح|سجّل هدفًا بكل إجابة صحيحة|Penalty Kicks|Score with every right answer',
+
+    'box|box|class|الصناديق|افتح صندوقًا واقرأ الكلمة التي فيه|Boxes|Open a box and read its word|ww_box',
+    'curtain|curtain|class|الستار|ارفع الستار عن الكلمة ثم اقرأها|Curtain|Raise the curtain, then read|ww_curtain',
+    'ladder|ladder|class|سلم الارتقاء|اقرأ كل درجة لتصعد التي بعدها|Ladder|Read each step to climb to the next|ww_ladder',
+    'spin|wheel|class|عجلة القراءة|أدر العجلة واقرأ الكلمة المختارة|Reading Wheel|Spin and read the chosen word|ww_wheel',
+    'flip|cards|class|البطاقات المتقلبة|اقلب البطاقة واقرأ ما خلفها|Flip Cards|Flip the card and read it|ww_cards',
+    'tiles|tiles|class|بطاقات الكشف|اكشف البطاقات واحدة بعد أخرى|Reveal Tiles|Reveal the tiles one by one|ww_tiles',
+    'honeycomb|honeycomb|class|خلية النحل|اختر خلية واقرأ كلمتها|Honeycomb|Pick a cell and read its word|ww_honeycomb',
+    'xo|xo|class|إكس أو|اقرأ لتضع علامتك، لاعبان أو مع الحاسوب|Tic Tac Toe|Read to place your mark, with a friend or the computer|game_xo',
+    'c4|c4|class|أربعة على خط|اجمع أربعة أقراص متتالية|Four in a Row|Line up four discs|game_c4',
+    'cardmem|memory|class|بطاقات الذاكرة|طابق البطاقات المتشابهة مع زملائك|Memory Cards|Match the cards with your classmates|game_memory',
+    'riddles|riddles|class|ألغاز الحروف|اقرأ اللغز واختر جوابه|Letter Riddles|Read the riddle and choose the answer|game_riddles',
+    'teams|teams|class|تحدي الفرق|يجيب كل فريق في دوره، والأعلى نقاطًا يفوز|Team Challenge|Each team answers in turn. Most points wins',
+    'tug|tug|class|شدّ الحبل|فريقان، والإجابة الأسرع تشدّ الحبل|Tug of War|Two teams, and the faster answer pulls the rope',
+    'duel|duel|class|مبارزة الكلمات|لاعبان على شاشة واحدة، من يصل أولًا؟|Word Duel|Two players on one screen. Who gets there first?',
+    'boxes|boxes|class|المربعات|ارسم الخطوط وأغلق أكبر عدد من المربعات|Dots and Boxes|Draw lines and close the most squares',
+    'last|last|class|آخر نجمة|خذ نجمة إلى ثلاث، ومن يأخذ الأخيرة يفوز|Last Star|Take one to three stars. The last one wins',
+    'reversi|reversi|class|الأقراص المنقلبة|حاصر أقراص منافسك لتصير بلونك|Reversi|Trap your rival\'s discs to flip them'
   ];
-  // cards2 / wheel2 are the arcade ids for the same idea as the room games; map them back.
-  ARCADE.forEach(function (x) { if (x.id === 'cards2') x.id = 'cards'; if (x.id === 'wheel2') x.id = 'wheel'; });
-  g.NBGameList = { room: ROOM, arcade: ARCADE, all: ROOM.concat(ARCADE) };
-
-  /* Path helper: lesson pages live in /pages/, so links to root pages need ../ there. */
-  g.NBPath = function (rel) { try { return (location.pathname.indexOf('/pages/') === 0 ? '../' : '') + rel; } catch (_) { return rel; } };
-
-  g.NBGamesBar = {
-    scroll: function (btn, dir) {
-      var nav = btn.closest('.ww-allbar'); if (!nav) return;
-      var row = nav.querySelector('.ww-allbar-row'); if (!row) return;
-      var rtl = (document.documentElement.getAttribute('dir') === 'rtl');
-      var amt = Math.max(160, row.clientWidth * 0.85) * (dir === 'next' ? 1 : -1) * (rtl ? -1 : 1);
-      try { row.scrollBy({ left: amt, behavior: 'smooth' }); } catch (_) { row.scrollLeft += amt; }
-    },
-    html: function (items, hrefOf, title, note) {
-      var nm = g.NBGameName || function (x) { return x.ar; };
-      var chips = items.map(function (x) {
-        return '<a class="ww-gchip" href="' + hrefOf(x) + '"><span aria-hidden="true">' + x.icon + '</span><span>' + nm(x) + '</span></a>';
-      }).join('');
-      return '<nav class="ww-allbar" aria-label="' + title + '">' +
-        '<div class="ww-allbar-head"><p class="ww-allbar-t"><span aria-hidden="true">🎮</span> <span>' + title + '</span></p>' +
-        '<div class="ww-allbar-nav"><button type="button" class="ww-arrow" onclick="NBGamesBar.scroll(this,\'prev\')" aria-label="السابق">\u2039</button>' +
-        '<button type="button" class="ww-arrow" onclick="NBGamesBar.scroll(this,\'next\')" aria-label="التالي">\u203A</button></div></div>' +
-        '<div class="ww-allbar-row">' + chips + '</div>' +
-        (note ? '<p class="ww-allbar-n">' + note + '</p>' : '') + '</nav>';
-    }
+  var ALL = RAW.map(function (l) { var a = l.split('|'); return { id: a[0], icon: a[1], cat: a[2], ar: a[3], dar: a[4], en: a[5], den: a[6], go: a[7] || '' }; });
+  function en() { return !!(g.i18n && g.i18n.getLocale && g.i18n.getLocale() === 'en'); }
+  g.NBGameList = {
+    cats: CATS, all: ALL,
+    get: function (id) { return ALL.filter(function (x) { return x.id === id; })[0] || null; },
+    name: function (x) { return en() ? x.en : x.ar; },
+    line: function (x) { return en() ? x.den : x.dar; }
   };
-  g.NBGameName = function (it) { try { return (g.i18n && i18n.getLocale && i18n.getLocale() === 'en') ? it.en : it.ar; } catch (_) { return it.ar; } };
 })(window);

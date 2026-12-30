@@ -52,7 +52,33 @@
         // 3. تطهير الكشيدات الزائدة الفاصلة قبل الألف الخنجرية وعلامات الصلة والأصفار
         html = html.replace(/ـ([\u0670\u06E5\u06E6\u06DF\u06E0])/g, '$1');
 
-        return html;
+        return _joinSpans(html);
+    }
+
+    /**
+     * وصل الحروف الموزعة على وسوم ملونة: بعض المتصفحات (سفاري) تقطع اتصال الحرف عند حدود الوسم،
+     * فيُضاف واصل غير مرئي بين الحرفين المتصلين فقط.
+     */
+    const _DUAL = 'بتثجحخسشصضطظعغفقكلمنهيئـ\u066E\u06A1\u066F';
+    const _NOBACK = 'ء';
+    function _joinSpans(html) {
+        const parts = html.split(/(<[^>]*>)/);
+        const isMark = c => /[\u064B-\u065F\u0670\u06D6-\u06ED]/.test(c);
+        let prev = -1;
+        for (let i = 0; i < parts.length; i++) {
+            const txt = parts[i];
+            if (!txt || txt[0] === '<') { if (/^<\/?(div|p)/i.test(txt)) prev = -1; continue; }
+            if (prev >= 0) {
+                const before = Array.from(parts[prev]).filter(c => !isMark(c)).pop() || '';
+                const after = Array.from(parts[i]).find(c => !isMark(c)) || '';
+                if (_DUAL.includes(before) && /[\u0621-\u064A\u0671]/.test(after) && !_NOBACK.includes(after)) {
+                    parts[prev] += '\u200D';
+                    parts[i] = '\u200D' + parts[i];
+                }
+            }
+            prev = i;
+        }
+        return parts.join('');
     }
 
     function _sanitizeHTML(htmlStr) {
@@ -103,6 +129,12 @@
          * @returns {string} شفرة HTML
          */
         toHTML(item, options = {}) {
+            const html = this._html(item, options);
+            // خط المصحف يرسم صفر الحرف غير المنطوق بالرمز U+0652، ولا يرسم U+06DF
+            return html.includes('quran-font') ? html.replace(/\u06DF/g, '\u0652') : html;
+        },
+
+        _html(item, options) {
             if (!item) return '';
 
             const pageConfig = (typeof window !== 'undefined' && window.PAGE_CONFIG) || {};
@@ -118,6 +150,11 @@
             const currentTheme = _normalizeTheme(item.theme || options.theme);
             const plain = this.getPlainWord(item);
             const cleanPlain = plain ? plain.replace(/[-ـ–—•]/g, ' ') : '';
+            if (options.full && item.forms && Array.isArray(item.forms)) {
+                const en = typeof i18n !== 'undefined' && i18n.getLocale && i18n.getLocale() === 'en';
+                const cols = item.forms.map(f => `<span class="lf"><small>${_escapeHTML(en ? f[1] : f[0])}</small><b class="${fontClass}">${_escapeHTML(f[2])}</b>${f[3] ? `<i class="${fontClass}">${_sanitizeHTML(f[3])}</i>` : ''}</span>`).join('');
+                return `<div class="letter-box letter-forms theme-${currentTheme}">${cols}</div>`;
+            }
             const words = cleanPlain ? cleanPlain.split(/\s+/).filter(Boolean) : [];
             const charCount = plain ? plain.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\s-ـ–—•]/g, '').length : 0;
             let lengthClass = '';
@@ -172,6 +209,21 @@
             }
 
             return `<div class="letter-box theme-${currentTheme}"><span class="word-wrapper ${fontClass} text-center">${_escapeHTML(plain)}</span></div>`;
+        },
+
+        join: _joinSpans,
+
+        /** ما يصحب الكلمة: خطوات التهجي، واسم الحرف، وموضع الآية، والتنبيه */
+        metaHTML(item) {
+            if (!item || typeof item !== 'object') return '';
+            const en = typeof i18n !== 'undefined' && i18n.getLocale && i18n.getLocale() === 'en';
+            let h = '';
+            if (item.steps && item.steps.length) h += `<span class="wm-steps dictation-font">${item.steps.map(_escapeHTML).join('<em aria-hidden="true">←</em>')}</span>`;
+            if (item.rec && typeof NBBooks !== 'undefined') h += `<span class="wm-tag">${_escapeHTML(NBBooks.label(item.rec))}</span>`;
+            if (item.s) h += `<span class="wm-tag">${_escapeHTML(item.s)}</span>`;
+            if (item.r) h += `<span class="wm-tag">${_escapeHTML(item.r)}</span>`;
+            if (item.c) h += `<span class="wm-tag">${_escapeHTML(Array.isArray(item.c) ? item.c[en ? 1 : 0] : item.c)}</span>`;
+            return h ? `<div class="w-meta">${h}</div>` : '';
         },
 
         /**

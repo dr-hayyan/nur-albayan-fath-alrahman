@@ -1,53 +1,52 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مكتبة الكتب</title><meta name="theme-color" content="#0b3a6c"><link rel="manifest" href="manifest.json"><link rel="icon" href="shared/vendor/icon.png">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مكتبة الكتابين</title>
+<meta name="nb:title-en" content="Library">
+<meta name="description" content="تصفح صفحات كتابي نور البيان وفتح الرحمن كاملة صفحة صفحة">
+<meta name="theme-color" content="#0b3a6c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مكتبة الكتابين">
+<meta property="og:description" content="تصفح صفحات كتابي نور البيان وفتح الرحمن كاملة صفحة صفحة">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="shared/vendor/logo-mark.png" type="image/png">
+<link rel="apple-touch-icon" href="shared/vendor/icon-maskable.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preload" href="shared/vendor/fonts/tajawal-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/core.css">
-<style>
-@font-face{font-family:'NBEmoji';src:url('shared/vendor/fonts/nb-emoji.woff') format('woff');unicode-range:U+2190,U+2192,U+2197,U+23ED,U+23F0,U+23F1,U+23F3,U+25C4,U+2604,U+2696,U+2699,U+26A0,U+26A1,U+26BD,U+26BE,U+270F,U+2713,U+2714,U+2715,U+2728,U+274C,U+2753,U+2764,U+2795,U+27A1,U+2B05,U+2B21,U+2B50,U+FE0F,U+1F004,U+1F0CF,U+1F310,U+1F311,U+1F313,U+1F315,U+1F319,U+1F31E,U+1F31F,U+1F331,U+1F333,U+1F334,U+1F335,U+1F337,U+1F338,U+1F33B,U+1F33D,U+1F33F,U+1F340,U+1F347,U+1F349,U+1F34C,U+1F34E,U+1F353,U+1F36F,U+1F381,U+1F388,U+1F389,U+1F3A1,U+1F3AD,U+1F3AE,U+1F3AF,U+1F3B1,U+1F3B4,U+1F3BE,U+1F3C0,U+1F3C1,U+1F3C6,U+1F3C8,U+1F3D0,U+1F3D3,U+1F3E0,U+1F3EB,U+1F451,U+1F4A1,U+1F4A3,U+1F4BE,U+1F4C2,U+1F4C8,U+1F4CA,U+1F4CB,U+1F4CC,U+1F4D1,U+1F4D6,U+1F4DA,U+1F4E4,U+1F4E5,U+1F4E6,U+1F504,U+1F50A,U+1F50D,U+1F50E,U+1F512,U+1F517,U+1F524,U+1F52D,U+1F54C,U+1F579,U+1F5A8,U+1F5C2,U+1F680,U+1F68C,U+1F691,U+1F692,U+1F693,U+1F695,U+1F697,U+1F699,U+1F69C,U+1F6D1,U+1F951,U+1F955,U+1F9E0,U+1F9E9,U+1F9ED,U+1F9F9,U+1FA9C}
-body{background:#fbf3df;color:#0b3a6c;font-family:NBEmoji,Tajawal,sans-serif;margin:0}
-.h{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1.5px solid #ecdcb5;background:rgba(255,252,244,.92);flex-wrap:wrap;position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
-.h img{height:42px}
-button,a.b,select{font:inherit;font-weight:800;color:#0b3a6c;background:#fffcf4;border:2px solid #ecdcb5;border-radius:14px;padding:8px 14px;cursor:pointer;text-decoration:none}
-.g{color:#fff;background:#0f7a4a;border-color:#0f7a4a;box-shadow:0 4px 0 #073a23}
-.on{background:#0b3a6c;color:#fff;border-color:#0b3a6c}
-.sp{margin-inline-start:auto}
-main{max-width:900px;margin:0 auto;padding:14px 12px 60px}
-.ctl{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
-#pg{width:100%;height:auto;border:2px solid #ecdcb5;border-radius:12px;background:#fffcf4;box-shadow:0 2px 0 #ecdcb5}
-p.n{color:#6b7a8c;text-align:center;font-size:.9rem}
-</style></head><body>
-<header class="h"><img src="shared/vendor/logo.png" alt=""><button id="b1" type="button"></button><button id="b2" type="button"></button><button id="lang" type="button" class="sp"></button><a class="b g" id="back" href="index.html"></a></header>
-<main>
-<div class="ctl"><button id="nx" class="g" type="button"></button><select id="sel" aria-label="page"></select><button id="pv" class="g" type="button"></button></div>
-<img id="pg" alt="">
-<div class="ctl"><button id="nx2" class="g" type="button"></button><button id="pv2" class="g" type="button"></button></div>
-<p class="n" id="note"></p>
+</head>
+<body class="nb-page" data-page="library">
+<a class="pg-skip" href="#main" data-en="Skip to content">تجاوز إلى المحتوى</a>
+<header class="nb-head">
+  <div class="nb-hrow">
+    <a class="nb-brand" href="index.html"><img src="shared/vendor/logo-mark.png" alt="" width="42" height="39"><span><b data-en="Shahrayn">منصة شهرين</b><small data-en="Nur Al-Bayan and Fath Al-Rahman">نور البيان وفتح الرحمن</small></span></a>
+    <nav class="nb-links" aria-label="أقسام المنصة" data-en-label="Site sections"><a href="index.html" data-nav="home" data-en="Home">الرئيسية</a><a href="nur.html" data-nav="nur" data-en="Nur Al-Bayan">نور البيان</a><a href="fath.html" data-nav="fath" data-en="Fath Al-Rahman">فتح الرحمن</a><a href="games.html" data-nav="games" data-en="Games">الألعاب</a><a href="test.html" data-nav="test" data-en="Test">اختبر نفسك</a><a href="book.html" data-nav="library" data-en="Library">المكتبة</a><a href="teacher.html" data-nav="teacher" data-en="Teacher">المعلم</a></nav>
+    <button type="button" class="nb-hb hd-student" id="hd-student" data-do="students"><span id="hd-student-av" aria-hidden="true"><svg class="nbi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4.200 4-6 7.500-6s6.500 1.800 7.500 6"/></svg></span><span id="hd-student-name">اختر طالبًا</span></button>
+    <button type="button" class="nb-hi" data-sfx-toggle aria-label="الصوت"></button>
+    <button type="button" class="nb-hi hd-lang" data-do="lang" aria-label="English" data-en-label="العربية" title="English"><span data-en="ع">EN</span></button>
+    <button type="button" class="nb-hi" data-do="settings" aria-label="الإعدادات" data-en-label="Settings" title="الإعدادات"><svg class="nbi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M19 13.300l1.700 1.300-1.900 3.300-2-.8c-.5.400-1.100.800-1.700 1l-.3 2.100h-3.800l-.3-2.100c-.6-.2-1.200-.6-1.700-1l-2 .8-1.900-3.300L5 13.300a7 7 0 0 1 0-2.600L3.300 9.400l1.900-3.300 2 .8c.5-.4 1.100-.8 1.700-1l.3-2.100h3.800l.3 2.100c.6.2 1.200.6 1.700 1l2-.8 1.900 3.300-1.700 1.300c.2.900.2 1.700 0 2.600z"/></svg></button>
+  </div>
+</header>
+<main id="main" class="pg" tabindex="-1">
+<div id="lb-root"></div>
 </main>
-<script src="shared/contracts.js"></script><script src="shared/store.js"></script><script src="shared/i18n.js"></script><script src="shared/locales/ar.js"></script><script src="shared/locales/en.js"></script>
-<script>
-var NB=[0, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95],FR=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83];
-var T={ar:{t:'مكتبة الكتب',b1:'كتاب نور البيان',b2:'كتاب فتح الرحمن',nx:'التالي',pv:'السابق',back:'العودة إلى الفهرس',pg:'صفحة',intro:'حروف الهجاء',note:'صفحات الكتاب بجودة عالية. استخدم الأسهم في لوحة المفاتيح للتنقل.',lang:'English',foot:'نور البيان'},
-en:{t:'Book library',b1:'Nur Al-Bayan book',b2:'Fath Al-Rahman book',nx:'Next',pv:'Previous',back:'Back to the index',pg:'Page',intro:'The Arabic alphabet',note:'High-quality book pages. Use the keyboard arrows to move between pages.',lang:'العربية'}};
-var book=(location.hash.indexOf('#fr')===0)?'fr':'nb',idx=0;(function(){var m=location.hash.match(/-(\d+)$/);if(m){var i=list().indexOf(+m[1]);if(i>=0)idx=i}})();
-function loc(){try{return i18n.getLocale()==='en'?'en':'ar'}catch(e){return 'ar'}}
-function list(){return book==='nb'?NB:FR}
-function path(p){return book==='nb'?'book/nb/p'+p+'.webp':'book/fr/f'+p+'.webp'}
-function lbl(p){var t=T[loc()];return (book==='nb'&&p===0)?t.intro:t.pg+' '+(book==='fr'?p-5:p)}
-function render(){var l=loc(),t=T[l],L=list();document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.title=t.t;
- ['b1','b2','back','lang','note'].forEach(function(k){});
- b1.textContent=t.b1;b2.textContent=t.b2;back.textContent=t.back;lang.textContent=t.lang;note.textContent=t.note;
- b1.className=book==='nb'?'on':'';b2.className=book==='fr'?'on':'';
- nx.textContent=nx2.textContent=t.nx+(l==='ar'?' ←':' →');pv.textContent=pv2.textContent=(l==='ar'?'→ ':'← ')+t.pv;
- var cur=L[idx];sel.innerHTML=L.map(function(p,i){return '<option value="'+i+'"'+(i===idx?' selected':'')+'>'+lbl(p)+'</option>'}).join('');
- pg.src=path(cur);pg.alt=lbl(cur);}
-function go(d){var n=idx+d;if(n<0||n>=list().length)return;idx=n;render();window.scrollTo(0,0)}
-function setBook(b){book=b;idx=0;history.replaceState(null,'','#'+b);render()}
-b1.onclick=function(){setBook('nb')};b2.onclick=function(){setBook('fr')};
-nx.onclick=nx2.onclick=function(){go(1)};pv.onclick=pv2.onclick=function(){go(-1)};
-sel.onchange=function(){idx=+sel.value;render();window.scrollTo(0,0)};
-lang.onclick=function(){try{i18n.setLocale(loc()==='ar'?'en':'ar')}catch(e){}render()};
-document.addEventListener('keydown',function(e){var rtl=document.documentElement.dir==='rtl';if(e.key==='ArrowRight')go(rtl?-1:1);if(e.key==='ArrowLeft')go(rtl?1:-1)});
-window.addEventListener('DOMContentLoaded',render);
-</script><script src="shared/sfx.js" defer></script>
-<script src="shared/team-badge.js" defer></script>
-</body></html>
+<footer class="pg-foot">
+  <div class="pf-in">
+    <p class="pf-dua" data-en="Please remember Sheikh Gehad Al-Sayyad, his parents and his brothers in your prayers, with &lt;a href=&quot;team.html&quot;&gt;the team who worked with him&lt;/a&gt;.">لا تنسوا الدعاء للشيخ جهاد الصياد ووالديه وإخوانه و<a href="team.html">فريق العمل الباذلين معه</a>.</p>
+    <p class="pf-h" data-en="Contact us and follow us">للتواصل معنا ومتابعتنا</p>
+    <div class="pf-soc">
+      <a href="https://www.youtube.com/playlist?list=PLZnZ0xoRBnoA" target="_blank" rel="noopener" aria-label="يوتيوب" data-en-label="YouTube"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#c4302b"/><path d="M9.600 8.200L16 12l-6.400 3.800z" fill="#fff"/></svg></a>
+      <a href="https://whatsapp.com/channel/0029Vb8Cf6u5EjxsXmv5K63w" target="_blank" rel="noopener" aria-label="واتساب" data-en-label="WhatsApp"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1f9d57"/><g transform="translate(1.6 1.6) scale(.87)"><path d="M8.6 7.200c-.3 0-.6.100-.8.400-.3.400-.9 1.100-.9 2.200s.7 2.200 1 2.700c.4.600 1.900 3 4.600 4 2.200.800 2.700.700 3.200.600.6-.1 1.600-.7 1.800-1.300.2-.6.200-1.200.100-1.300-.1-.1-.3-.2-.6-.3l-1.700-.8c-.2-.1-.4-.1-.6.100l-.7.900c-.1.200-.3.200-.5.100-.3-.1-1.200-.5-2.200-1.400-.8-.7-1.300-1.600-1.500-1.900-.1-.2 0-.3.100-.4l.5-.6c.1-.2.100-.3 0-.5l-.7-1.700c-.2-.4-.4-.4-.6-.4z" fill="#fff"/></g></svg></a>
+      <a href="https://t.me/shahrayyn" target="_blank" rel="noopener" aria-label="تيليجرام" data-en-label="Telegram"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1c86bd"/><g transform="translate(3.6 3.6) scale(.7)"><path d="M21 4L2.800 11.200c-.9.300-.9 1.500.1 1.800l4.300 1.300 1.600 5c.2.700 1.100.900 1.600.300l2.400-2.600 4.400 3.200c.7.500 1.700.100 1.900-.7L22.600 5c.2-1-.6-1.600-1.600-1z" fill="#fff"/></g></svg></a>
+    </div>
+    <a class="pf-handle" href="https://t.me/shahrayyn" target="_blank" rel="noopener" dir="ltr">@shahrayyn</a>
+    <p class="pf-note" data-en="Your learning data stays on your device only.">بياناتك التعليمية محفوظة على جهازك فقط.</p>
+  </div>
+</footer>
+<nav class="pg-tabs" aria-label="التنقل السريع" data-en-label="Quick navigation"><a href="index.html" data-nav="home"><svg class="nbi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.500 11L12 4l8.500 7M6 9.500V20h12V9.500M10 20v-5h4v5"/></svg><span data-en="Home">الرئيسية</span></a><a href="nur.html" data-nav="nur"><svg class="nbi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5.500c3-1.300 6-1 9 .8v13c-3-1.800-6-2.100-9-.8zM21 5.500c-3-1.300-6-1-9 .8v13c3-1.800 6-2.100 9-.8z"/></svg><span data-en="Nur">نور البيان</span></a><a href="fath.html" data-nav="fath"><svg class="nbi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5.500c3-1.300 6-1 9 .8v13c-3-1.800-6-2.100-9-.8zM21 5.500c-3-1.300-6-1-9 .8v13c3-1.800 6-2.100 9-.8z"/></svg><span data-en="Fath">فتح الرحمن</span></a><a href="games.html" data-nav="games"><svg class="nbi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.750 12.700l4.300 4.300-4.300 4.300-4.300-4.300z"/></svg><span data-en="Games">الألعاب</span></a><a href="test.html" data-nav="test"><svg class="nbi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17.5" rx="2"/><path d="M8.500 9l1.500 1.500L12.500 8M8.500 15l1.500 1.500 2.500-2.500M15 9.500h1M15 15.500h1"/></svg><span data-en="Test">الاختبار</span></a></nav>
+<script src="shared/core.js" data-page="library"></script>
+</body>
+</html>

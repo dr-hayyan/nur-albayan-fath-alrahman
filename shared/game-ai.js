@@ -195,7 +195,7 @@ const gameAI = {
     },
 
     // دالة مساعدة لتحديث أزرار التحكم في ألعاب المنافسة (XO / C4)
-    _updateGameControlButtons(prefix, compBgClass) {
+    _updateGameControlButtons(prefix) {
         const isComp = this.mode === 'computer';
         const modeLabel = isComp
             ? (typeof i18n !== 'undefined' ? i18n.t("mode_vs_computer", "🧩 ضد الكمبيوتر") : "🧩 ضد الكمبيوتر")
@@ -212,9 +212,7 @@ const gameAI = {
 
         if (modeBtn) {
             modeBtn.innerText = modeLabel;
-            modeBtn.className = isComp
-                ? `${compBgClass} text-white px-3.5 py-1.5 rounded-full font-bold text-xs shadow-sm transition-all`
-                : 'bg-indigo-500/80 hover:bg-indigo-500 text-white border border-indigo-300/40 px-3.5 py-1.5 rounded-full font-bold text-xs shadow-sm transition-all';
+            modeBtn.className = 'ls-ghost gm-btn';
         }
         if (diffBtn) {
             diffBtn.style.display = isComp ? 'inline-block' : 'none';
@@ -224,8 +222,8 @@ const gameAI = {
 
     // تحديث مظهر وتسميات أزرار التحكم للألعاب التنافسية
     updateUI() {
-        this._updateGameControlButtons('xo', 'bg-emerald-500/80 hover:bg-emerald-500 border border-emerald-300/40');
-        this._updateGameControlButtons('c4', 'bg-sky-500/80 hover:bg-sky-500 border border-sky-300/40');
+        this._updateGameControlButtons('xo');
+        this._updateGameControlButtons('c4');
     }
 };
 

@@ -3,7 +3,7 @@
    Tokens -> type -> surfaces -> buttons -> top bar -> modals -> forms
    ========================================================== */
 :root{
-  --ink:#0b3a6c;--ink-2:#1d4f86;--ink-soft:#5b6f86;
+  --ink:#0b3a6c;--ink-2:#1d4f86;--ink-soft:#4f6279;
   --sand:#fbf3df;--sand-2:#f4e8c8;--paper:#fffcf4;--hair:#ecdcb5;
   --leaf:#0f7a4a;--leaf-2:#14925a;--leaf-d:#073a23;--mint:#eaf6ee;
   --brass:#c9a15b;--brass-2:#e2c07f;
@@ -12,7 +12,7 @@
   --sh-1:0 1px 2px rgba(11,58,108,.06),0 2px 0 var(--hair);
   --sh-2:0 2px 4px rgba(11,58,108,.06),0 8px 20px -8px rgba(11,58,108,.18);
   --sh-3:0 12px 40px -12px rgba(11,58,108,.35);
-  --grad-leaf:linear-gradient(180deg,#17995f 0%,#0f7a4a 100%);
+  --grad-leaf:linear-gradient(180deg,#12804f 0%,#0c6b40 100%);
   --grad-ink:linear-gradient(135deg,#0b3a6c 0%,#164f8a 100%);
   --fs-xs:.78rem;--fs-sm:.9rem;--fs-md:1rem;--fs-lg:1.2rem;--fs-xl:1.6rem;--fs-2xl:clamp(1.7rem,4.5vw,2.6rem);
 }
@@ -33,30 +33,12 @@ button.bg-emerald-500,button.bg-emerald-600,a.bg-emerald-600,a.bg-emerald-500,.b
   background:var(--grad-leaf)!important;color:#fff!important;border:0!important;border-radius:var(--r-md)!important;
   box-shadow:0 3px 0 var(--leaf-d),0 8px 16px -8px rgba(7,58,35,.55)!important;font-weight:800;letter-spacing:0;min-height:44px}
 button.bg-emerald-500:active,button.bg-emerald-600:active,.btn-primary:active,button.bg-green-600:active{transform:translateY(2px);box-shadow:0 1px 0 var(--leaf-d)!important}
-button:disabled,button.disabled\:bg-gray-300:disabled{background:#d9d4c4!important;color:#8b8672!important;box-shadow:none!important;cursor:not-allowed}
+button:disabled,button.disabled\:bg-gray-300:disabled{background:#d9d4c4!important;color:#5c5744!important;box-shadow:none!important;cursor:not-allowed}
 button.bg-emerald-100,a.bg-emerald-100{background:var(--paper)!important;color:var(--ink)!important;border:1.5px solid var(--hair)!important;border-radius:var(--r-md)!important;box-shadow:var(--sh-1)!important;min-height:44px}
-
-/* ---- lesson top bar: one grid on every size ---- */
-body>div.flex-none.h-16{
-  height:auto!important;min-height:64px;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s2)!important;
-  padding:var(--s2) var(--s3)!important;background:rgba(255,252,244,.92)!important;backdrop-filter:blur(10px);
-  border:0!important;border-bottom:1.5px solid var(--hair)!important;box-shadow:0 6px 18px -14px rgba(11,58,108,.5)!important;position:sticky!important;top:0;z-index:30}
-body>div.flex-none.h-16>div{display:flex;align-items:center;gap:var(--s2)}
-body>div.flex-none.h-16 a,body>div.flex-none.h-16 button{white-space:nowrap;font-size:var(--fs-sm)!important;padding:0 12px!important;height:44px;min-width:44px;justify-content:center;border-radius:var(--r-md)!important;gap:6px}
-body>div.flex-none.h-16 select{width:100%;max-width:none!important;margin:0!important;height:44px;border:1.5px solid var(--hair)!important;border-radius:var(--r-md)!important;background:var(--sand)!important;color:var(--ink)!important;font-size:var(--fs-md)!important;font-weight:800;padding:0 10px!important;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;background-image:none}
-@media (max-width:640px){
-  body>div.flex-none.h-16{grid-template-columns:auto minmax(0,1fr) auto;padding:6px 8px!important;gap:6px!important}
-  body>div.flex-none.h-16 [data-i18n$="_previous"],body>div.flex-none.h-16 [data-i18n$="_next"],body>div.flex-none.h-16 .hidden.sm\:inline{display:none!important}
-  body>div.flex-none.h-16 a,body>div.flex-none.h-16 button{padding:0 10px!important}
-  body>div.flex-none.h-16>div{gap:6px}
-  body>div.flex-none.h-16 select{font-size:.92rem!important}
-}
-main{width:100%}
-main h1{color:var(--ink)!important;text-shadow:none!important;font-size:var(--fs-2xl)!important;line-height:1.25}
 
 /* ---- modals ---- */
 [role=dialog]{padding:var(--s3)}
-[role=dialog]>div{border-radius:var(--r-xl)!important;border:1.5px solid var(--hair)!important;box-shadow:var(--sh-3)!important;background:var(--paper)!important}
+[role=dialog]:not(.ls-break)>div{border-radius:var(--r-xl)!important;border:1.5px solid var(--hair)!important;box-shadow:var(--sh-3)!important;background:var(--paper)!important}
 [role=dialog] h2{letter-spacing:0}
 
 /* ---- forms ---- */
@@ -64,29 +46,10 @@ input[type=text],input[type=number],input[type=search],input:not([type]),select,
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--leaf);box-shadow:0 0 0 3px rgba(15,122,74,.18)}
 input[type=checkbox],input[type=radio]{accent-color:var(--leaf);width:20px;height:20px}
 
-/* ---- wide screens: comfortable measure ---- */
-@media (min-width:1100px){main.flex-grow{padding:24px!important}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* ---- inline icons ---- */
 .nb-ic-wrap{display:inline-flex;align-items:center;justify-content:center;line-height:1;vertical-align:middle}
 .nb-ic{display:block;flex:none}
 button .nb-ic-wrap,a .nb-ic-wrap{color:inherit}
-/* direction: "next" points to the reading direction's end */
-html[dir=rtl] #nextBtn .nb-ic,html[dir=rtl] #prevBtn .nb-ic{transform:scaleX(-1)}
-body>div.flex-none.h-16 .nb-ic{width:1.25em;height:1.25em}
-
-/* ---- reward bar (you deserve: star, heart, crown, trophy with running totals) ---- */
-#teacher-praise-bar{display:flex!important;align-items:center;gap:6px!important;padding:4px 10px!important;border-radius:999px;background:var(--paper)!important;border:1.5px solid var(--hair)!important;box-shadow:var(--sh-1)}
-.rw-lbl{font-weight:800;color:var(--ink);font-size:.82rem;white-space:nowrap}
-.rw-btn{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px 3px 7px;font-weight:800;line-height:1;border:1.5px solid rgba(0,0,0,.06);cursor:pointer}
-.rw-ic{font-size:1.15rem;line-height:1}
-.rw-n{font-size:.82rem;color:var(--ink);min-width:1ch;text-align:center}
-@media (max-width:640px){
-  #teacher-praise-bar{gap:3px!important;padding:3px 6px!important}
-  .rw-lbl{font-size:.7rem}.rw-btn{padding:3px 6px 3px 5px}.rw-ic{font-size:1rem}.rw-n{font-size:.74rem}
-}
-#teacher-praise-bar .rw-btn{min-height:34px!important;height:34px;width:auto!important;padding:0 9px!important;border-radius:999px!important;flex-direction:row;gap:5px;box-shadow:none!important;border:1.5px solid rgba(11,58,108,.1)!important}
-#teacher-praise-bar .rw-n{font-size:.95rem;color:var(--ink);font-weight:800}
-@media (max-width:640px){#teacher-praise-bar .rw-btn{height:32px;min-height:32px!important;padding:0 6px!important;gap:3px}#teacher-praise-bar .rw-n{font-size:.85rem}}
 .companion-box{margin-top:6px}.companion-hint{margin:0 0 6px;color:var(--ink-soft);font-size:.82rem;font-weight:600}.companion-select{width:100%;min-height:44px;border:1.5px solid var(--hair);border-radius:var(--r-md);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;padding:0 12px}

@@ -7,8 +7,8 @@
   function lang() { try { return (global.i18n && i18n.getLocale && i18n.getLocale() === 'en') ? 'en' : 'ar'; } catch (_) { return 'ar'; } }
   function num(n) { n = String(n); return lang() === 'ar' ? n.replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }) : n; }
   var TX = {
-    ar: { goal: 'هدف!', miss: 'خارج المرمى', hit: 'أصبت', pop: 'فرقعة', bonus: 'حظّ', gap: 'ثغرة', open: 'انفتح القفل', locked: 'مقفل', pins: 'قوارير', strike: 'ضربة كاملة', basket: 'سلّة', coins: 'عملة', pts: 'نقطة', win: 'تقدّمت', lose: 'تأخرت', fly: 'ارتفاع', rival: 'المنافس' },
-    en: { goal: 'Goal!', miss: 'Off target', hit: 'Hit', pop: 'Pop', bonus: 'Lucky', gap: 'Gap', open: 'Lock opened', locked: 'Locked', pins: 'pins', strike: 'Strike', basket: 'Basket', coins: 'coins', pts: 'pts', win: 'Ahead', lose: 'Behind', fly: 'Height', rival: 'Rival' }
+    ar: { of: 'من', goal: 'هدف!', miss: 'خارج المرمى', hit: 'أصبت', pop: 'فرقعة', bonus: 'زيادة', gap: 'ثغرة', open: 'انفتح القفل', locked: 'مقفل', pins: 'قوارير', strike: 'ضربة كاملة', basket: 'سلّة', coins: 'عملة', pts: 'نقطة', win: 'تقدّمت', lose: 'تأخرت', fly: 'الارتفاع', goals: 'الأهداف', rival: 'المنافس' },
+    en: { of: 'of', goal: 'Goal!', miss: 'Off target', hit: 'Hit', pop: 'Pop', bonus: 'Bonus', gap: 'Gap', open: 'Lock opened', locked: 'Locked', pins: 'pins', strike: 'Strike', basket: 'Basket', coins: 'coins', pts: 'pts', win: 'Ahead', lose: 'Behind', fly: 'Height', goals: 'Goals', rival: 'Rival' }
   };
   function t(k) { return TX[lang()][k] || k; }
   function sv(inner, h, label) { return '<svg class="gx-sv" viewBox="0 0 320 ' + (h || 110) + '" role="img" aria-label="' + (label || '') + '" focusable="false">' + inner + '</svg>'; }
@@ -96,7 +96,7 @@
     var body = '<g' + (just === true ? ' class="gx-rise"' : '') + ' transform="translate(160 ' + y.toFixed(1) + ')"><path d="M0 -26q14 12 12 40h-24q-2 -28 12 -40z" fill="' + P + '" stroke="' + N + '" stroke-width="2.4" stroke-linejoin="round"/><circle cy="-4" r="5" fill="' + SKY + '" stroke="' + N + '" stroke-width="2"/><path d="M-12 8l-9 12 9-3zM12 8l9 12-9-3z" fill="' + RED + '" stroke="#8d1f33" stroke-width="1.6" stroke-linejoin="round"/><path d="M-5 16q5 14 10 0z" fill="' + ORG + '"/></g>';
     var dots = '';
     [[30, 18], [70, 70], [250, 28], [290, 74], [220, 52], [96, 22]].forEach(function (d) { dots += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="2.2" fill="' + G + '"/>'; });
-    return sv('<rect width="320" height="104" rx="10" fill="#14325a"/>' + dots + '<path d="M270 8a9 9 0 1 0 10 11 7 7 0 0 1-10-11z" fill="' + G + '"/>' + body + '<text x="14" y="94" font-size="12" font-weight="700" fill="' + SAND + '">' + t('fly') + ' ' + num(Math.round(100 * Math.min(run.ok, n) / n)) + '%</text>', 104, 'rocket');
+    return sv('<rect width="320" height="104" rx="10" fill="#14325a"/>' + dots + '<path d="M270 8a9 9 0 1 0 10 11 7 7 0 0 1-10-11z" fill="' + G + '"/>' + body + '<text x="14" y="94" font-size="12" font-weight="700" fill="' + SAND + '">' + num(Math.round(100 * Math.min(run.ok, n) / n)) + (t('of') === 'of' ? '% ' : '٪ ') + t('fly') + '</text>', 104, 'rocket');
   }
   /* ---- 10. treasure trail ---- */
   function treasure(run, just) {
@@ -139,7 +139,7 @@
     var open = run.ok >= LOCK_NEED, out = '', i;
     out += '<g transform="translate(40 14)"><path d="' + (open ? 'M14 36v-14a16 16 0 0 1 32 0' : 'M14 36v-14a16 16 0 0 1 32 0v14') + '" fill="none" stroke="' + N + '" stroke-width="7" stroke-linecap="round"' + (open ? ' class="gx-open"' : '') + '/><rect y="34" width="60" height="48" rx="10" fill="' + (open ? GR : G) + '" stroke="' + N + '" stroke-width="3.2"/><circle cx="30" cy="54" r="6" fill="' + N + '"/><path d="M30 58v10" stroke="' + N + '" stroke-width="4" stroke-linecap="round"/></g>';
     for (i = 0; i < LOCK_NEED; i++) { out += '<circle cx="' + (140 + i * 24) + '" cy="58" r="9" fill="' + (i < run.ok ? GR : P) + '" stroke="' + N + '" stroke-width="2.2"/>'; }
-    out += '<text x="140" y="38" font-size="13" font-weight="700" fill="' + N + '">' + (open ? t('open') : t('locked') + ' ' + num(Math.min(run.ok, LOCK_NEED)) + '/' + num(LOCK_NEED)) + '</text>';
+    out += '<text x="140" y="38" font-size="13" font-weight="700" fill="' + N + '">' + (open ? t('open') : t('locked') + ': ' + num(Math.min(run.ok, LOCK_NEED)) + ' ' + t('of') + ' ' + num(LOCK_NEED)) + '</text>';
     return sv(out, 104, 'lock');
   }
   /* ---- 15. bowling ---- */
@@ -152,8 +152,8 @@
     }
     var bx = just === false ? 70 : 160;
     out += '<circle cx="' + bx + '" cy="92" r="9" fill="' + N + '"/><circle cx="' + (bx - 3) + '" cy="89" r="1.6" fill="' + P + '"/><circle cx="' + (bx + 1) + '" cy="88" r="1.6" fill="' + P + '"/>';
-    out += '<text x="226" y="94" font-size="13" font-weight="700" fill="' + N + '">' + num(run.ok) + ' / ' + num(10) + ' ' + t('pins') + '</text>';
-    return sv('<rect x="60" y="6" width="200" height="92" rx="8" fill="#ecd9b0"/><rect x="48" y="6" width="12" height="92" fill="#8b7a59"/><rect x="260" y="6" width="12" height="92" fill="#8b7a59"/>' + out, 104, 'bowling');
+    out += '</g><g text-anchor="middle" font-size="13" font-weight="700" fill="' + N + '"><text x="276" y="48">' + num(run.ok) + ' ' + t('of') + ' ' + num(10) + '</text><text x="276" y="66">' + t('pins') + '</text></g>';
+    return sv('<g transform="translate(-40 0)"><rect x="60" y="6" width="200" height="92" rx="8" fill="#ecd9b0"/><rect x="48" y="6" width="12" height="92" fill="#8b7a59"/><rect x="260" y="6" width="12" height="92" fill="#8b7a59"/>' + out, 104, 'bowling');
   }
   /* ---- 16. basket ---- */
   function basket(run, just) {
@@ -173,7 +173,7 @@
     if (just === true) out += '<circle class="gx-goal" cx="' + z[0] + '" cy="' + z[1] + '" r="9" fill="' + P + '" stroke="' + N + '" stroke-width="2.4"/><text x="132" y="70" font-size="18" font-weight="800" fill="' + GR + '">' + t('goal') + '</text>';
     else if (just === false) out += '<circle class="gx-miss" cx="280" cy="30" r="9" fill="' + P + '" stroke="' + N + '" stroke-width="2.4"/><text x="120" y="70" font-size="14" font-weight="700" fill="' + RED + '">' + t('miss') + '</text>';
     else out += '<circle cx="160" cy="92" r="9" fill="' + P + '" stroke="' + N + '" stroke-width="2.4"/>';
-    out += '<text x="12" y="16" font-size="13" font-weight="800" fill="' + N + '">' + t('goal') + ' ' + num(run.ok) + '</text>';
+    out += '<text x="12" y="16" font-size="13" font-weight="800" fill="' + N + '">' + t('goals') + ' ' + num(run.ok) + '</text>';
     return sv(out, 106, 'penalty');
   }
 

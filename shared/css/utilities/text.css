@@ -3,8 +3,8 @@
  * Font sizes, weights, leading, tracking, logical text alignment, and transforms.
  */
 
-.text-\[10px\] { font-size: 10px; line-height: 14px; }
-.text-\[11px\] { font-size: 11px; line-height: 16px; }
+.text-\[10px\] { font-size: 12px; line-height: 16px; }
+.text-\[11px\] { font-size: 12.5px; line-height: 18px; }
 .text-xs { font-size: 0.75rem; line-height: 1rem; }
 .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
 .text-base { font-size: 1rem; line-height: 1.5rem; }

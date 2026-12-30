@@ -12,8 +12,8 @@ const memoryGame = {
         ['🍎', '🍌', '🍉', '🍇', '🍓', '🥑', '🥕', '🌽'],
         ['🌳', '🌴', '🌵', '🌷', '🌻', '🍀', '🌿', '🌱'],
         ['🚗', '🚕', '🚙', '🚌', '🚓', '🚑', '🚒', '🚜'],
-        ['⚽', '🏀', '🏈', '⚾', '🎾', '🏐', '🏓', '🎱'],
-        ['🌞', '🌕', '🌓', '🌑', '🌙', '⭐', '🌟', '☄️']
+        ['⚽', '🏀', '🏈', '⚾', '🎾', '🏐', '🏓', '🏆'],
+        ['🌞', '🌙', '⭐', '🕌', '📖', '🧭', '💡', '🌿']
     ],
     currentSetIndex: 0,
     cards: [],
@@ -87,12 +87,12 @@ const memoryGame = {
             card.type = 'button';
             card.className = 'mem-card';
             card.dataset.icon = icon;
-            card.setAttribute('aria-label', `Memory card ${idx + 1}, hidden`);
+            card.setAttribute('aria-label', i18n.t('aria_mem_card_hidden', null, { num: idx + 1 }));
             card.setAttribute('aria-pressed', 'false');
             card.onclick = () => this.flipCard(card);
             const front = document.createElement('div');
-            front.className = 'mem-face mem-face-front shadow-[0_4px_0_#be123c] active:translate-y-1 active:shadow-none';
-            front.innerText = '❓';
+            front.className = 'mem-face mem-face-front';
+            front.innerHTML = '<svg viewBox="0 0 24 24" width="55%" aria-hidden="true"><path d="M12 2l2.6 5 5.4-1.2-1.2 5.400L23 12l-4.2 1.8 1.2 5.4-5.4-1.200L12 22l-2.6-4-5.4 1.2 1.2-5.400L1 12l4.2-1.800L4 4.8 9.4 6z" fill="#e2c07f"/></svg>';
             const back = document.createElement('div');
             back.className = 'mem-face mem-face-back';
             back.innerText = icon;
@@ -107,7 +107,8 @@ const memoryGame = {
     flipCard(card) {
         if (!this.gameActive || this.lockBoard || card === this.firstCard || card.classList.contains('is-flipped')) return;
         card.classList.add('is-flipped');
-        card.setAttribute('aria-label', `Card with ${card.dataset.icon}`);
+        NBFx.snd('flip');
+        card.setAttribute('aria-label', i18n.t('aria_mem_card_revealed', null, { icon: card.dataset.icon }));
         card.setAttribute('aria-pressed', 'true');
         if (!this.hasFlippedCard) {
             this.hasFlippedCard = true;
@@ -120,13 +121,14 @@ const memoryGame = {
 
     checkForMatch() {
         const isMatch = this.firstCard.dataset.icon === this.secondCard.dataset.icon;
+        NBFx.snd(isMatch ? 'glitter' : 'wood');
         if (isMatch) this.disableCards();
         else this.unflipCards();
     },
 
     disableCards() {
-        this.firstCard.setAttribute('aria-label', `Matched pair: ${this.firstCard.dataset.icon}`);
-        this.secondCard.setAttribute('aria-label', `Matched pair: ${this.secondCard.dataset.icon}`);
+        this.firstCard.setAttribute('aria-label', i18n.t('aria_mem_card_matched', null, { icon: this.firstCard.dataset.icon }));
+        this.secondCard.setAttribute('aria-label', i18n.t('aria_mem_card_matched', null, { icon: this.secondCard.dataset.icon }));
         this.firstCard.disabled = true;
         this.secondCard.disabled = true;
         this.firstCard.onclick = null;
@@ -147,7 +149,6 @@ const memoryGame = {
                     : "🏆 أحسنت! تم تطابق جميع البطاقات! 🎉";
                 status.classList.add('text-yellow-300');
             }
-            if (window.SFX) { try { SFX.right(btn); } catch (_) {} }
             if (typeof GameCore !== 'undefined') {
                 GameCore.celebrate(false);
             } else if (typeof fireCelebration === 'function') {
@@ -164,12 +165,12 @@ const memoryGame = {
         const unflipAction = () => {
             if (this.firstCard) {
                 this.firstCard.classList.remove('is-flipped');
-                this.firstCard.setAttribute('aria-label', 'Memory card, hidden');
+                this.firstCard.setAttribute('aria-label', i18n.t('aria_mem_card_hidden', null, { num: '' }));
                 this.firstCard.setAttribute('aria-pressed', 'false');
             }
             if (this.secondCard) {
                 this.secondCard.classList.remove('is-flipped');
-                this.secondCard.setAttribute('aria-label', 'Memory card, hidden');
+                this.secondCard.setAttribute('aria-label', i18n.t('aria_mem_card_hidden', null, { num: '' }));
                 this.secondCard.setAttribute('aria-pressed', 'false');
             }
             this.resetBoard();
@@ -326,12 +327,12 @@ const riddlesGame = {
                     : opt;
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = "bg-white/20 hover:bg-white/30 text-xl font-bold py-5 rounded-2xl shadow-md transition-all active:scale-95 text-center px-6 flex justify-between items-center shadow-[0_4px_0_#c9a15b] active:translate-y-1 active:shadow-none";
+                btn.className = "rd-opt";
                 const optLabel = typeof i18n !== 'undefined'
                     ? i18n.t("riddle_option_num", `الخيار ${i + 1}`, { num: i + 1 })
                     : `Option ${i + 1}`;
                 btn.setAttribute('aria-label', `${optText}, ${optLabel}`);
-                btn.innerHTML = `<span>${optText}</span><span class="text-sm opacity-60">${optLabel}</span>`;
+                btn.innerHTML = `<b aria-hidden="true">${NBBooks.num(i + 1)}</b><span>${optText}</span>`;
                 btn.onclick = () => this.check(i, btn);
                 fragment.appendChild(btn);
             });
@@ -346,13 +347,12 @@ const riddlesGame = {
         const fb = document.getElementById('riddle-feedback');
 
         if (selectedIdx === correctIdx) {
-            btn.classList.remove('bg-white/20');
-            btn.classList.add('bg-emerald-500');
+            btn.classList.add('ok');
             if (fb) {
                 fb.innerText = typeof i18n !== 'undefined'
                     ? i18n.t("riddle_correct", "إجابة عبقرية صحيحة! أحسنت ⭐")
                     : "إجابة عبقرية صحيحة! أحسنت ⭐";
-                fb.className = "text-lg sm:text-xl font-bold h-8 text-emerald-400 mt-3";
+                fb.className = "rd-fb";
             }
             if (typeof GameCore !== 'undefined') {
                 GameCore.celebrate(false);
@@ -375,22 +375,20 @@ const riddlesGame = {
                 }, 1500);
             }
         } else {
-            btn.classList.remove('bg-white/20');
-            btn.classList.add('bg-rose-500');
+            btn.classList.add('no');
             if (fb) {
                 fb.innerText = typeof i18n !== 'undefined'
                     ? i18n.t("riddle_incorrect", "حاول مرة أخرى! فكر جيداً يا بطل ❓")
                     : "حاول مرة أخرى! فكر جيداً يا بطل ❓";
-                fb.className = "text-lg sm:text-xl font-bold h-8 text-rose-400 mt-3";
+                fb.className = "rd-fb";
             }
 
             if (window.SFX) { try { SFX.wrong(btn); } catch (_) {} }
             const resetStep = () => {
-                btn.classList.remove('bg-rose-500');
-                btn.classList.add('bg-white/20');
+                btn.classList.remove('no');
                 if (fb) {
                     fb.innerText = "";
-                    fb.className = "text-lg sm:text-xl font-bold h-8 text-emerald-400 mt-3";
+                    fb.className = "rd-fb";
                 }
                 this.isAnswering = false;
             };

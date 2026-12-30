@@ -1,178 +1,43 @@
-(function (global) {
-    'use strict';
+/* One printable page: the student's lessons and the words to review. It opens in its own tab, ready to print or to save as PDF. */
+(function (g) {
+  'use strict';
+  function css(end) {
+    var font = function (name, file, w) { return "@font-face{font-family:'" + name + "';font-weight:" + w + ";src:url('" + NBPath('shared/vendor/fonts/' + file) + "') format('woff2')}"; };
+    return font('Tajawal', 'tajawal-medium.woff2', 500) + font('Tajawal', 'tajawal-extrabold.woff2', 800) + font('Amiri', 'amiri-bold.woff2', 700) +
+      '@page{size:A4;margin:12mm}*{box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}' +
+      "body{margin:0 auto;padding:16px;max-width:820px;background:#fff;color:#0b3a6c;font:500 15px/1.6 'Tajawal',Tahoma,sans-serif}" +
+      'main{border:2px solid #c9a15b;outline:1px solid #ecdcb5;outline-offset:4px;border-radius:20px;padding:24px}b,h1,h2,th{font-weight:800}' +
+      'header{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:3px solid #0b3a6c}header img{width:84px;height:auto}h1{margin:0;font-size:24px;line-height:1.4}header p{margin:0;color:#4f6279}' +
+      '.who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin:18px 0;padding:14px 18px;border-radius:16px;background:#eaf6ee;border:1.5px solid #cfe9db}.who b{font-size:22px}.who span{color:#4f6279}' +
+      '.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.sum div{padding:12px;border-radius:16px;background:#fbf3df;border:1.5px solid #ecdcb5;text-align:center}.sum b{display:block;font-size:26px;line-height:1.3;color:#0f7a4a}' +
+      'h2{margin:22px 0 8px;font-size:18px;color:#0f7a4a}table{width:100%;border-collapse:collapse}th{background:#0b3a6c;color:#fff}th,td{padding:8px 12px;text-align:center;border:1px solid #ecdcb5}th:first-child,td:first-child{text-align:start}tr{break-inside:avoid}tbody tr:nth-child(even){background:#fffaf0}' +
+      '.st{color:#a87416;letter-spacing:2px}.st i{color:#d8ccaa;font-style:normal}.ws{display:flex;flex-wrap:wrap;gap:10px}.ws div{min-width:118px;padding:8px 12px;border:1.5px solid #ecdcb5;border-radius:14px;text-align:center;break-inside:avoid}.ws b{display:block;font:700 28px/1.8 Amiri,serif;color:#8f1d2f}.ws small{font-size:12.5px;color:#4f6279}' +
+      'footer{display:flex;justify-content:space-between;gap:20px;margin-top:36px}footer span{flex:1;border-top:1.5px solid #8a93a0;padding-top:6px;text-align:center}@media print{body{padding:0;max-width:none}main{outline:0}}' + (end || '');
+  }
 
-    const StudentReport = {
-    print(studentId, escapeHTML) {
-        if (typeof studentManager === 'undefined') return;
-        const student = studentManager.getStudent(studentId);
-        if (!student) return;
-
-        const isAr = (typeof i18n !== 'undefined' && i18n.getLocale() === 'ar');
-        const dir = (typeof i18n !== 'undefined' && i18n.getActiveMeta) ? i18n.getActiveMeta().dir : (isAr ? 'rtl' : 'ltr');
-        const lang = (typeof i18n !== 'undefined' && i18n.getLocale) ? i18n.getLocale() : (isAr ? 'ar' : 'en');
-
-        const studentName = escapeHTML(student.name);
-        const studentIdShort = escapeHTML(student.id ? student.id.substring(0, 8) : '');
-        const totalScoreSafe = Math.max(0, Math.floor(Number(student.totalScore) || 0));
-
-        const completedLessons = student.completedLessons || {};
-        const completedKeys = Object.keys(completedLessons);
-        const mistakes = Array.isArray(student.mistakeBank) ? student.mistakeBank : [];
-
-        let rowsHtml = '';
-        completedKeys.forEach(k => {
-            const l = completedLessons[k] || {};
-            const cleanKey = escapeHTML(k);
-            const scoreVal = Math.max(0, Math.floor(Number(l.score || l.bestScore) || 0));
-            const accVal = Math.min(100, Math.max(0, Math.round(Number(l.accuracy) || 0)));
-            const starCount = Math.min(3, Math.max(0, Math.floor(Number(l.stars) || 1)));
-            const stars = '⭐'.repeat(starCount);
-            rowsHtml += `
-            <tr style="border-bottom: 1px solid #ecdcb5;">
-                <td style="padding: 8px 12px; font-weight: bold;">${isAr ? `الدرس / الصفحة ${cleanKey}` : `Lesson / Page ${cleanKey}`}</td>
-                <td style="padding: 8px 12px; text-align: center; font-family: monospace;">${scoreVal}</td>
-                <td style="padding: 8px 12px; text-align: center;">${accVal}%</td>
-                <td style="padding: 8px 12px; text-align: center;">${stars}</td>
-            </tr>`;
-        });
-
-        if (completedKeys.length === 0) {
-            rowsHtml = `<tr><td colspan="4" style="padding: 16px; text-align: center; color: #6b7a8c;">${isAr ? 'لم يكتمل تسجيل أي دروس بعد' : 'No lessons recorded yet'}</td></tr>`;
-        }
-
-        let mistakesHtml = '';
-        if (mistakes.length > 0) {
-            mistakesHtml = `
-            <div style="margin-top: 24px; padding: 16px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 16px;">
-                <h3 style="margin: 0 0 12px 0; color: #9f1239; font-size: 15px;">📌 ${isAr ? 'الكلمات المستهدفة للمراجعة والتثبيت (سجل العثرات)' : 'Target Words for Review (Mistake Bank)'}</h3>
-                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                    ${mistakes.map(m => {
-                        const cleanWord = escapeHTML(m.word);
-                        const lessonId = escapeHTML(m.lessonId || '');
-                        const badgeText = isAr ? `درس ${lessonId || '-'}` : `Lesson ${lessonId || '-'}`;
-                        if (m.item && typeof WordRenderer !== 'undefined') {
-                            const wordHtml = WordRenderer.toHTML(m.item);
-                            return `<div class="report-word-item"><div class="report-word-badge">${badgeText}</div>${wordHtml}</div>`;
-                        }
-                        return `<div class="report-word-item"><div class="report-word-badge">${badgeText}</div><div class="letter-box theme-pink"><span class="word-wrapper quran-font text-center">${cleanWord}</span></div></div>`;
-                    }).join('')}
-                </div>
-            </div>`;
-        }
-
-        const printHtml = `
-<!DOCTYPE html>
-<html lang="${lang}" dir="${dir}">
-<head>
-    <meta charset="UTF-8">
-    <title>${isAr ? 'وثيقة إنجاز الطالب' : 'Student Achievement Certificate'} - ${studentName}</title>
-    <style>
-        @page { size: A4; margin: 15mm; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #12467d; line-height: 1.5; margin: 0; padding: 10px; background: #ffffff; }
-        .cert-card { border: 4px double #12905a; border-radius: 24px; padding: 28px; max-width: 800px; margin: 0 auto; }
-        .cert-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1aa267; padding-bottom: 16px; margin-bottom: 20px; }
-        .cert-title { font-size: 24px; font-weight: 900; color: #0f7a4a; margin: 0; }
-        .cert-sub { font-size: 13px; color: #6b7a8c; margin: 4px 0 0 0; }
-        .student-hero { display: flex; align-items: center; justify-content: space-between; background: #f4fbf6; border: 1px solid #bbf7d0; border-radius: 18px; padding: 16px 20px; margin-bottom: 20px; }
-        .student-name { font-size: 22px; font-weight: 900; color: #0a5a37; margin: 0; }
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; text-align: center; }
-        .stat-box { background: #fbf3df; border: 1px solid #ecdcb5; border-radius: 14px; padding: 12px; }
-        .stat-val { font-size: 20px; font-weight: 900; color: #0f7a4a; display: block; font-family: monospace; }
-        .stat-label { font-size: 11px; color: #6b7a8c; font-weight: bold; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-        th { background: #f4e8c8; padding: 8px 12px; text-align: ${dir === 'rtl' ? 'right' : 'left'}; font-weight: 900; color: #1f4f85; }
-        .footer-sig { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2cf9c; font-size: 13px; font-weight: bold; color: #3d5a80; }
-        .report-word-item { display: inline-flex; flex-direction: column; align-items: center; background: #ffffff; border: 1.5px solid #fda4af; border-radius: 14px; padding: 6px 10px; break-inside: avoid; }
-        .report-word-badge { font-size: 10px; font-weight: bold; color: #be123c; background: #ffe4e6; padding: 1px 6px; border-radius: 6px; margin-bottom: 4px; }
-        .segmented-container { display: inline-flex; flex-direction: row; direction: rtl; justify-content: center; align-items: center; gap: 4px; }
-        .seg-box { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 38px; border-radius: 10px; font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 20px; font-weight: bold; padding: 2px 6px; line-height: 1.2; border: 2px solid #ecdcb5; }
-        .letter-box { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 10px; font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 20px; font-weight: bold; padding: 4px 10px; border: 2px solid #ecdcb5; }
-        .quran-font { font-family: 'Amiri', 'Traditional Arabic', serif; }
-        .theme-pink { background: #fff1f2; border-color: #f43f5e; color: #881337; }
-        .theme-green { background: #f4fbf6; border-color: #12905a; color: #073a23; }
-        .theme-yellow { background: #fefce8; border-color: #c9a15b; color: #78350f; }
-        .theme-blue { background: #eff6ff; border-color: #2563eb; color: #1e3a8a; }
-        .c-red, .color-0 { color: #dc2626 !important; }
-        .c-blue, .color-1 { color: #2563eb !important; }
-        .c-black, .color-2 { color: #0b3a6c !important; }
-        @media print {
-            .no-print { display: none; }
-            body { padding: 0; }
-        }
-    </style>
-</head>
-<body>
-    <div class="cert-card">
-        <div class="cert-header">
-            <div>
-                <h1 class="cert-title">${isAr ? 'منظومة نور البيان التعليمية' : 'Nur Al-Bayan Learning System'}</h1>
-                <p class="cert-sub">${isAr ? 'وثيقة تقرير ومتابعة إنجاز الطالب في القراءة والقرآن الكريم' : 'Student Reading & Quranic Phonetics Achievement Report'}</p>
-            </div>
-            <div style="font-size: 32px;">📖 ⭐</div>
-        </div>
-
-        <div class="student-hero">
-            <div>
-                <div style="font-size: 11px; color: #12905a; font-weight: bold;">${isAr ? 'اسم الطالب / الطالبة' : 'Student Name'}</div>
-                <h2 class="student-name">${studentName}</h2>
-            </div>
-            <div style="text-align: ${dir === 'rtl' ? 'left' : 'right'}; font-size: 12px; color: #6b7a8c;">
-                <div>${isAr ? 'تاريخ الإصدار:' : 'Issue Date:'} <strong>${new Date().toLocaleDateString(isAr ? 'ar-EG' : 'en-US')}</strong></div>
-                <div>${isAr ? 'الرقم التعريفي:' : 'Student ID:'} <span style="font-family: monospace;">#${studentIdShort}</span></div>
-            </div>
-        </div>
-
-        <div class="stats-grid">
-            <div class="stat-box">
-                <span class="stat-val">⭐ ${totalScoreSafe}</span>
-                <span class="stat-label">${isAr ? 'مجموع النقاط المحققة' : 'Total Points'}</span>
-            </div>
-            <div class="stat-box">
-                <span class="stat-val">📖 ${completedKeys.length}</span>
-                <span class="stat-label">${isAr ? 'الدروس المتقنة' : 'Completed Lessons'}</span>
-            </div>
-            <div class="stat-box">
-                <span class="stat-val" style="color: ${mistakes.length > 0 ? '#e11d48' : '#12905a'};">📌 ${mistakes.length}</span>
-                <span class="stat-label">${isAr ? 'سجل الكلمات المتعثرة' : 'Active Mistakes'}</span>
-            </div>
-        </div>
-
-        <h3 style="font-size: 15px; font-weight: 900; color: #12467d; margin: 16px 0 6px 0;">📊 ${isAr ? 'تفاصيل الدروس والتقييم' : 'Lessons Assessment Breakdown'}</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th>${isAr ? 'الدرس / الصفحة' : 'Lesson / Page'}</th>
-                    <th style="text-align: center;">${isAr ? 'الدرجة' : 'Score'}</th>
-                    <th style="text-align: center;">${isAr ? 'معدل الإتقان' : 'Accuracy'}</th>
-                    <th style="text-align: center;">${isAr ? 'التقدير' : 'Rating'}</th>
-                </tr>
-            </thead>
-            <tbody>
-                ${rowsHtml}
-            </tbody>
-        </table>
-
-        ${mistakesHtml}
-
-        <div class="footer-sig">
-            <div>${isAr ? 'إشراف المعلم: __________________' : 'Teacher Signature: __________________'}</div>
-            <div>${isAr ? 'ختم الاعتماد: __________________' : 'Stamp / Approval: __________________'}</div>
-        </div>
-    </div>
-</body>
-</html>`;
-
-        const printWin = window.open('', '_blank');
-        if (printWin) {
-            printWin.document.write(printHtml);
-            printWin.document.close();
-            setTimeout(() => {
-                printWin.focus();
-                printWin.print();
-            }, 300);
-        }
+  g.StudentReport = {
+    html: function (s) {
+      var en = i18n.getLocale() === 'en', T = function (a, e) { return en ? e : a; }, num = function (n) { return NBBooks.num(n); }, E = function (v) { return rosterManager._escapeHTML(v); };
+      var done = s.completedLessons || {}, keys = Object.keys(done), miss = s.mistakeBank || [], whole = function (v) { return Math.max(0, Math.floor(Number(v) || 0)); };
+      var rank = function (k) { var p = NBBooks.parse(k); return p ? (p.book === NBBooks.fath ? 1000 : 0) + p.page : 5000; };
+      keys.sort(function (a, b) { return rank(a) - rank(b); });
+      var box = function (n, a, e) { return '<div><b>' + num(n) + '</b>' + T(a, e) + '</div>'; };
+      return '<!DOCTYPE html><html lang="' + (en ? 'en' : 'ar') + '" dir="' + T('rtl', 'ltr') + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + T('تقرير الطالب ', 'Student report: ') + E(s.name) + '</title><style>' + css() + '</style></head><body><main>' +
+        '<header><img src="' + NBPath('shared/vendor/logo.png') + '" alt=""><div><h1>' + T('تقرير الطالب', 'Student report') + '</h1><p>' + E(i18n.t('platform_name')) + '</p></div></header>' +
+        '<div class="who"><b>' + E(s.name) + '</b><span>' + new Date().toLocaleDateString(en ? 'en-GB' : 'ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }) + '</span></div>' +
+        '<div class="sum">' + box(whole(s.totalScore), 'مجموع النقاط', 'total points') + box(keys.length, 'دروس مكتملة', 'lessons done') + box(miss.length, 'كلمات للمراجعة', 'words to review') + '</div>' +
+        '<h2>' + T('الدروس', 'Lessons') + '</h2>' + (keys.length ? '<table><thead><tr><th>' + T('الدرس', 'Lesson') + '</th><th>' + T('النقاط', 'Points') + '</th><th>' + T('الدقة', 'Accuracy') + '</th><th>' + T('النجوم', 'Stars') + '</th></tr></thead><tbody>' +
+          keys.map(function (k) { var r = done[k] || {}, st = Math.min(3, whole(r.stars)); return '<tr><td>' + E(NBBooks.label(k)) + '</td><td>' + num(whole(r.score || r.bestScore)) + '</td><td>' + num(Math.min(100, whole(r.accuracy))) + T('٪', '%') + '</td><td class="st">' + '★'.repeat(st) + '<i>' + '★'.repeat(3 - st) + '</i></td></tr>'; }).join('') + '</tbody></table>' : '<p>' + T('لا توجد دروس مكتملة بعد.', 'No lessons done yet.') + '</p>') +
+        (miss.length ? '<h2>' + T('كلمات للمراجعة', 'Words to review') + '</h2><div class="ws">' + miss.map(function (m) { return '<div><b dir="rtl" lang="ar">' + E(m.word) + '</b><small>' + E(NBBooks.label(m.lessonId)) + '</small></div>'; }).join('') + '</div>' : '') +
+        '<footer><span>' + T('توقيع المعلم', "Teacher's signature") + '</span><span>' + T('توقيع ولي الأمر', "Parent's signature") + '</span></footer></main></body></html>';
+    },
+    print: function (id) {
+      var s = studentManager.getStudent(id); if (!s) return;
+      var w = g.open('', '_blank');
+      if (!w) { NBToast(i18n.t('toast_popup_blocked'), 'bad'); return; }
+      w.document.write(this.html(s)); w.document.close();
+      var go = function () { w.focus(); w.print(); };
+      if (w.document.fonts && w.document.fonts.ready) w.document.fonts.ready.then(function () { setTimeout(go, 250); }); else setTimeout(go, 600);
     }
-    };
-
-    global.StudentReport = StudentReport;
-})(typeof window !== 'undefined' ? window : globalThis);
+  };
+})(window);

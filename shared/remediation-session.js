@@ -18,16 +18,16 @@
                     const stepMsg = (typeof i18n !== 'undefined' && i18n.t)
                         ? i18n.t('drill_step_success', `أحسنت! (${drillItem._inPlaceSuccessCount}/3) ⭐`, { current: drillItem._inPlaceSuccessCount, total: 3 })
                         : (isAr ? `أحسنت! (${drillItem._inPlaceSuccessCount}/3) ⭐` : `Well done! (${drillItem._inPlaceSuccessCount}/3) ⭐`);
-                    this.triggerFeedback(stepMsg, '#1aa267', true);
+                    this.triggerFeedback(stepMsg, '#14925a', true);
                     shouldAdvance = false;
                 } else {
                     const masteredMsg = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_mastered') : 'أتقنت الكلمة! 🌟';
-                    this.triggerFeedback(masteredMsg, '#1aa267', true);
+                    this.triggerFeedback(masteredMsg, '#14925a', true);
                     this.mistakeIndices = this.mistakeIndices.filter(idx => idx !== origIndex);
                 }
             } else {
                 const masteredMsg = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_mastered') : 'أتقنت الكلمة! 🌟';
-                this.triggerFeedback(masteredMsg, '#1aa267', true);
+                this.triggerFeedback(masteredMsg, '#14925a', true);
             }
 
             // شطب الكلمة ذرياً من بنك الأخطاء وتحديث الدقة والنجوم في studentManager
@@ -45,7 +45,7 @@
         } else {
             this.stats.err++;
             const feedbackText = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('fb_needs_practice') : 'تحتاج تدريباً إضافياً ⭐';
-            this.triggerFeedback(feedbackText, '#f43f5e', false);
+            this.triggerFeedback(feedbackText, '#c8364a', false);
             if (typeof Sound !== 'undefined' && typeof Sound.fail === 'function') Sound.fail();
 
             if (drillMode === 'loop') {
@@ -79,11 +79,8 @@
         const hasHistory = (this.sessionMistakesHistory && this.sessionMistakesHistory.length > 0);
 
         if (!hasMistakes && !hasHistory) {
-            const isAr = (typeof i18n !== 'undefined' && i18n.getLocale() === 'ar');
-            const noMistakesMsg = (typeof i18n !== 'undefined' && i18n.t)
-                ? i18n.t('no_session_mistakes_toast', isAr ? 'ما شاء الله! لا توجد عثرات لمعالجتها في هذه الجلسة! 🌟' : 'Excellent! No mistakes to drill in this session! 🌟')
-                : (isAr ? 'ما شاء الله! لا توجد عثرات لمعالجتها في هذه الجلسة! 🌟' : 'Excellent! No mistakes to drill in this session! 🌟');
-            this.triggerFeedback(noMistakesMsg, '#1aa267', true);
+            const noMistakesMsg = i18n.t('no_session_mistakes_toast');
+            this.triggerFeedback(noMistakesMsg, '#14925a', true);
             this.jumpTo('menu');
             return;
         }
@@ -151,10 +148,7 @@
         const stage = document.getElementById('learning-stage');
         if (stage) stage.classList.remove('hidden');
 
-        const isAr = (typeof i18n !== 'undefined' && i18n.getLocale() === 'ar');
-        const progressLabel = (typeof i18n !== 'undefined' && i18n.t)
-            ? i18n.t('session_drill_title', isAr ? 'معالجة العثرات' : 'Remediation Drill')
-            : (isAr ? 'معالجة العثرات' : 'Remediation Drill');
+        const progressLabel = i18n.t('session_drill_title');
         this.updateProgress(this.sessionDrillIdx + 1, this.sessionDrillQueue.length, progressLabel);
 
         // إظهار شريط المعالجة الفورية وتحديث العدادات
@@ -163,8 +157,8 @@
             drillBanner.classList.remove('hidden');
             const drillCur = document.getElementById('drill-cur');
             const drillTotal = document.getElementById('drill-total');
-            if (drillCur) drillCur.textContent = String(this.sessionDrillIdx + 1);
-            if (drillTotal) drillTotal.textContent = String(this.sessionDrillQueue.length);
+            if (drillCur) drillCur.textContent = NBBooks.num(this.sessionDrillIdx + 1);
+            if (drillTotal) drillTotal.textContent = NBBooks.num(this.sessionDrillQueue.length);
         }
 
         // إخفاء مؤقت التحدي أثناء المعالجة
@@ -176,11 +170,9 @@
         if (praiseBar) praiseBar.classList.remove('hidden');
 
         if (area) {
-            this.renderWordInto(area, item);
+            this.renderWordInto(area, item, true);
             const plain = this.getPlainWord(item);
-            const stepOf = (typeof i18n !== 'undefined' && i18n.t)
-                ? i18n.t('progress_step_indicator', `${progressLabel} ${this.sessionDrillIdx + 1} ${isAr ? 'من' : 'of'} ${this.sessionDrillQueue.length}`, { prefix: progressLabel, current: this.sessionDrillIdx + 1, total: this.sessionDrillQueue.length })
-                : `${progressLabel} ${this.sessionDrillIdx + 1} ${isAr ? 'من' : 'of'} ${this.sessionDrillQueue.length}`;
+            const stepOf = i18n.t('progress_step_indicator', null, { prefix: progressLabel, current: NBBooks.num(this.sessionDrillIdx + 1), total: NBBooks.num(this.sessionDrillQueue.length) });
             area.setAttribute('aria-label', `${stepOf}: ${plain}`);
             area.tabIndex = -1;
             area.focus({ preventScroll: true });
@@ -192,11 +184,8 @@
         if (typeof fireCelebration === 'function') fireCelebration();
         if (typeof Sound !== 'undefined' && typeof Sound.playChime === 'function') Sound.playChime();
 
-        const isAr = (typeof i18n !== 'undefined' && i18n.getLocale() === 'ar');
-        const congratsMsg = (typeof i18n !== 'undefined' && i18n.t)
-            ? i18n.t('session_drill_completed', isAr ? 'رائع جداً! تم إتقان جميع عثرات الجلسة بنجاح! 🏆' : 'Great Job! All session mistakes mastered! 🏆')
-            : (isAr ? 'رائع جداً! تم إتقان جميع عثرات الجلسة بنجاح! 🏆' : 'Great Job! All session mistakes mastered! 🏆');
-        this.triggerFeedback(congratsMsg, '#1aa267', true);
+        const congratsMsg = i18n.t('session_drill_completed');
+        this.triggerFeedback(congratsMsg, '#14925a', true);
         this.updateDrillNavOption();
 
         // انتقال تلقائي بعد ثانيتين إلى ساحة الألعاب Wordwall مع ربطه بمؤقت قابل للإبطال

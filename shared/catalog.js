@@ -5,7 +5,7 @@
 (function (root) {
     'use strict';
     var UNITS = [
-        { id: 'remediation', ar: 'علاج الأخطاء', en: 'Mistake Practice', pages: ['remediation'] },
+        { id: 'remediation', ar: 'مراجعة الكلمات المتعثرة', en: 'Review of missed words', pages: ['remediation'] },
         { id: 'u1', ar: 'الوحدة الأولى: الحروف والحركات', en: 'Unit 1: Letters and Short Vowels', from: 6, to: 23 },
         { id: 'u2', ar: 'الوحدة الثانية: المدود', en: 'Unit 2: Madd (Vowel Lengthening)', from: 24, to: 38 },
         { id: 'u3', ar: 'الوحدة الثالثة: السكون', en: 'Unit 3: Sukoon (Silent Consonants)', from: 39, to: 49 },
@@ -107,6 +107,32 @@
         94: ['المراجعة العامة: تدريب (٢)', 'General Review: Exercise 2'],
         95: ['المراجعة العامة: تدريب (٣) و(٤)', 'General Review: Exercises 3 and 4']
     };
+    /* Fath Al-Rahman page titles */
+    var F = {
+        5: ['حروف الهجاء', 'The Hijaa Letters'], 6: ['أشكال الحروف', 'Letter Shapes'], 7: ['الحروف المتشابهة نطقًا وكتابةً', 'Letters That Sound or Look Alike'],
+        8: ['الحروف بالفتح', 'Letters With Fatha'], 9: ['تدريبات على تجميع حرفين (المجموعة ١)', 'Joining Two Letters: Group 1'], 10: ['تدريبات على تجميع حرفين (المجموعتان ٢ و٣)', 'Joining Two Letters: Groups 2 and 3'],
+        11: ['تدريبات على الحروف المرققة مع الحروف المفخمة', 'Light Letters With Heavy Letters'], 12: ['بداية تعليم الكلمات', 'Starting to Learn Words'],
+        13: ['كلمات بالفتح: تدريب (١)', 'Words With Fatha: Exercise 1'], 14: ['كلمات بالفتح: تدريب (٢)', 'Words With Fatha: Exercise 2'],
+        15: ['الحروف بالكسر', 'Letters With Kasra'], 16: ['مجموعات الحروف بالكسر', 'Groups of Letters With Kasra'], 17: ['كلمات بالكسر: تدريب (١)', 'Words With Kasra: Exercise 1'], 18: ['كلمات بالكسر: تدريب (٢)', 'Words With Kasra: Exercise 2'],
+        19: ['الحروف بالضم', 'Letters With Damma'], 20: ['الحروف بالضم (المجموعات)', 'Letters With Damma: Groups'], 21: ['كلمات بالضم: تدريب (١)', 'Words With Damma: Exercise 1'], 22: ['كلمات بالضم: تدريب (٢)', 'Words With Damma: Exercise 2'],
+        23: ['المد بالألف', 'Madd With Alif'], 24: ['مجموعات حروف المد بالألف', 'Groups of Alif Madd Letters'], 25: ['كلمات المد بالألف: تدريب (١)', 'Alif Madd Words: Exercise 1'], 26: ['كلمات المد بالألف: تدريب (٢)', 'Alif Madd Words: Exercise 2'],
+        27: ['المد بالياء', 'Madd With Yaa'], 28: ['مجموعات حروف المد بالياء', 'Groups of Yaa Madd Letters'], 29: ['كلمات المد بالياء: تدريب (١)', 'Yaa Madd Words: Exercise 1'], 30: ['كلمات المد بالياء: تدريب (٢)', 'Yaa Madd Words: Exercise 2'],
+        31: ['المد بالواو', 'Madd With Waw'], 32: ['مجموعات حروف المد بالواو', 'Groups of Waw Madd Letters'], 33: ['كلمات المد بالواو: تدريب (١)', 'Waw Madd Words: Exercise 1'], 34: ['كلمات المد بالواو: تدريب (٢)', 'Waw Madd Words: Exercise 2'],
+        35: ['تدريبات قرآنية', 'Quranic Exercises'], 36: ['المد بسبب الهمزة: المد البدل', 'Madd Caused by Hamza: Madd Al-Badal'], 37: ['المد المتصل', 'Connected Madd'], 38: ['المد المنفصل', 'Separated Madd'], 39: ['تدريبات قرآنية', 'Quranic Exercises'],
+        40: ['التنوين بالفتح', 'Tanween With Fatha'], 41: ['مجموعات التنوين بالفتح', 'Groups of Fatha Tanween'], 42: ['كلمات التنوين بالفتح: تدريب (١)', 'Fatha Tanween Words: Exercise 1'], 43: ['كلمات التنوين بالفتح: تدريب (٢)', 'Fatha Tanween Words: Exercise 2'],
+        44: ['التنوين بالكسر', 'Tanween With Kasra'], 45: ['مجموعات التنوين بالكسر', 'Groups of Kasra Tanween'], 46: ['كلمات التنوين بالكسر: تدريب (١)', 'Kasra Tanween Words: Exercise 1'], 47: ['كلمات التنوين بالكسر: تدريب (٢)', 'Kasra Tanween Words: Exercise 2'],
+        48: ['التنوين بالضم', 'Tanween With Damma'], 49: ['مجموعات التنوين بالضم', 'Groups of Damma Tanween'], 50: ['كلمات التنوين بالضم: تدريب (١)', 'Damma Tanween Words: Exercise 1'], 51: ['كلمات التنوين بالضم: تدريب (٢)', 'Damma Tanween Words: Exercise 2'],
+        52: ['السكون', 'Sukoon'], 53: ['مجموعات الحروف الساكنة', 'Groups of Silent Letters'], 54: ['السكون: تدريب (١)', 'Sukoon: Exercise 1'], 55: ['السكون: تدريب (٢)', 'Sukoon: Exercise 2'], 56: ['اللام القمرية', 'The Moon Lam'],
+        57: ['تدريبات على التهجي وقفًا', 'Spelling Drills When Stopping'], 58: ['تدريبات على التهجي وقفًا', 'Spelling Drills When Stopping'],
+        59: ['التشديد بالفتح والتشديد بالفتح مع المد بالألف', 'Shaddah With Fatha, and With Alif Madd'], 60: ['كلمات التشديد بالفتح: تدريب (١)', 'Fatha Shaddah Words: Exercise 1'], 61: ['كلمات التشديد بالفتح: تدريب (٢)', 'Fatha Shaddah Words: Exercise 2'],
+        62: ['التشديد بالكسر والتشديد بالكسر مع المد بالياء', 'Shaddah With Kasra, and With Yaa Madd'], 63: ['كلمات التشديد بالكسر: تدريب (١)', 'Kasra Shaddah Words: Exercise 1'], 64: ['كلمات التشديد بالكسر: تدريب (٢)', 'Kasra Shaddah Words: Exercise 2'],
+        65: ['التشديد بالضم والتشديد بالضم مع المد', 'Shaddah With Damma, and With Madd'], 66: ['كلمات التشديد بالضم: تدريب (١)', 'Damma Shaddah Words: Exercise 1'], 67: ['كلمات التشديد بالضم: تدريب (٢)', 'Damma Shaddah Words: Exercise 2'],
+        68: ['اللام الشمسية', 'The Sun Lam'], 69: ['المد اللازم', 'Obligatory Madd'], 70: ['تدريبات قرآنية', 'Quranic Exercises'], 71: ['التشديد مع التنوين', 'Shaddah With Tanween'],
+        72: ['كلمات التشديد مع التنوين: تدريب (١)', 'Shaddah With Tanween Words: Exercise 1'], 73: ['كلمات التشديد مع التنوين: تدريب (٢)', 'Shaddah With Tanween Words: Exercise 2'], 74: ['المشدد الموقوف عليه', 'A Shaddah Letter Stopped On'],
+        75: ['تدريبات للقراءة المباشرة', 'Direct Reading Drills'], 76: ['همزتا الوصل والقطع', 'Hamzat Al-Wasl and Al-Qat'],
+        77: ['كلمات للقراءة المباشرة: تدريب (١)', 'Direct Reading Words: Exercise 1'], 78: ['كلمات للقراءة المباشرة: تدريب (٢)', 'Direct Reading Words: Exercise 2'], 79: ['كلمات للقراءة المباشرة: تدريب (٣)', 'Direct Reading Words: Exercise 3'], 80: ['كلمات للقراءة المباشرة: تدريب (٤)', 'Direct Reading Words: Exercise 4'],
+        81: ['تدريبات قرآنية', 'Quranic Exercises'], 82: ['تدريبات قرآنية', 'Quranic Exercises']
+      };
     function unitOf(p) {
         var n = Number(p);
         for (var i = 1; i < UNITS.length; i++) if (n >= UNITS[i].from && n <= UNITS[i].to) return UNITS[i];
@@ -116,6 +142,7 @@
     root.NBCatalog = {
         units: UNITS,
         pages: P,
+        fathTitle: function (p, loc) { var t = F[p]; return t ? t[(loc || locale()) === 'ar' ? 0 : 1] : ''; },
         has: function (p) { return !!P[p]; },
         unitOf: unitOf,
         title: function (p, loc) { var t = P[p]; return t ? t[(loc || locale()) === 'ar' ? 0 : 1] : ''; },

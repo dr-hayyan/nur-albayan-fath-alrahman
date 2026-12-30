@@ -19,7 +19,7 @@
 
     const STORAGE_KEY = 'nb_students_data';
     const DEFAULT_AVATARS = ['📖', '🌙', '🌟', '🌿', '🌳', '👑', '🚀', '🎯', '🔭', '🧭', '🏆', '🌸'];
-    const DEFAULT_COLORS = ['#12905a', '#0d9488', '#2563eb', '#4f46e5', '#7c3aed', '#c9a15b', '#e11d48', '#0891b2'];
+    const DEFAULT_COLORS = ['#14925a', '#0f7a4a', '#14508f', '#14508f', '#14508f', '#c9a15b', '#b3263b', '#14508f'];
     const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
 
     /**
@@ -67,19 +67,9 @@
                         }
                         this._dispatchEvent(NBContracts.EVENTS.STUDENT_PROGRESS_UPDATED, { studentId: this._state.activeStudentId });
                         this._dispatchEvent(NBContracts.EVENTS.STUDENT_CHANGED, { activeStudentId: this._state.activeStudentId, student: this.getActiveStudent() });
-                        this.updateIndexBadges();
                     }
                 });
                 this._storageListenerBound = true;
-            }
-
-            // تحديث الشارات تلقائياً إذا كان المستند جاهزاً
-            if (typeof document !== 'undefined') {
-                if (document.readyState === 'loading') {
-                    document.addEventListener('DOMContentLoaded', () => this.updateIndexBadges());
-                } else {
-                    this.updateIndexBadges();
-                }
             }
 
             return this._state;
@@ -239,7 +229,7 @@
         _persistOrRollback(previousState) {
             if (this._saveToStorage()) return true;
             this._state = previousState;
-            this._showNotification('تعذر حفظ التغيير. لم تُمس بيانات الطالب السابقة.');
+            this._showNotification('toast_save_failed', 'bad');
             return false;
         },
 
@@ -247,23 +237,8 @@
          * إشعار عائم داخلي في حال وجود واجهة للمستخدم
          * @private
          */
-        _showNotification(msg) {
-            if (typeof document === 'undefined') return;
-            let toast = document.getElementById('nb-student-toast');
-            if (!toast) {
-                toast = document.createElement('div');
-                toast.id = 'nb-student-toast';
-                toast.setAttribute('role', 'status');
-                toast.setAttribute('aria-live', 'polite');
-                toast.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white font-bold text-xs px-4 py-2 rounded-full shadow-xl z-[110] transition-opacity duration-300 pointer-events-none opacity-0';
-                document.body.appendChild(toast);
-            }
-            toast.textContent = msg;
-            toast.style.opacity = '1';
-            clearTimeout(this._toastTimer);
-            this._toastTimer = setTimeout(() => {
-                toast.style.opacity = '0';
-            }, 2500);
+        _showNotification(key, kind) {
+            if (typeof NBToast === 'function') NBToast(typeof i18n !== 'undefined' ? i18n.t(key) : key, kind);
         },
 
         /**
@@ -433,7 +408,6 @@
             if (!this._persistOrRollback(previousState)) return null;
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_CREATED, { student: this._clone(newStudent) });
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_PROGRESS_UPDATED, { studentId: newStudent.id });
-            this.updateIndexBadges();
 
             return this._clone(newStudent);
         },
@@ -469,7 +443,6 @@
             student.lastActive = Date.now();
             if (!this._persistOrRollback(previousState)) return null;
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_UPDATED, { student: this._clone(student) });
-            this.updateIndexBadges();
 
             return this._clone(student);
         },
@@ -496,7 +469,6 @@
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_DELETED, { studentId: id });
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_CHANGED, { activeStudentId: this._state.activeStudentId, student: null });
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_PROGRESS_UPDATED, { studentId: null });
-            this.updateIndexBadges();
 
             return true;
         },
@@ -547,7 +519,6 @@
             const active = this.getActiveStudent();
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_CHANGED, { activeStudentId: this._state.activeStudentId, student: active });
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_PROGRESS_UPDATED, { studentId: this._state.activeStudentId });
-            this.updateIndexBadges();
 
             return active;
         },
@@ -672,7 +643,6 @@
                 lessonId: lessonKey
             });
 
-            this.updateIndexBadges();
 
             return this._clone(updatedLesson);
         },
@@ -704,7 +674,6 @@
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_UPDATED, { student: this._clone(student) });
             this._dispatchEvent(NBContracts.EVENTS.LESSON_PROGRESS_DELETED, { studentId, lessonId: lessonKey });
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_PROGRESS_UPDATED, { studentId, lessonId: lessonKey });
-            this.updateIndexBadges();
 
             return true;
         },
@@ -735,7 +704,6 @@
                 .find(entry => entry.id === targetId)?.totalScore || 0;
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_UPDATED, { student: this._clone(student) });
             this._dispatchEvent(NBContracts.EVENTS.STUDENT_PROGRESS_UPDATED, { studentId: targetId, totalScore: recalculated });
-            this.updateIndexBadges();
 
             return recalculated;
         },
@@ -752,7 +720,6 @@
                 studentId: null,
                 scorePolicy: policy
             });
-            this.updateIndexBadges();
             return true;
         },
 
@@ -998,7 +965,7 @@
                     link.click();
                     document.body.removeChild(link);
                     URL.revokeObjectURL(url);
-                    this._showNotification('✓ تم تصدير النسخة الاحتياطية بنجاح');
+                    this._showNotification('toast_export_done');
                 } catch (e) {
                     console.warn('[studentManager] تعذر التنزيل التلقائي لملف JSON:', e);
                 }
@@ -1056,8 +1023,7 @@
                 }
                 this._dispatchEvent(NBContracts.EVENTS.STUDENT_CHANGED, { activeStudentId: this._state.activeStudentId, student: this.getActiveStudent() });
                 this._dispatchEvent(NBContracts.EVENTS.STUDENT_PROGRESS_UPDATED, { studentId: this._state.activeStudentId });
-                this.updateIndexBadges();
-                this._showNotification(`✓ تم استيراد بيانات (${validatedStudents.length}) طالب بنجاح`);
+                this._showNotification('toast_import_done');
 
                 return {
                     success: true,
@@ -1066,25 +1032,12 @@
 
             } catch (err) {
                 console.error('[studentManager] خطأ في استيراد ملف JSON:', err);
-                this._showNotification(`خطأ في الاستيراد: ${err.message}`);
+                this._showNotification('toast_import_failed', 'bad');
                 return {
                     success: false,
                     count: 0,
                     error: err.message
                 };
-            }
-        },
-
-        // ========================================================================
-        // 6. دالة مساعدة الفهرس وتحديث شارات النجوم (Index Badges Helper)
-        // ========================================================================
-
-        /**
-         * البحث في بطاقات الدروس في DOM وتحديث عناصر النجوم وشارات الإنجاز للطالب النشط
-         */
-        updateIndexBadges() {
-            if (typeof IndexProgressView !== 'undefined') {
-                IndexProgressView.update(this.getActiveStudent());
             }
         }
     };

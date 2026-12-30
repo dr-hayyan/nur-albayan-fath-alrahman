@@ -35,25 +35,23 @@ function updateActiveStudentPill() {
  * تحديث تذييل صفحة الدرس تلقائياً
  */
 function updateTemplateFooter() {
-    const cfg = window.PAGE_CONFIG || {};
-    const cat = window.NBCatalog;
-    const footerEl = document.querySelector('footer');
-    if (footerEl && typeof i18n !== 'undefined') footerEl.textContent = i18n.t('platform_name');
-    const titleEl = document.querySelector('#main-menu-stage h1');
-    if (titleEl && typeof i18n !== 'undefined') titleEl.textContent = i18n.t('app_title');
-    const subEl = document.getElementById('lesson-subtitle');
-    const unitEl = document.getElementById('lesson-unit');
-    if (cat && cat.has(cfg.pageNumber)) {
-        const isAr = i18n.getLocale() === 'ar';
-        const t = cat.title(cfg.pageNumber);
-        if (subEl) subEl.textContent = t;
-        if (unitEl) {
-            const un = cat.unitOf(cfg.pageNumber);
-            const pg = cfg.pageNumber === 'remediation' ? '' : (isAr ? ' • الصفحة ' + cfg.pageNumber : ' • Page ' + cfg.pageNumber);
-            unitEl.textContent = (isAr ? un.ar : un.en) + pg;
-        }
-        document.title = t + ' | ' + i18n.t('app_title');
+    const cfg = window.PAGE_CONFIG || {}, book = NBBooks.current(), n = cfg.pageNumber, lesson = book.has(n);
+    const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    set('ls-foot-name', i18n.t('platform_name'));
+    set('top-nav-book', book.name());
+    const title = lesson ? book.title(n) : i18n.t('remediation_title');
+    set('lesson-title', title);
+    if (lesson) {
+        const u = book.unitOf(n);
+        set('lesson-unit', i18n.getLocale() === 'en' ? u.en : u.ar);
+        set('lesson-subtitle', `${book.name()} • ${i18n.t('ls_page_n')} ${NBBooks.num(n)}`);
+        document.title = `${title} | ${book.name()}`;
+    } else {
+        set('lesson-unit', i18n.t('stage_remediation'));
+        set('lesson-subtitle', i18n.t('remediation_note'));
+        document.title = title;
     }
+    if (typeof app !== 'undefined' && app.populatePageJumper) app.populatePageJumper();
 }
 
 /**

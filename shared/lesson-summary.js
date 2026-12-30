@@ -5,7 +5,7 @@
     finish() {
         this.hideAll();
         const summary = document.getElementById('summary-screen'); if (summary) summary.classList.remove('hidden');
-        const finalScore = document.getElementById('final-score'); if (finalScore) finalScore.innerText = this.score;
+        const finalScore = document.getElementById('final-score'); if (finalScore) finalScore.innerText = NBBooks.num(this.score);
         const reviewBtn = document.getElementById('btn-review-mistakes');
         if (reviewBtn) {
             const hasMistakes = (this.mistakeIndices && this.mistakeIndices.length > 0);
@@ -19,10 +19,7 @@
                     }
                     this.startSessionDrill();
                 };
-                const btnText = (typeof i18n !== 'undefined' && i18n.t)
-                    ? i18n.t('btn_repeat_drill', isAr ? '🔄 إعادة مراجعة عثرات اليوم' : '🔄 Review Today\'s Mistakes')
-                    : (isAr ? '🔄 إعادة مراجعة عثرات اليوم' : '🔄 Review Today\'s Mistakes');
-                reviewBtn.innerHTML = `<span>${btnText}</span> <span aria-hidden="true">🎯</span>`;
+                reviewBtn.innerHTML = `${NBIcon('heal', 24)}<span>${i18n.t('btn_repeat_drill')}</span>`;
             } else {
                 reviewBtn.classList.add('hidden');
             }
@@ -37,6 +34,9 @@
             studentManager.recordLessonCompletion(lessonId, this.score, accuracy, stars);
         }
 
+        const cfg = window.PAGE_CONFIG || {}, book = NBBooks.current();
+        if (book.has(cfg.pageNumber) && this.stats.ok + this.stats.err > 0) NBBooks.markDone(book, cfg.pageNumber);
+        if (this.stats.ok && this.stats.ok >= this.stats.err && window.NBFx) NBFx.win();
         this.drawChart();
     },
 
@@ -49,27 +49,9 @@
                 ? i18n.t('summary_numeric_text', null, { correct: this.stats.ok, incorrect: this.stats.err })
                 : `${this.stats.ok} correct, ${this.stats.err} incorrect`;
         }
-        if (typeof Chart === 'undefined') {
-            if (typeof VendorLoader !== 'undefined') {
-                VendorLoader.loadChart()
-                    .then(() => this.drawChart())
-                    .catch(error => console.warn('Chart could not be loaded:', error));
-            }
-            return;
-        }
-        if (this.chartInstance) {
-            this.chartInstance.destroy();
-            this.chartInstance = null;
-        }
-        const canvas = document.getElementById('summaryChart'); if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const labelCorrect = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('btn_correct', isAr ? 'صحيح' : 'Correct') : (isAr ? 'صحيح' : 'Correct');
-        const labelIncorrect = (typeof i18n !== 'undefined' && i18n.t) ? i18n.t('btn_incorrect', isAr ? 'خطأ' : 'Incorrect') : (isAr ? 'خطأ' : 'Incorrect');
-        this.chartInstance = new Chart(ctx, {
-            type: 'doughnut',
-            data: { labels: [labelCorrect, labelIncorrect], datasets: [{ data: [this.stats.ok, this.stats.err], backgroundColor: ['#1aa267', '#f43f5e'], borderWidth: 0, hoverOffset: 6 }] },
-            options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { family: 'Tajawal', weight: 'bold' } } } } }
-        });
+        const ring = document.getElementById('summary-ring'); if (!ring) return;
+        const total = this.stats.ok + this.stats.err, pct = total ? Math.round(this.stats.ok / total * 100) : 0, len = 2 * Math.PI * 42;
+        ring.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="${total ? '#eccdd1' : '#ecdcb5'}" stroke-width="11"/><circle cx="50" cy="50" r="42" fill="none" stroke="#0f7a4a" stroke-width="11" stroke-linecap="${pct ? 'round' : 'butt'}" stroke-dasharray="${len * pct / 100} ${len}" transform="rotate(-90 50 50)"/></svg><b>${NBBooks.num(pct)}${isAr ? '٪' : '%'}</b>`;
     },
 
     // تابع تنظيف شامل للمؤقتات والألعاب والرسم البياني

@@ -118,7 +118,9 @@ const i18n = {
         if (actualParams && typeof actualParams === 'object') {
             for (const [pKey, pVal] of Object.entries(actualParams)) {
                 const escapedKey = String(pKey).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                const valStr = String(pVal !== undefined && pVal !== null ? pVal : '');
+                let valStr = String(pVal !== undefined && pVal !== null ? pVal : '');
+                // الأرقام بالعربية تُكتب ٠١٢٣ في كل الواجهة
+                if (this._activeLocale === 'ar' && /^\d+$/.test(valStr)) valStr = valStr.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
                 text = text.replace(new RegExp(`\\{${escapedKey}\\}`, 'g'), () => valStr);
             }
         }
@@ -340,6 +342,13 @@ const i18n = {
             html.dir = meta.dir || 'rtl';
         }
     }
+};
+
+// العدد والمعدود: كلمة واحدة، كلمتان، ٣ كلمات، ١١ كلمة
+i18n.count = function (n, ar, en) {
+    if (this.getLocale() === 'en') return n + ' ' + (n === 1 ? en[0] : en[1]);
+    const d = Number(n).toLocaleString('ar-EG', { useGrouping: false }), r = n % 100;
+    return n === 1 ? ar[0] + ' ' + (/[ةى]$/.test(ar[0]) ? 'واحدة' : 'واحد') : n === 2 ? ar[1] : d + ' ' + (r >= 3 && r <= 10 ? ar[2] : ar[0]);
 };
 
 // التصدير والتسجيل التلقائي في النطاق العام

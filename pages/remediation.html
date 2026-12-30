@@ -3,18 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نور البيان وفتح الرحمن</title>
+    <meta name="theme-color" content="#0b3a6c">
+    <title>مراجعة الكلمات المتعثرة | منصة شهرين</title>
     <link rel="icon" href="../shared/vendor/logo-mark.png" type="image/png">
     <link rel="stylesheet" href="../shared/core.css">
-<script src="../shared/dots.js" defer></script>
 </head>
-<body class="flex flex-col items-center select-none bg-emerald-50/40">
+<body class="nb-lesson">
     <script>
         window.PAGE_CONFIG = {
             pageNumber: 'remediation',
-            title: 'نور البيان 🎯',
-            subtitle: 'جلسة تدريب بنك الأخطاء التراكمي (Targeted Remediation)',
-            footer: 'منظومة نور البيان التفاعلية • جلسة معالجة الأخطاء المخصصة',
+            title: 'مراجعة الكلمات المتعثرة',
             game3: 'memory'
         };
 
@@ -35,7 +33,7 @@
                 }
             }
         } catch (e) {
-            console.error('Error loading mistake bank:', e);
+            console.warn('mistake bank', e);
         }
 
         // ترشيح بنك الأخطاء لاستبعاد الكلمات المتقنة مسبقاً
@@ -45,12 +43,10 @@
         let dataset = [];
         if (rawMistakes.length > 0) {
             dataset = rawMistakes.map((m, i) => {
-                const lessonLabel = m.lessonId ? `الدرس ${m.lessonId}` : 'جلسة المعالجة';
-                const infoText = `${lessonLabel} • (${m.count || 1})`;
                 if (m.item && typeof m.item === 'object') {
                     const cloned = JSON.parse(JSON.stringify(m.item));
                     cloned.t = (m.count > 2) ? 'danger' : (cloned.t || 'normal');
-                    cloned.info = cloned.info || infoText;
+                    cloned.rec = m.lessonId;
                     if (!cloned.theme) {
                         cloned.theme = _themes[i % _themes.length];
                     }
@@ -61,7 +57,7 @@
                     t: (m.count > 2) ? 'danger' : 'normal',
                     multiBox: false,
                     theme: _themes[i % _themes.length],
-                    info: infoText
+                    rec: m.lessonId
                 };
             });
         } else {
@@ -69,13 +65,11 @@
                 w: ['مَا شَاءَ اللهُ'],
                 t: 'golden',
                 multiBox: false,
-                theme: 'green',
-                info: 'بنك الأخطاء نقي وخالٍ من التعثرات'
+                theme: 'green'
             }];
+            window.PAGE_CONFIG.empty = true;
         }
     </script>
     <script src="../shared/core.js"></script>
-<script src="../shared/backnav.js" defer></script>
-<script src="../shared/team-badge.js" defer></script>
 </body>
 </html>

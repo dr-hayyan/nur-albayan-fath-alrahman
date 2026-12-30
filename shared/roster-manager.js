@@ -13,21 +13,21 @@ const rosterManager = {
     _activeTab: 'students', // 'students' | 'add' | 'backup'
     _selectedStudentIdForView: null,
     _selectedAvatar: '📖',
-    _selectedColor: '#12905a',
+    _selectedColor: '#14925a',
     _useFirstLetter: false,
     _editingStudentId: null,
     _editSelectedAvatar: '📖',
-    _editSelectedColor: '#12905a',
+    _editSelectedColor: '#14925a',
     _availableAvatars: ['📖', '🌙', '🌟', '🌿', '🌳', '👑', '🚀', '🎯', '🧭', '🏆', '🌸', '💡'],
     _availableColors: [
-        { hex: '#12905a', key: 'color_emerald', name: 'زمردي' },
-        { hex: '#0d9488', key: 'color_teal', name: 'فيروزي' },
-        { hex: '#2563eb', key: 'color_blue', name: 'أزرق' },
-        { hex: '#4f46e5', key: 'color_indigo', name: 'نيلي' },
-        { hex: '#7c3aed', key: 'color_purple', name: 'بنفسجي' },
-        { hex: '#c9a15b', key: 'color_amber', name: 'عنبري' },
-        { hex: '#e11d48', key: 'color_rose', name: 'وردي' },
-        { hex: '#0891b2', key: 'color_cyan', name: 'سماوي' }
+        { hex: '#14925a', key: 'color_emerald', name: 'زمردي' },
+        { hex: '#0f766e', key: 'color_teal', name: 'فيروزي' },
+        { hex: '#1f7fa8', key: 'color_cyan', name: 'سماوي' },
+        { hex: '#14508f', key: 'color_blue', name: 'أزرق' },
+        { hex: '#4a4aa0', key: 'color_indigo', name: 'نيلي' },
+        { hex: '#7a4a94', key: 'color_purple', name: 'بنفسجي' },
+        { hex: '#c28a2c', key: 'color_amber', name: 'عنبري' },
+        { hex: '#b3263b', key: 'color_rose', name: 'وردي' }
     ],
 
     /**
@@ -70,66 +70,25 @@ const rosterManager = {
             .replace(/'/g, '&#39;');
     },
 
+    _dir() {
+        return (typeof i18n !== 'undefined' && i18n.getActiveMeta) ? i18n.getActiveMeta().dir : 'rtl';
+    },
+
     ensureModalDOM() {
-        const existing = document.getElementById('student-roster-modal');
-        if (existing) {
-            const currentDir = (typeof i18n !== 'undefined' && i18n.getActiveMeta) ? i18n.getActiveMeta().dir : 'rtl';
-            const modalCard = existing.querySelector('.max-w-3xl');
-            if (modalCard) modalCard.setAttribute('dir', currentDir);
-            if (typeof i18n !== 'undefined' && typeof i18n.translateDOM === 'function') {
-                i18n.translateDOM(existing);
-            }
-            return;
+        let modal = document.getElementById('student-roster-modal');
+        if (!modal) {
+            const tx = (tag, key) => `<${tag} data-i18n="${key}">${this._escapeHTML(this._t(key))}</${tag}>`;
+            const tab = (name, icon, key) => `<button type="button" id="tab-btn-${name}" data-action="switch-tab" data-tab="${name}" class="nd-tab" role="tab" aria-selected="false" aria-controls="roster-tab-content">${NBIcon(icon, 20)}${tx('span', key)}</button>`;
+            document.body.insertAdjacentHTML('beforeend', `<div id="student-roster-modal" class="nd hidden" role="dialog" aria-modal="true" aria-labelledby="roster-modal-title"><div class="nd-box nd-wide">
+  <header class="nd-head">${NBIcon('students', 30)}<div><h2 id="roster-modal-title" data-i18n="roster_modal_title">${this._escapeHTML(this._t('roster_modal_title', 'الطلاب'))}</h2>${tx('p', 'roster_modal_subtitle')}</div>
+    <button type="button" class="nd-x" id="roster-modal-close-btn" data-action="close" data-i18n-aria="close" aria-label="${this._escapeHTML(this._t('close', 'إغلاق'))}">${NBIcon('x', 24)}</button></header>
+  <div class="nd-tabs" role="tablist" data-i18n-aria="roster_tabs_aria" aria-label="${this._escapeHTML(this._t('roster_tabs_aria'))}">${tab('students', 'students', 'tab_students_list')}${tab('add', 'student', 'tab_add_student')}${tab('backup', 'box', 'tab_backup')}</div>
+  <div id="roster-tab-content" class="nd-body" role="tabpanel"></div>
+</div></div>`);
+            modal = document.getElementById('student-roster-modal');
         }
-
-        const currentDir = (typeof i18n !== 'undefined' && i18n.getActiveMeta) ? i18n.getActiveMeta().dir : 'rtl';
-        const modalWrapper = document.createElement('div');
-        modalWrapper.innerHTML = `<div id="student-roster-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="roster-modal-title">
-  <div class="bg-white w-full max-w-3xl rounded-[2rem] shadow-2xl border border-emerald-100 overflow-hidden flex flex-col my-auto animate-in fade-in zoom-in duration-150" dir="${currentDir}">
-    
-    <!-- Modal Header -->
-    <div class="bg-gradient-to-l from-emerald-700 via-emerald-600 to-teal-700 p-4 sm:p-5 text-white flex items-center justify-between shadow-md">
-      <div class="flex items-center gap-3">
-        <span class="text-2xl sm:text-3xl" aria-hidden="true">🗂</span>
-        <div>
-          <h2 id="roster-modal-title" data-i18n="roster_modal_title" class="text-lg sm:text-xl font-black tracking-tight leading-tight">${this._escapeHTML(this._t("roster_modal_title", "لوحة إدارة ومتابعة الطلاب"))}</h2>
-          <p data-i18n="roster_modal_subtitle" class="text-xs text-emerald-100 font-medium">${this._escapeHTML(this._t("roster_modal_subtitle", "سجلات الدرجات وسجل العثرات الشفوية والحفظ المحلي"))}</p>
-        </div>
-      </div>
-      <button id="roster-modal-close-btn" data-action="close" data-i18n-aria="close" class="p-2 rounded-full hover:bg-white/20 text-white/90 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white cursor-pointer" aria-label="${this._escapeHTML(this._t('close', 'إغلاق'))}">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 9l6 6 6-6"></path></svg>
-      </button>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="flex items-center border-b border-slate-200 bg-slate-50 px-4 sm:px-6 pt-2 overflow-x-auto gap-2" role="tablist" aria-label="${this._escapeHTML(this._t('roster_tabs_aria', 'أقسام لوحة الطلاب'))}">
-      <button id="tab-btn-students" data-action="switch-tab" data-tab="students" class="roster-tab-btn active cursor-pointer" role="tab" aria-selected="true" aria-controls="roster-tab-content">
-        <span aria-hidden="true">🗂</span>
-        <span data-i18n="tab_students_list">${this._escapeHTML(this._t("tab_students_list", "قائمة الطلاب والتقدم"))}</span>
-      </button>
-      <button id="tab-btn-add" data-action="switch-tab" data-tab="add" class="roster-tab-btn cursor-pointer" role="tab" aria-selected="false" aria-controls="roster-tab-content">
-        
-        <span data-i18n="tab_add_student">${this._escapeHTML(this._t("tab_add_student", "إضافة طالب جديد"))}</span>
-      </button>
-      <button id="tab-btn-backup" data-action="switch-tab" data-tab="backup" class="roster-tab-btn cursor-pointer" role="tab" aria-selected="false" aria-controls="roster-tab-content">
-        <span aria-hidden="true">💾</span>
-        <span data-i18n="tab_backup">${this._escapeHTML(this._t("tab_backup", "النسخ الاحتياطي"))}</span>
-      </button>
-    </div>
-
-    <!-- Tab Body Content -->
-    <div id="roster-tab-content" class="p-4 sm:p-6 overflow-y-auto max-h-[72vh] text-slate-700 text-sm">
-      <!-- Content is dynamically rendered by rosterManager -->
-    </div>
-
-  </div>
-</div>`;
-        if (modalWrapper.firstElementChild) {
-            document.body.appendChild(modalWrapper.firstElementChild);
-            if (typeof i18n !== 'undefined' && typeof i18n.translateDOM === 'function') {
-                i18n.translateDOM(modalWrapper.firstElementChild);
-            }
-        }
+        modal.dir = this._dir();
+        if (typeof i18n !== 'undefined' && typeof i18n.translateDOM === 'function') i18n.translateDOM(modal);
     },
 
     init() {
@@ -142,17 +101,11 @@ const rosterManager = {
             this.setupEventListeners();
             this._isInitialized = true;
         }
-        if (typeof studentManager !== 'undefined') {
-            studentManager.updateIndexBadges();
-        }
     },
 
     setupEventListeners() {
         const updateAll = () => {
             this.updateHeaderBar();
-            if (typeof studentManager !== 'undefined') {
-                studentManager.updateIndexBadges();
-            }
             if (this.isOpen()) {
                 this.renderContent();
             }
@@ -167,15 +120,7 @@ const rosterManager = {
         
         window.addEventListener(NBContracts.EVENTS.LOCALE_CHANGED, () => {
             this.updateHeaderBar();
-            const modal = document.getElementById('student-roster-modal');
-            if (modal) {
-                const currentDir = (typeof i18n !== 'undefined' && i18n.getActiveMeta) ? i18n.getActiveMeta().dir : 'rtl';
-                const modalCard = modal.querySelector('.max-w-3xl');
-                if (modalCard) modalCard.setAttribute('dir', currentDir);
-                if (typeof i18n !== 'undefined' && typeof i18n.translateDOM === 'function') {
-                    i18n.translateDOM(modal);
-                }
-            }
+            if (document.getElementById('student-roster-modal')) this.ensureModalDOM();
             if (this.isOpen()) {
                 this.renderContent();
             }
@@ -252,9 +197,6 @@ const rosterManager = {
                     case 'select-avatar':
                         if (avatar) this.selectAvatar(avatar);
                         break;
-                    case 'select-first-letter':
-                        this.selectFirstLetter();
-                        break;
                     case 'select-color':
                         if (color) this.selectColor(color);
                         break;
@@ -271,13 +213,13 @@ const rosterManager = {
                         if (studentId) this.printStudentReport(studentId);
                         break;
                     case 'launch-remediation':
-                        if (studentId) this.launchRemediationSession(studentId);
+                        if (studentId) this.launchRemediation(studentId);
                         break;
                     case 'remove-mistake':
-                        if (studentId && word) this.removeMistake(studentId, word, lessonId);
+                        if (studentId && word) this.handleRemoveMistake(studentId, word, lessonId);
                         break;
                     case 'clear-mistakes':
-                        if (studentId) this.clearAllMistakes(studentId);
+                        if (studentId) this.handleClearAllMistakes(studentId);
                         break;
                     case 'delete-lesson-progress':
                         if (studentId && lessonId) this.handleDeleteLessonProgress(studentId, lessonId);
@@ -331,13 +273,13 @@ const rosterManager = {
             if (btnEl) btnEl.classList.remove('hidden');
             if (avatarEl) avatarEl.textContent = active.avatar || '📖';
             if (nameEl) { const cp = (typeof NBCompanion !== 'undefined') ? NBCompanion.label(NBCompanion.get(active.id)) : ''; nameEl.textContent = cp ? studentName + ' · ' + cp : studentName; }
-            if (scoreEl) scoreEl.textContent = `⭐ ${totalScore}`;
+            if (scoreEl) scoreEl.textContent = '⭐ ' + NBBooks.num(totalScore);
             if (btnEl) btnEl.setAttribute('aria-label', this._t('aria_active_student_info', `الطالب الحالي: ${studentName}، إجمالي النقاط: ${totalScore}`, { name: studentName, score: totalScore }));
         } else {
             if (btnEl) btnEl.classList.add('hidden');
             if (avatarEl) avatarEl.textContent = '📖';
             if (nameEl) nameEl.textContent = this._t('guest_session', (window.i18n && i18n.getLocale && i18n.getLocale()==='en') ? 'Choose a student' : 'اختر طالبًا');
-            if (scoreEl) scoreEl.textContent = '⭐ 0';
+            if (scoreEl) scoreEl.textContent = '⭐ ' + NBBooks.num(0);
             if (btnEl) btnEl.setAttribute('aria-label', this._t('aria_guest_session_info', 'وضع الضيف / حصة عامة. انقر لاختيار أو إضافة طالب'));
         }
     },
@@ -361,7 +303,6 @@ const rosterManager = {
         }
 
         modal.classList.remove('hidden');
-        modal.classList.add('flex');
         document.body.style.overflow = 'hidden';
 
         this.renderContent();
@@ -375,7 +316,6 @@ const rosterManager = {
         const modal = document.getElementById('student-roster-modal');
         if (!modal) return;
         modal.classList.add('hidden');
-        modal.classList.remove('flex');
         document.body.style.overflow = '';
 
         if (this._lastFocusedElement && typeof this._lastFocusedElement.focus === 'function') {
@@ -388,18 +328,18 @@ const rosterManager = {
         if (tabName !== 'students') {
             this._selectedStudentIdForView = null;
         }
-        this.renderContent();
+        this.renderContent(true);
     },
 
     viewStudentProfile(studentId) {
         this._selectedStudentIdForView = studentId;
         this._activeTab = 'students';
-        this.renderContent();
+        this.renderContent(true);
     },
 
     backToStudentsList() {
         this._selectedStudentIdForView = null;
-        this.renderContent();
+        this.renderContent(true);
     },
 
     selectAvatar(emoji) {
@@ -509,8 +449,7 @@ const rosterManager = {
         if (nameEl) nameEl.textContent = enteredName || fallbackName;
         if (avEl) {
             avEl.textContent = displayAvatar;
-            const bgTarget = (avEl.parentElement && avEl.parentElement.classList.contains('shadow-inner')) ? avEl.parentElement : avEl;
-            bgTarget.style.background = `linear-gradient(135deg, ${selectedColor}, #0b3a6c)`;
+            avEl.style.background = `linear-gradient(135deg, ${selectedColor}, #0b3a6c)`;
         }
     },
 
@@ -533,7 +472,7 @@ const rosterManager = {
             const safeAv = this._escapeHTML(av);
             const label = this._t('aria_select_avatar', `اختيار الرمز ${safeAv}`, { avatar: safeAv });
             return `
-            <button type="button" data-action="${actionName}" data-avatar="${safeAv}" class="avatar-option-btn ${isSel ? 'selected' : ''} cursor-pointer" aria-pressed="${isSel ? 'true' : 'false'}" aria-label="${this._escapeHTML(label)}">
+            <button type="button" data-action="${actionName}" data-avatar="${safeAv}" class="avatar-option-btn${isSel ? ' selected' : ''}" aria-pressed="${isSel ? 'true' : 'false'}" aria-label="${this._escapeHTML(label)}">
               <span aria-hidden="true">${safeAv}</span>
             </button>`;
         }).join('');
@@ -553,7 +492,7 @@ const rosterManager = {
             const safeName = this._escapeHTML(name);
             const label = this._t('aria_select_color', `اختيار اللون ${safeName}`, { color: safeName });
             return `
-            <button type="button" data-action="${actionName}" data-color="${safeHex}" class="color-swatch-btn ${isSel ? 'selected' : ''} cursor-pointer" style="background-color: ${safeHex}" aria-pressed="${isSel ? 'true' : 'false'}" aria-label="${this._escapeHTML(label)}">
+            <button type="button" data-action="${actionName}" data-color="${safeHex}" class="color-swatch-btn${isSel ? ' selected' : ''}" style="background-color: ${safeHex}" aria-pressed="${isSel ? 'true' : 'false'}" aria-label="${this._escapeHTML(label)}">
             </button>`;
         }).join('');
     },
@@ -565,7 +504,7 @@ const rosterManager = {
 
         const name = nameInput.value.trim();
         if (!name) {
-            alert(this._t('toast_enter_student_name', 'يرجى إدخال اسم الطالب أولاً.'));
+            NBToast(this._t('toast_enter_student_name', 'اكتب اسم الطالب أولًا'), 'bad');
             nameInput.focus();
             return;
         }
@@ -591,7 +530,7 @@ const rosterManager = {
             nameInput.value = '';
             this._activeTab = 'students';
             this._selectedStudentIdForView = created.id;
-            this.renderContent();
+            this.renderContent(true);
         }
     },
 
@@ -604,18 +543,17 @@ const rosterManager = {
         if (typeof studentManager !== 'undefined') {
             studentManager.setActiveStudent(studentId);
             this.updateHeaderBar();
-            studentManager.updateIndexBadges();
             this.renderContent();
         }
     },
 
-    handleDeleteStudent(studentId) {
+    async handleDeleteStudent(studentId) {
         if (typeof studentManager === 'undefined') return;
         const student = studentManager.getStudent(studentId);
         const name = student ? student.name : this._t('student_name_fallback', 'الطالب');
 
         const confirmMsg = this._t('confirm_delete_student', `هل أنت متأكد من حذف الطالب (${name})؟`, { name });
-        if (confirm(confirmMsg)) {
+        if (await NBAsk(confirmMsg, { danger: true, yes: this._t('confirm_delete_yes', 'نعم، احذف') })) {
             // إذا كان المحذوف هو النشط نقوم بتحديث موزع الحالة
             if (typeof nbStore !== 'undefined' && typeof nbStore.set === 'function') {
                 if (nbStore.get('activeStudentId') === studentId) {
@@ -628,7 +566,6 @@ const rosterManager = {
                 this._selectedStudentIdForView = null;
             }
             this.updateHeaderBar();
-            studentManager.updateIndexBadges();
             this.renderContent();
         }
     },
@@ -640,13 +577,13 @@ const rosterManager = {
         }
     },
 
-    handleClearAllMistakes(studentId) {
+    async handleClearAllMistakes(studentId) {
         if (typeof studentManager === 'undefined') return;
         const student = studentManager.getStudent(studentId);
         const name = student ? student.name : this._t('student_name_fallback', 'الطالب');
 
         const confirmMsg = this._t('confirm_clear_mistakes', `هل تريد مسح كافة الكلمات المتعثرة من بنك أخطاء (${name})؟`, { name });
-        if (confirm(confirmMsg)) {
+        if (await NBAsk(confirmMsg, { danger: true, yes: this._t('confirm_delete_yes', 'نعم، احذف') })) {
             if (typeof studentManager.clearStudentMistakes === 'function') {
                 studentManager.clearStudentMistakes(studentId);
             } else if (student && Array.isArray(student.mistakeBank)) {
@@ -665,29 +602,13 @@ const rosterManager = {
     },
 
     handleImportFile(input) {
-        if (!input || !input.files || input.files.length === 0) return;
-        const file = input.files[0];
+        const file = input && input.files && input.files[0];
+        if (!file) return;
         const reader = new FileReader();
-
-        reader.onload = (e) => {
-            try {
-                const content = e.target.result;
-                if (typeof studentManager !== 'undefined') {
-                    const res = studentManager.importJSON(content);
-                    if (res && res.success) {
-                        this.renderContent();
-                        studentManager.updateIndexBadges();
-                        this.updateHeaderBar();
-                    }
-                }
-            } catch (err) {
-                const errMsg = this._t('toast_file_read_failed', ('فشل قراءة الملف: ' + err.message), { err: err.message });
-                alert(errMsg);
-            }
-            input.value = '';
-        };
-
+        reader.onload = () => this._import(String(reader.result || ''));
+        reader.onerror = () => NBToast(this._t('toast_file_read_failed', 'تعذّرت قراءة الملف'), 'bad');
         reader.readAsText(file, 'utf-8');
+        input.value = '';
     },
 
     handleImportText() {
@@ -695,18 +616,23 @@ const rosterManager = {
         if (!textarea) return;
         const raw = textarea.value.trim();
         if (!raw) {
-            alert(this._t('toast_paste_json', 'يرجى لصق نص JSON في الحقل المخصص أولاً.'));
+            NBToast(this._t('toast_paste_json', 'الصق نص النسخة الاحتياطية أولًا'), 'bad');
+            textarea.focus();
             return;
         }
+        this._import(raw);
+    },
 
-        if (typeof studentManager !== 'undefined') {
-            const res = studentManager.importJSON(raw);
-            if (res && res.success) {
-                textarea.value = '';
-                this.renderContent();
-                studentManager.updateIndexBadges();
-                this.updateHeaderBar();
-            }
+    /** الاستيراد يستبدل الطلاب المسجلين، فيُسأل المعلم أولًا */
+    async _import(raw) {
+        if (typeof studentManager === 'undefined') return;
+        try { StudentBackup.parse(raw); } catch (_) { NBToast(this._t('toast_import_bad', 'هذا ليس ملف نسخة احتياطية صالحًا'), 'bad'); return; }
+        if (studentManager.getStudents().length && !await NBAsk(this._t('confirm_import', 'سيحل ما في النسخة محل الطلاب المسجلين الآن. أتريد المتابعة؟'), { danger: true, icon: 'upload', yes: this._t('confirm_import_yes', 'نعم، استبدلهم') })) return;
+        const res = studentManager.importJSON(raw);
+        if (res && res.success) {
+            this._activeTab = 'students';
+            this.renderContent();
+            this.updateHeaderBar();
         }
     },
 
@@ -717,7 +643,7 @@ const rosterManager = {
         if (typeof nbStore !== 'undefined' && typeof nbStore.set === 'function') {
             nbStore.set('activeStudentId', studentId);
         }
-        window.location.href = 'pages/remediation.html';
+        window.location.href = NBPath('pages/remediation.html');
     },
 
     trapFocus(modal) {
@@ -745,17 +671,15 @@ const rosterManager = {
         };
     },
 
-    renderContent() {
+    renderContent(top) {
         // تحديث حالة أزرار التبويب
         ['students', 'add', 'backup'].forEach(tab => {
             const btn = document.getElementById(`tab-btn-${tab}`);
             if (btn) {
                 const isActive = this._activeTab === tab;
                 if (isActive) {
-                    btn.classList.add('active');
                     btn.setAttribute('aria-selected', 'true');
                 } else {
-                    btn.classList.remove('active');
                     btn.setAttribute('aria-selected', 'false');
                 }
             }
@@ -775,11 +699,8 @@ const rosterManager = {
         } else if (this._activeTab === 'backup') {
             this.renderBackupSection(container);
         }
+        if (top) container.scrollTop = 0;
 
-        // ترجمة تصريحية لكافة العناصر الموسومة في الحاوية
-        if (typeof i18n !== 'undefined' && typeof i18n.translateDOM === 'function') {
-            i18n.translateDOM(container);
-        }
     },
 
     renderStudentsList(container) {
@@ -801,85 +722,12 @@ const rosterManager = {
 
         this._editingStudentId = studentId;
         this._editSelectedAvatar = student.avatar || '📖';
-        this._editSelectedColor = student.color || '#12905a';
+        this._editSelectedColor = student.color || '#14925a';
 
         const container = document.getElementById('roster-tab-content');
         if (!container) return;
-
-        const avatarsHtml = this._renderAvatarPicker(this._editSelectedAvatar, true, false);
-        const colorsHtml = this._renderColorPicker(this._editSelectedColor, true);
-        const safeStudentId = this._escapeHTML(student.id);
-        const safeStudentName = this._escapeHTML(student.name);
-        const safeAvatar = this._escapeHTML(this._editSelectedAvatar);
-        const safeColor = this._escapeHTML(this._editSelectedColor);
-
-        const html = `
-        <form id="roster-edit-student-form" data-student-id="${safeStudentId}" class="space-y-4 max-w-lg mx-auto bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
-          
-          <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-            <h3 class="font-black text-slate-800 text-sm flex items-center gap-2">
-              <span>✏️</span> <span data-i18n="edit_student_title">${this._escapeHTML(this._t('edit_student_title', 'تعديل بيانات الطالب'))}</span>
-            </h3>
-            <button type="button" data-action="view-profile" data-student-id="${safeStudentId}" class="text-xs text-slate-500 hover:text-slate-800 font-bold cursor-pointer">
-              <span data-i18n="cancel">${this._escapeHTML(this._t('cancel', 'إلغاء'))}</span>
-            </button>
-          </div>
-
-          <!-- Preview Card -->
-          <div class="p-4 rounded-2xl text-center flex flex-col items-center justify-center gap-2 transition-all shadow-inner" style="background: linear-gradient(135deg, ${safeColor}, #0b3a6c)">
-            <div id="edit-student-preview-avatar" class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-black text-white shadow-md border-2 border-white/40">
-              ${safeAvatar}
-            </div>
-            <h4 id="edit-student-preview-name" class="font-black text-base text-white">${safeStudentName}</h4>
-          </div>
-
-          <!-- Student Name Input -->
-          <div>
-            <label for="edit-student-name-input" class="block font-black text-slate-800 text-xs mb-1.5">
-              <span data-i18n="add_student_label">${this._escapeHTML(this._t('add_student_label', 'اسم الطالب'))}</span> <span class="text-rose-500">*</span>
-            </label>
-            <input type="text" id="edit-student-name-input" required value="${safeStudentName}" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-sm text-slate-800 outline-none focus:border-emerald-500 focus:bg-white transition-colors" autocomplete="off">
-          </div>
-
-          <!-- Avatar Selection Grid -->
-          <div>
-            <label class="block font-black text-slate-800 text-xs mb-1.5">
-              <span data-i18n="avatar_picker_title">${this._escapeHTML(this._t('avatar_picker_title', 'الأيقونة'))}</span>
-            </label>
-            <div id="edit-roster-avatar-grid" class="avatar-picker-grid">
-              ${avatarsHtml}
-            </div>
-          </div>
-
-          <!-- Color Palette Selection -->
-          <div>
-            <label class="block font-black text-slate-800 text-xs mb-1.5">
-              <span data-i18n="color_palette_title">${this._escapeHTML(this._t('color_palette_title', 'اللون المميز'))}</span>
-            </label>
-            <div id="edit-roster-color-grid" class="color-picker-grid">
-              ${colorsHtml}
-            </div>
-          </div>
-
-          ${typeof NBCompanion !== 'undefined' ? NBCompanion.selectHtml('edit-student-companion', NBCompanion.get(student.id)) : ''}
-
-          <!-- Submit Button -->
-          <div class="pt-2 flex gap-3">
-            <button type="button" data-action="view-profile" data-student-id="${safeStudentId}" class="w-1/3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors cursor-pointer">
-              <span data-i18n="cancel">${this._escapeHTML(this._t('cancel', 'إلغاء'))}</span>
-            </button>
-            <button type="submit" class="w-2/3 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer">
-              <span>💾</span> <span data-i18n="save">${this._escapeHTML(this._t('save', 'حفظ التعديلات'))}</span>
-            </button>
-          </div>
-
-        </form>
-        `;
-
-        container.innerHTML = html;
-        if (typeof i18n !== 'undefined' && typeof i18n.translateDOM === 'function') {
-            i18n.translateDOM(container);
-        }
+        RosterViews.renderEditStudentForm.call(this, container, student);
+        container.scrollTop = 0;
     },
 
     handleSaveEditedStudent(e, studentId) {
@@ -897,73 +745,23 @@ const rosterManager = {
             });
             try { const cs = document.getElementById('edit-student-companion'); if (cs && typeof NBCompanion !== 'undefined') NBCompanion.set(studentId, cs.value); } catch (_) {}
             this.updateHeaderBar();
-            studentManager.updateIndexBadges();
             this.viewStudentProfile(studentId);
         }
     },
 
-    handleDeleteLessonProgress(studentId, lessonId) {
+    async handleDeleteLessonProgress(studentId, lessonId) {
         if (typeof studentManager === 'undefined') return;
-        const confirmMsg = this._t('confirm_delete_lesson_progress', `أتريد إلغاء نتيجة ونجوم الصفحة (${lessonId}) لهذا الطالب؟`, { lesson: lessonId });
+        const confirmMsg = this._t('confirm_delete_lesson_progress', `أتريد إلغاء نتيجة ونجوم (${NBBooks.label(lessonId)}) لهذا الطالب؟`, { lesson: NBBooks.label(lessonId) });
 
-        if (confirm(confirmMsg)) {
+        if (await NBAsk(confirmMsg, { danger: true, yes: this._t('confirm_delete_yes', 'نعم، احذف') })) {
             studentManager.deleteLessonProgress(studentId, lessonId);
             this.updateHeaderBar();
-            studentManager.updateIndexBadges();
             this.viewStudentProfile(studentId);
         }
     },
 
     renderBackupSection(container) {
-        const students = (typeof studentManager !== 'undefined') ? studentManager.getStudents() : [];
-
-        const html = `
-        <div class="space-y-5 max-w-xl mx-auto">
-          
-          <!-- Export Card -->
-          <div class="bg-slate-50 border border-slate-200 p-4 sm:p-5 rounded-2xl space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl" aria-hidden="true">📥</span>
-              <div>
-                <h3 data-i18n="export_backup" class="font-black text-slate-800 text-sm">${this._escapeHTML(this._t('export_backup', 'تصدير نسخة احتياطية (JSON)'))}</h3>
-                <p data-i18n="export_backup_desc" class="text-xs text-slate-500 font-medium">${this._escapeHTML(this._t('export_backup_desc', `حفظ سجلات (${students.length}) طلاب مع نقاطهم وبنوك أخطائهم في ملف خارجي.`, { count: students.length }))}</p>
-              </div>
-            </div>
-            <button type="button" data-action="export-json" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer">
-              <span>📥</span> <span data-i18n="export_backup_btn">${this._escapeHTML(this._t('export_backup_btn', 'تصدير وتنزيل ملف النسخة الاحتياطية'))}</span>
-            </button>
-          </div>
-
-          <!-- Import Card -->
-          <div class="bg-slate-50 border border-slate-200 p-4 sm:p-5 rounded-2xl space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl" aria-hidden="true">📤</span>
-              <div>
-                <h3 data-i18n="import_backup" class="font-black text-slate-800 text-sm">${this._escapeHTML(this._t('import_backup', 'استيراد نسخة احتياطية (JSON)'))}</h3>
-                <p data-i18n="import_backup_desc" class="text-xs text-slate-500 font-medium">${this._escapeHTML(this._t('import_backup_desc', 'استعادة بيانات الطلاب من ملف JSON مع التحقق الصارم من صحتها.'))}</p>
-              </div>
-            </div>
-
-            <!-- File Upload Input -->
-            <input type="file" id="roster-import-file-input" accept=".json,application/json" class="hidden">
-            <button type="button" data-action="trigger-file-input" class="w-full py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer">
-              <span>📂</span> <span data-i18n="choose_backup_file">${this._escapeHTML(this._t('choose_backup_file', 'اختيار ملف JSON من جهازك للاستيراد'))}</span>
-            </button>
-
-            <!-- Paste Area -->
-            <div class="pt-2 border-t border-slate-200">
-              <label for="roster-import-textarea" data-i18n="paste_json_label" class="block font-bold text-slate-700 text-xs mb-1">${this._escapeHTML(this._t('paste_json_label', 'أو الصق نص JSON هنا مباشرة:'))}</label>
-              <textarea id="roster-import-textarea" rows="3" placeholder='{"app": "nur-albayan-pages", "students": [...]}' class="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono text-xs text-slate-700 outline-none focus:border-teal-500"></textarea>
-              <button type="button" data-action="import-text" class="mt-2 w-full py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs rounded-xl transition-colors cursor-pointer">
-                <span data-i18n="import_pasted_json">${this._escapeHTML(this._t('import_pasted_json', 'استيراد النص المنسوخ 📋'))}</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-        `;
-
-        container.innerHTML = html;
+        return RosterViews.renderBackup.call(this, container);
     },
 
     /**
@@ -972,7 +770,7 @@ const rosterManager = {
      */
     printStudentReport(studentId) {
         if (typeof StudentReport === 'undefined') return;
-        return StudentReport.print(studentId, this._escapeHTML.bind(this));
+        return StudentReport.print(studentId);
     }
 };
 

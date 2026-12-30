@@ -33,7 +33,7 @@ const xoGame = {
         for (let i = 0; i < 9; i++) {
             const cell = document.createElement('button');
             cell.type = 'button';
-            cell.className = 'xo-cell-new shadow-[0_4px_0_#0f7a4a] active:shadow-none active:translate-y-1';
+            cell.className = 'xo-cell-new';
             const emptyLabel = (typeof i18n !== 'undefined' && i18n.t)
                 ? i18n.t('aria_board_cell_empty', null, { num: i + 1 })
                 : `Cell ${i + 1}, empty`;
@@ -51,6 +51,7 @@ const xoGame = {
         if (this.board[idx] !== '' || !this.gameActive) return;
         this.board[idx] = this.currentPlayer;
         cell.innerText = this.currentPlayer;
+        NBFx.snd('wood');
         const filledLabel = (typeof i18n !== 'undefined' && i18n.t)
             ? i18n.t('aria_board_cell_filled', null, { num: idx + 1, player: this.currentPlayer })
             : `Cell ${idx + 1}, ${this.currentPlayer}`;
@@ -68,7 +69,7 @@ const xoGame = {
                 status.innerText = typeof i18n !== 'undefined'
                     ? i18n.t("player_won", `${winner} Won! 🎉`, { player: winner })
                     : `${winner} Won! 🎉`;
-                status.classList.add('text-yellow-300');
+                status.classList.add('text-amber-300');
             }
             this.gameActive = false;
             if (typeof GameCore !== 'undefined') {
@@ -106,7 +107,7 @@ const xoGame = {
             status.innerText = (isComp && this.currentPlayer === 'O')
                 ? (typeof i18n !== 'undefined' ? i18n.t("ai_thinking", "Computer is thinking... 🧩") : "Computer is thinking... 🧩")
                 : (typeof i18n !== 'undefined' ? i18n.t("player_turn", `Player ${this.currentPlayer} Turn`, { player: this.currentPlayer }) : `Player ${this.currentPlayer} Turn`);
-            status.classList.remove('text-yellow-300');
+            status.classList.remove('text-amber-300');
         }
 
         if (isComp && this.currentPlayer === 'O' && this.gameActive) {
@@ -148,7 +149,7 @@ const xoGame = {
             status.innerText = typeof i18n !== 'undefined'
                 ? i18n.t("player_turn", "Player X Turn", { player: 'X' })
                 : "Player X Turn";
-            status.classList.remove('text-yellow-300');
+            status.classList.remove('text-amber-300');
         }
         if (typeof app !== 'undefined') {
             app.setGameResumeState('xo-resume-btn', false, '', typeof i18n !== 'undefined' ? i18n.t("skip_and_read", "Skip & Read ⏭️") : "Skip & Read ⏭️");
@@ -225,6 +226,7 @@ const c4Game = {
                     const piece = document.createElement('div');
                     piece.className = `absolute inset-0 rounded-full w-full h-full ${this.currentPlayer === 'red' ? 'c4-red-new' : 'c4-yellow-new'}`;
                     cell.appendChild(piece);
+                    NBFx.snd('drop');
                 }
 
                 const winCells = this.checkWin(row, col);
@@ -240,7 +242,7 @@ const c4Game = {
                         status.textContent = typeof i18n !== 'undefined'
                             ? i18n.t("player_won", `${winnerName} Wins! 🎉`, { player: winnerName })
                             : `${winnerName} Wins! 🎉`;
-                        status.classList.add('text-yellow-300');
+                        status.classList.add('text-amber-300');
                     }
                     this.gameActive = false;
                     if (typeof app !== 'undefined') {
@@ -293,7 +295,7 @@ const c4Game = {
                     status.innerText = (isComp && this.currentPlayer === 'yellow')
                         ? (typeof i18n !== 'undefined' ? i18n.t("ai_thinking", "Computer is thinking... 🧩") : "Computer is thinking... 🧩")
                         : turnLabel;
-                    status.classList.remove('text-yellow-300');
+                    status.classList.remove('text-amber-300');
                 }
 
                 if (isComp && this.currentPlayer === 'yellow' && this.gameActive) {
@@ -346,7 +348,7 @@ const c4Game = {
             status.innerText = typeof i18n !== 'undefined'
                 ? i18n.t("c4_turn_red", "Red's Turn 🔴")
                 : "Red's Turn 🔴";
-            status.classList.remove('text-yellow-300');
+            status.classList.remove('text-amber-300');
         }
         if (typeof app !== 'undefined') {
             app.setGameResumeState('c4-resume-btn', false, '', typeof i18n !== 'undefined' ? i18n.t("skip_and_read", "Skip & Read ⏭️") : "Skip & Read ⏭️");
